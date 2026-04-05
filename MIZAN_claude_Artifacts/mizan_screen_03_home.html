@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Mizan — Screen 03 · Home</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{background:#D1D1D6;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display',sans-serif;padding:48px 32px;gap:48px;flex-wrap:wrap;}
+.pm{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.07);border-radius:100px;padding:5px 14px;font-size:11px;font-weight:600;color:rgba(0,0,0,.4);letter-spacing:.06em;white-space:nowrap;}
+.pw{display:flex;flex-direction:column;align-items:center;gap:14px;}
+.pl{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(0,0,0,.28);}
+.phone{width:390px;height:844px;background:#E8E8ED;border-radius:54px;border:10px solid #1C1C1E;overflow:hidden;position:relative;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 32px 72px rgba(0,0,0,.3);display:flex;flex-direction:column;}
+.phone::before{content:'';position:absolute;top:12px;left:50%;transform:translateX(-50%);width:120px;height:34px;background:#1C1C1E;border-radius:20px;z-index:100;}
+.sb{height:56px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 10px;z-index:10;flex-shrink:0;background:#E8E8ED;}
+.st{font-size:15px;font-weight:700;color:#1C1C1E;}
+.si{display:flex;align-items:center;gap:5px;}
+.sc{flex:1;display:flex;flex-direction:column;overflow:hidden;position:relative;}
+.body{flex:1;overflow-y:auto;padding:14px 18px 88px;display:flex;flex-direction:column;gap:11px;}
+.body::-webkit-scrollbar{display:none;}
+/* greeting */
+.grow{display:flex;align-items:center;justify-content:space-between;}
+.ghi{font-size:12px;color:rgba(0,0,0,.4);font-weight:500;}
+.gnm{font-size:22px;font-weight:900;color:#1C1C1E;letter-spacing:-.04em;}
+.gr{display:flex;gap:9px;align-items:center;}
+.nb{width:38px;height:38px;border-radius:50%;background:#fff;border:1.5px solid rgba(0,0,0,.08);display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 1px 4px rgba(0,0,0,.07);}
+.nd{position:absolute;top:7px;right:7px;width:8px;height:8px;border-radius:50%;background:#FF3B30;border:1.5px solid #E8E8ED;}
+.av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#FF6B00,#E91E8C);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff;}
+/* alert */
+.ac{background:#FF6B00;border-radius:18px;padding:16px 18px;display:flex;align-items:center;gap:14px;box-shadow:0 4px 18px rgba(255,107,0,.35);overflow:hidden;position:relative;}
+.ac::after{content:'';position:absolute;right:-20px;top:-20px;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,.07);}
+.ai{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.at{flex:1;}
+.ath{font-size:13px;font-weight:800;color:#fff;margin-bottom:2px;}
+.ats{font-size:11px;color:rgba(255,255,255,.75);}
+.arb{margin-top:8px;background:rgba(255,255,255,.2);border-radius:100px;padding:5px 12px;display:inline-block;font-size:11px;font-weight:800;color:#fff;}
+.an{text-align:right;}
+.and{font-size:30px;font-weight:900;color:#fff;letter-spacing:-.05em;line-height:1;}
+.anl{font-size:9px;color:rgba(255,255,255,.7);font-weight:600;}
+/* section label */
+.sl{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(0,0,0,.3);}
+/* quick actions */
+.qg{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.qt{background:#fff;border-radius:16px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:8px;box-shadow:0 1px 3px rgba(0,0,0,.06);position:relative;overflow:hidden;}
+.qbg{position:absolute;top:-10px;right:-10px;width:60px;height:60px;border-radius:50%;opacity:.08;}
+.qi{width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;position:relative;z-index:1;}
+.qn{font-size:12px;font-weight:800;color:#1C1C1E;letter-spacing:-.02em;position:relative;z-index:1;}
+.qs{font-size:10px;color:rgba(0,0,0,.38);position:relative;z-index:1;}
+.br{position:absolute;top:10px;right:10px;width:18px;height:18px;border-radius:50%;background:#FF3B30;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:900;color:#fff;}
+/* deadline cards */
+.dc{background:#fff;border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:12px;box-shadow:0 1px 3px rgba(0,0,0,.06);}
+.db{width:4px;border-radius:2px;align-self:stretch;flex-shrink:0;}
+.di{flex:1;}
+.dn{font-size:13px;font-weight:800;color:#1C1C1E;letter-spacing:-.02em;}
+.dd{font-size:11px;color:rgba(0,0,0,.38);margin-top:1px;}
+.dy{padding:5px 11px;border-radius:100px;font-size:12px;font-weight:800;}
+/* svc strip */
+.ss{display:flex;gap:9px;overflow-x:auto;padding-bottom:2px;}
+.ss::-webkit-scrollbar{display:none;}
+.sc2{background:#fff;border-radius:14px;padding:11px 13px;display:flex;flex-direction:column;gap:5px;flex-shrink:0;width:108px;box-shadow:0 1px 3px rgba(0,0,0,.06);}
+.sci{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;}
+.scn{font-size:11px;font-weight:700;color:#1C1C1E;line-height:1.25;}
+.scf{font-size:10px;font-weight:800;color:#FF6B00;}
+/* tab bar */
+.tb{position:absolute;bottom:0;left:0;right:0;height:82px;background:#fff;border-top:1px solid rgba(0,0,0,.08);display:flex;align-items:flex-start;justify-content:space-around;padding-top:10px;z-index:50;}
+.ti{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;}
+.tic{width:26px;height:26px;display:flex;align-items:center;justify-content:center;}
+.til{font-size:10px;font-weight:600;color:rgba(0,0,0,.3);}
+.ti.on .til{color:#FF6B00;font-weight:800;}
+/* ann */
+.ann{max-width:260px;display:flex;flex-direction:column;gap:12px;}
+.as{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(0,0,0,.3);margin-bottom:2px;}
+.at2{font-size:20px;font-weight:900;color:#1C1C1E;letter-spacing:-.04em;margin-bottom:4px;}
+.au{font-size:13px;color:rgba(0,0,0,.45);line-height:1.6;margin-bottom:8px;}
+.ac2{background:#fff;border-radius:12px;padding:13px 15px;box-shadow:0 1px 4px rgba(0,0,0,.06);border-left:3px solid #FF6B00;}
+.ac2h{font-size:11px;font-weight:800;color:#1C1C1E;margin-bottom:4px;}
+.ac2d{font-size:11px;color:rgba(0,0,0,.45);line-height:1.55;}
+.sp{background:#1C1C1E;border-radius:12px;padding:14px 16px;}
+.sph{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:10px;}
+.sr{display:flex;justify-content:space-between;padding:5px 0;}
+.sr+.sr{border-top:1px solid rgba(255,255,255,.06);}
+.sk{font-size:11px;color:rgba(255,255,255,.38);}
+.sv{font-size:11px;font-weight:700;color:#fff;}
+.sv.o{color:#FF6B00;}
+</style>
+</head>
+<body>
+<div class="pm">Mizan · Screen 03 — Home Dashboard</div>
+
+<div class="pw">
+<div class="phone">
+  <div class="sb">
+    <span class="st">9:41</span>
+    <div class="si">
+      <svg width="17" height="12" viewBox="0 0 17 12" fill="none"><rect x="0" y="7" width="3" height="5" rx="1" fill="#1C1C1E"/><rect x="4.5" y="5" width="3" height="7" rx="1" fill="#1C1C1E"/><rect x="9" y="2.5" width="3" height="9.5" rx="1" fill="#1C1C1E"/><rect x="13.5" y="0" width="3" height="12" rx="1" fill="#1C1C1E"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><circle cx="8" cy="10.5" r="1.5" fill="#1C1C1E"/><path d="M3.5 7C4.8 5.7 6.3 5 8 5s3.2.7 4.5 2" stroke="#1C1C1E" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M1 4C2.9 2.1 5.3 1 8 1s5.1 1.1 7 3" stroke="#1C1C1E" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0" y="1" width="21" height="10" rx="3" stroke="#1C1C1E" stroke-width="1.2"/><rect x="1.5" y="2.5" width="16" height="7" rx="1.8" fill="#1C1C1E"/><path d="M22.5 4v4a2 2 0 000-4z" fill="#1C1C1E" opacity=".4"/></svg>
+    </div>
+  </div>
+  <div class="sc">
+    <div class="body">
+      <!-- Greeting -->
+      <div class="grow">
+        <div><div class="ghi">Good morning</div><div class="gnm">Sarah ✦</div></div>
+        <div class="gr">
+          <div class="nb"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1.5a4.5 4.5 0 014.5 4.5v2.8l1.3 2.7H2.2L3.5 8.8V6A4.5 4.5 0 018 1.5z" stroke="#1C1C1E" stroke-width="1.3" stroke-linejoin="round"/><path d="M6.2 11.5a1.8 1.8 0 003.6 0" stroke="#1C1C1E" stroke-width="1.3" stroke-linecap="round"/></svg><div class="nd"></div></div>
+          <div class="av">S</div>
+        </div>
+      </div>
+      <!-- Alert -->
+      <div class="ac">
+        <div class="ai"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="1" y="5" width="20" height="13" rx="2.5" stroke="#fff" stroke-width="1.6"/><path d="M1 9.5h20" stroke="#fff" stroke-width="1.6"/><circle cx="5" cy="14" r="1.2" fill="#fff"/><rect x="8.5" y="12.8" width="7" height="2.4" rx="1.2" fill="#fff" opacity=".5"/></svg></div>
+        <div class="at"><div class="ath">Visa expires soon</div><div class="ats">Employment · GDRFA Dubai</div><div class="arb">Renew now — AED 70 →</div></div>
+        <div class="an"><div class="and">23</div><div class="anl">days left</div></div>
+      </div>
+      <!-- Quick actions -->
+      <div class="sl">Quick Actions</div>
+      <div class="qg">
+        <div class="qt"><div class="qbg" style="background:#6B21A8;"></div><div class="br">3</div><div class="qi" style="background:#EDE9FE;"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 2h14a1.5 1.5 0 011.5 1.5v9A1.5 1.5 0 0116 14H5.5L2 17.5V3.5A1.5 1.5 0 012 2z" stroke="#6B21A8" stroke-width="1.5" stroke-linejoin="round"/></svg></div><div class="qn">AI Chat</div><div class="qs">Ask anything legal</div></div>
+        <div class="qt"><div class="qbg" style="background:#1A56DB;"></div><div class="qi" style="background:#EEF2FF;"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="1" y="4" width="16" height="11" rx="2" stroke="#1A56DB" stroke-width="1.5"/><path d="M1 8.5h16" stroke="#1A56DB" stroke-width="1.5"/><rect x="3.5" y="12" width="5" height="1.5" rx=".75" fill="#1A56DB"/></svg></div><div class="qn">Gov. Services</div><div class="qs">8 services</div></div>
+        <div class="qt"><div class="qbg" style="background:#059669;"></div><div class="br">1</div><div class="qi" style="background:#ECFDF5;"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 16V8L9 2l7 6v8h-4.5V11H6.5V16H2z" stroke="#059669" stroke-width="1.5" stroke-linejoin="round"/></svg></div><div class="qn">My Cases</div><div class="qs">1 active</div></div>
+        <div class="qt"><div class="qbg" style="background:#FF6B00;"></div><div class="qi" style="background:#FFF0E6;"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 2h9l4 4v10H3V2z" stroke="#FF6B00" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 2v4h4" stroke="#FF6B00" stroke-width="1.5" stroke-linejoin="round"/><path d="M6 10h6M6 13h4" stroke="#FF6B00" stroke-width="1.5" stroke-linecap="round"/></svg></div><div class="qn">Documents</div><div class="qs">7 saved</div></div>
+      </div>
+      <!-- Deadlines -->
+      <div class="sl">Upcoming Deadlines</div>
+      <div class="dc"><div class="db" style="background:#FF3B30;"></div><div class="di"><div class="dn">Visa Renewal</div><div class="dd">Expires Apr 28 · Employment visa</div></div><div class="dy" style="background:#FEF2F2;color:#FF3B30;">23d</div></div>
+      <div class="dc"><div class="db" style="background:#FF9F0A;"></div><div class="di"><div class="dn">Emirates ID</div><div class="dd">Expires May 20 · ICA</div></div><div class="dy" style="background:#FFF5E0;color:#FF9F0A;">45d</div></div>
+      <div class="dc"><div class="db" style="background:#34C759;"></div><div class="di"><div class="dn">Tenancy Contract</div><div class="dd">Renews Jul 24 · Ejari active</div></div><div class="dy" style="background:#F0FDF4;color:#34C759;">120d</div></div>
+      <!-- Services strip -->
+      <div class="sl">Government Services</div>
+      <div class="ss">
+        <div class="sc2"><div class="sci" style="background:#EEF2FF;"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="1" y="3.5" width="14" height="9" rx="1.5" stroke="#1A56DB" stroke-width="1.2"/><path d="M1 7h14" stroke="#1A56DB" stroke-width="1.2"/></svg></div><div class="scn">Visa Renewal</div><div class="scf">AED 70</div></div>
+        <div class="sc2"><div class="sci" style="background:#ECFDF5;"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 14V7.5L8 2l6 5.5V14H2z" stroke="#059669" stroke-width="1.2" stroke-linejoin="round"/></svg></div><div class="scn">Ejari</div><div class="scf">AED 60</div></div>
+        <div class="sc2"><div class="sci" style="background:#FFF0E6;"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="1.5" y="4" width="13" height="9" rx="1.5" stroke="#FF6B00" stroke-width="1.2"/><path d="M5 4V3a3 3 0 016 0v1" stroke="#FF6B00" stroke-width="1.2" stroke-linecap="round"/></svg></div><div class="scn">Emirates ID</div><div class="scf">AED 50</div></div>
+        <div class="sc2"><div class="sci" style="background:#EDE9FE;"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 2h12a1 1 0 011 1v7a1 1 0 01-1 1H5.5L2 14.5V3a1 1 0 010-1z" stroke="#6B21A8" stroke-width="1.2" stroke-linejoin="round"/></svg></div><div class="scn">Labor</div><div class="scf">AED 40</div></div>
+        <div class="sc2"><div class="sci" style="background:#F5F4F0;"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="rgba(0,0,0,.25)" stroke-width="1.2"/><path d="M5 8h6M8 5v6" stroke="rgba(0,0,0,.25)" stroke-width="1.2" stroke-linecap="round"/></svg></div><div class="scn">See all →</div><div class="scf">8 services</div></div>
+      </div>
+    </div>
+    <!-- Tab bar -->
+    <div class="tb">
+      <div class="ti on"><div class="tic"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M2 20V9.5L11 3l9 6.5V20H14v-7H8v7H2z" fill="#FF6B00"/></svg></div><div class="til">Home</div></div>
+      <div class="ti"><div class="tic"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 2h16a1.5 1.5 0 011.5 1.5v11A1.5 1.5 0 0119 16H7l-5 5V3.5A1.5 1.5 0 013 2z" stroke="rgba(0,0,0,.3)" stroke-width="1.5" stroke-linejoin="round"/></svg></div><div class="til">Chat</div></div>
+      <div class="ti"><div class="tic"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="1.5" y="4" width="19" height="14" rx="2.5" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><path d="M1.5 9h19" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/></svg></div><div class="til">Services</div></div>
+      <div class="ti"><div class="tic"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M2 20V11L11 4l9 7v9H2z" stroke="rgba(0,0,0,.3)" stroke-width="1.5" stroke-linejoin="round"/></svg></div><div class="til">Cases</div></div>
+      <div class="ti"><div class="tic"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="8" r="3.5" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><path d="M3.5 20c0-4.1 3.4-7 7.5-7s7.5 2.9 7.5 7" stroke="rgba(0,0,0,.3)" stroke-width="1.5" stroke-linecap="round"/></svg></div><div class="til">Profile</div></div>
+    </div>
+  </div>
+</div>
+<div class="pl">Screen 03 · Home Dashboard</div>
+</div>
+
+<!-- ANNOTATIONS -->
+<div class="ann">
+  <div><div class="as">Screen 03</div><div class="at2">Home Dashboard</div><div class="au">Central hub. Everything one tap away. Most urgent item always pinned at the top.</div></div>
+  <div class="ac2"><div class="ac2h">Orange alert — always pinned top</div><div class="ac2d">Most urgent deadline shown immediately on open. Shows countdown, authority, and a one-tap renew button. Tapping goes straight to the service flow.</div></div>
+  <div class="ac2"><div class="ac2h">2×2 quick action grid</div><div class="ac2d">AI Chat · Gov. Services · My Cases · Documents. Red badges show unread/urgent. Color-coded icons are consistent across all app screens.</div></div>
+  <div class="ac2"><div class="ac2h">Deadline tracker</div><div class="ac2d">Red under 30 days · Amber 30–60 · Green over 60. Tapping any deadline card goes directly to that renewal or action flow.</div></div>
+  <div class="ac2"><div class="ac2h">Services horizontal strip</div><div class="ac2d">Fee visible on each chip. Scrollable. "See all →" opens the full Services screen.</div></div>
+  <div class="ac2"><div class="ac2h">Bottom tab bar — 5 tabs</div><div class="ac2d">Home · Chat · Services · Cases · Profile. Active tab = orange filled icon. Inactive = gray outline. Identical on all main screens.</div></div>
+  <div class="sp"><div class="sph">Specs</div>
+    <div class="sr"><span class="sk">Alert bg</span><span class="sv o">#FF6B00</span></div>
+    <div class="sr"><span class="sk">Urgent</span><span class="sv">#FF3B30</span></div>
+    <div class="sr"><span class="sk">Warning</span><span class="sv">#FF9F0A</span></div>
+    <div class="sr"><span class="sk">Safe</span><span class="sv">#34C759</span></div>
+    <div class="sr"><span class="sk">Tab bar h</span><span class="sv">82px</span></div>
+    <div class="sr"><span class="sk">Active tab</span><span class="sv o">#FF6B00</span></div>
+  </div>
+</div>
+</body>
+</html>

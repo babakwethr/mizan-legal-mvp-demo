@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Mizan — Screen 11 · Scam Checker</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{
+  background:#D1D1D6;min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display',sans-serif;
+  padding:48px 32px;gap:52px;flex-wrap:wrap;
+}
+.page-meta{
+  position:fixed;top:16px;left:50%;transform:translateX(-50%);
+  background:rgba(0,0,0,.07);border-radius:100px;padding:5px 14px;
+  font-size:11px;font-weight:600;color:rgba(0,0,0,.4);letter-spacing:.06em;white-space:nowrap;
+}
+.phone-wrap{display:flex;flex-direction:column;align-items:center;gap:14px;}
+.phone-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(0,0,0,.28);}
+.phone{
+  width:390px;height:844px;background:#E8E8ED;
+  border-radius:54px;border:10px solid #1C1C1E;overflow:hidden;position:relative;
+  box-shadow:0 0 0 1px rgba(255,255,255,.12),0 32px 72px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.18);
+  display:flex;flex-direction:column;
+}
+.phone::before{content:'';position:absolute;top:12px;left:50%;transform:translateX(-50%);width:120px;height:34px;background:#1C1C1E;border-radius:20px;z-index:100;}
+
+.sbar{height:56px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 10px;z-index:10;flex-shrink:0;background:#E8E8ED;}
+.sbar-time{font-size:15px;font-weight:700;color:#1C1C1E;letter-spacing:-.02em;}
+.sbar-icons{display:flex;align-items:center;gap:5px;}
+
+.pg-header{padding:4px 20px 14px;background:#E8E8ED;flex-shrink:0;}
+.header-row{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+.back-btn{width:34px;height:34px;border-radius:50%;background:#fff;border:1.5px solid rgba(0,0,0,.08);display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.06);flex-shrink:0;}
+.pg-title{font-size:20px;font-weight:900;color:#1C1C1E;letter-spacing:-.04em;text-transform:uppercase;}
+.pg-grad{font-size:22px;font-weight:900;text-transform:uppercase;letter-spacing:-.04em;background:linear-gradient(to right,#FF6B00,#E91E8C,#6B21A8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:block;}
+
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;padding:14px 18px;display:flex;flex-direction:column;gap:11px;scrollbar-width:none;}
+.scroll::-webkit-scrollbar{display:none;}
+
+/* Input state */
+.paste-zone{background:#fff;border-radius:18px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.06);}
+.paste-label{font-size:11px;font-weight:700;color:rgba(0,0,0,.4);text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px;}
+.paste-area{
+  width:100%;background:#F5F4F0;border-radius:12px;border:1.5px solid rgba(0,0,0,.08);
+  padding:13px 14px;font-size:13px;color:#1C1C1E;line-height:1.55;
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display',sans-serif;
+  min-height:110px;resize:none;outline:none;
+}
+.paste-area::placeholder{color:rgba(0,0,0,.28);}
+.paste-hint{font-size:10px;color:rgba(0,0,0,.3);margin-top:7px;line-height:1.5;}
+
+/* Type tabs */
+.type-tabs{display:flex;background:#fff;border-radius:12px;padding:3px;gap:3px;box-shadow:0 1px 3px rgba(0,0,0,.06);}
+.type-tab{flex:1;text-align:center;padding:7px;border-radius:9px;font-size:11px;font-weight:700;color:rgba(0,0,0,.35);cursor:pointer;}
+.type-tab.on{background:#FF6B00;color:#fff;box-shadow:0 2px 8px rgba(255,107,0,.3);}
+
+/* Check button */
+.check-btn{background:#FF6B00;color:#fff;border-radius:14px;padding:15px;font-size:15px;font-weight:800;text-align:center;cursor:pointer;box-shadow:0 4px 14px rgba(255,107,0,.35);letter-spacing:-.02em;display:flex;align-items:center;justify-content:center;gap:10px;}
+.check-btn-icon{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;}
+
+/* Common scams */
+.sec-lbl{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(0,0,0,.3);}
+.scam-list{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06);}
+.scam-row{display:flex;align-items:center;gap:11px;padding:11px 14px;border-bottom:1px solid rgba(0,0,0,.05);}
+.scam-row:last-child{border-bottom:none;}
+.scam-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.scam-text{font-size:12px;font-weight:600;color:rgba(0,0,0,.6);flex:1;}
+.scam-count{font-size:10px;font-weight:700;color:rgba(0,0,0,.3);}
+
+/* Result state */
+.risk-card{border-radius:18px;padding:18px;text-align:center;}
+.risk-card.high{background:linear-gradient(135deg,#DC2626,#991B1B);}
+.risk-card.safe{background:linear-gradient(135deg,#059669,#047857);}
+.risk-icon{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;}
+.risk-level{font-size:22px;font-weight:900;color:#fff;letter-spacing:-.04em;margin-bottom:4px;}
+.risk-sub{font-size:13px;color:rgba(255,255,255,.65);}
+
+/* Input preview */
+.input-preview{background:#fff;border-radius:14px;padding:13px 15px;box-shadow:0 1px 3px rgba(0,0,0,.06);}
+.input-preview-label{font-size:10px;font-weight:700;color:rgba(0,0,0,.35);text-transform:uppercase;letter-spacing:.07em;margin-bottom:7px;}
+.input-preview-text{font-size:12px;color:rgba(0,0,0,.6);line-height:1.55;font-style:italic;}
+
+/* Flags */
+.flags-card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06);}
+.flags-header{padding:12px 15px;display:flex;align-items:center;gap:9px;border-bottom:1px solid rgba(0,0,0,.06);background:#FEF2F2;}
+.flags-header-icon{width:26px;height:26px;border-radius:7px;background:#DC2626;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.flags-header-title{font-size:13px;font-weight:900;color:#DC2626;}
+.flags-body{padding:12px 15px;display:flex;flex-direction:column;gap:10px;}
+.flag-item{display:flex;gap:10px;}
+.flag-num{width:22px;height:22px;border-radius:50%;background:#DC2626;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#fff;flex-shrink:0;margin-top:1px;}
+.flag-title{font-size:12px;font-weight:800;color:#DC2626;margin-bottom:3px;}
+.flag-desc{font-size:11px;color:#7F1D1D;line-height:1.5;}
+
+/* Safe card */
+.safe-flag{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06);}
+.safe-header{padding:12px 15px;display:flex;align-items:center;gap:9px;border-bottom:1px solid rgba(0,0,0,.06);background:#ECFDF5;}
+.safe-item{display:flex;align-items:center;gap:10px;padding:10px 15px;border-bottom:1px solid rgba(0,0,0,.05);}
+.safe-item:last-child{border-bottom:none;}
+.safe-check{width:20px;height:20px;border-radius:50%;background:#34C759;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.safe-text{font-size:12px;font-weight:600;color:rgba(0,0,0,.6);}
+
+/* Report row */
+.report-row{background:#FEF2F2;border-radius:13px;padding:13px 15px;display:flex;align-items:center;gap:10px;}
+.report-text{flex:1;font-size:12px;color:#7F1D1D;line-height:1.45;}
+.report-btn{background:#DC2626;color:#fff;border-radius:9px;padding:7px 13px;font-size:11px;font-weight:800;white-space:nowrap;flex-shrink:0;cursor:pointer;}
+
+/* Action btns */
+.action-row{display:flex;gap:8px;}
+.btn-primary{flex:1;background:#FF6B00;color:#fff;border-radius:12px;padding:13px;font-size:13px;font-weight:800;text-align:center;cursor:pointer;box-shadow:0 3px 10px rgba(255,107,0,.3);}
+.btn-secondary{flex:1;background:#fff;border:1.5px solid rgba(0,0,0,.1);border-radius:12px;padding:13px;font-size:13px;font-weight:700;text-align:center;color:#1C1C1E;cursor:pointer;}
+
+/* Tabbar */
+.tabbar{height:82px;background:#fff;border-top:1px solid rgba(0,0,0,.08);display:flex;align-items:flex-start;padding-top:8px;flex-shrink:0;}
+.tb-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:4px 0;}
+.tb-label{font-size:9px;font-weight:700;color:rgba(0,0,0,.3);}
+.tb-item.on .tb-label{color:#FF6B00;}
+
+/* ANN */
+.ann{max-width:260px;display:flex;flex-direction:column;gap:12px;}
+.ann-screen{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(0,0,0,.3);margin-bottom:2px;}
+.ann-title{font-size:20px;font-weight:900;color:#1C1C1E;letter-spacing:-.04em;margin-bottom:4px;}
+.ann-sub{font-size:13px;color:rgba(0,0,0,.45);line-height:1.6;margin-bottom:8px;}
+.ann-card{background:#fff;border-radius:12px;padding:13px 15px;box-shadow:0 1px 4px rgba(0,0,0,.06);border-left:3px solid #FF6B00;}
+.ann-card-title{font-size:11px;font-weight:800;color:#1C1C1E;margin-bottom:4px;}
+.ann-card-desc{font-size:11px;color:rgba(0,0,0,.45);line-height:1.55;}
+.spec-block{background:#1C1C1E;border-radius:12px;padding:14px 16px;}
+.spec-lbl{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:10px;}
+.spec-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;}
+.spec-row+.spec-row{border-top:1px solid rgba(255,255,255,.06);}
+.spec-k{font-size:11px;color:rgba(255,255,255,.38);}
+.spec-v{font-size:11px;font-weight:700;color:#fff;}
+.spec-v.o{color:#FF6B00;}
+</style>
+</head>
+<body>
+
+<div class="page-meta">Mizan · Screen 11 — Scam Checker</div>
+
+<!-- PHONE 1: Input state -->
+<div class="phone-wrap">
+<div class="phone">
+  <div class="sbar">
+    <span class="sbar-time">9:41</span>
+    <div class="sbar-icons">
+      <svg width="17" height="12" viewBox="0 0 17 12" fill="none"><rect x="0" y="7" width="3" height="5" rx="1" fill="#1C1C1E"/><rect x="4.5" y="5" width="3" height="7" rx="1" fill="#1C1C1E"/><rect x="9" y="2.5" width="3" height="9.5" rx="1" fill="#1C1C1E"/><rect x="13.5" y="0" width="3" height="12" rx="1" fill="#1C1C1E"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><circle cx="8" cy="10.5" r="1.5" fill="#1C1C1E"/><path d="M3.5 7C4.8 5.7 6.3 5 8 5s3.2.7 4.5 2" stroke="#1C1C1E" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M1 4C2.9 2.1 5.3 1 8 1s5.1 1.1 7 3" stroke="#1C1C1E" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0" y="1" width="21" height="10" rx="3" stroke="#1C1C1E" stroke-width="1.2"/><rect x="1.5" y="2.5" width="16" height="7" rx="1.8" fill="#1C1C1E"/><path d="M22.5 4v4a2 2 0 000-4z" fill="#1C1C1E" opacity=".4"/></svg>
+    </div>
+  </div>
+
+  <div class="pg-header">
+    <div class="header-row">
+      <div class="back-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M8 2L4 6l4 4" stroke="rgba(0,0,0,.5)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div>
+        <div class="pg-title">Scam</div>
+        <span class="pg-grad">Checker ›</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll">
+
+    <!-- Type tabs -->
+    <div class="type-tabs">
+      <div class="type-tab on">Message</div>
+      <div class="type-tab">Contract</div>
+      <div class="type-tab">Job offer</div>
+      <div class="type-tab">Other</div>
+    </div>
+
+    <!-- Paste zone -->
+    <div class="paste-zone">
+      <div class="paste-label">Paste the text below</div>
+      <textarea class="paste-area" placeholder="Paste any message, job offer, contract clause, or WhatsApp text here..."></textarea>
+      <div class="paste-hint">Supports Arabic, English, Hindi, Urdu and all 8 app languages. You can also upload a screenshot or photo.</div>
+    </div>
+
+    <!-- Check button -->
+    <div class="check-btn">
+      <span>Check for scams</span>
+      <div class="check-btn-icon">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1.5L5 6h4L7 1.5z" fill="#fff"/><path d="M3.5 7L2 11h3L3.5 7z" fill="#fff" opacity=".8"/><path d="M10.5 7L9 11h3L10.5 7z" fill="#fff" opacity=".8"/><line x1="2" y1="11" x2="12" y2="11" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/><line x1="7" y1="11" x2="7" y2="13" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </div>
+    </div>
+
+    <!-- Common scams -->
+    <div class="sec-lbl">Common UAE scams we detect</div>
+
+    <div class="scam-list">
+      <div class="scam-row">
+        <div class="scam-dot" style="background:#DC2626;"></div>
+        <div class="scam-text">Job offers asking for upfront "visa fees"</div>
+        <div class="scam-count">Most common</div>
+      </div>
+      <div class="scam-row">
+        <div class="scam-dot" style="background:#DC2626;"></div>
+        <div class="scam-text">Fake rental ads requesting deposits</div>
+        <div class="scam-count">High risk</div>
+      </div>
+      <div class="scam-row">
+        <div class="scam-dot" style="background:#FF9500;"></div>
+        <div class="scam-text">Contracts with illegal penalty clauses</div>
+        <div class="scam-count">Common</div>
+      </div>
+      <div class="scam-row">
+        <div class="scam-dot" style="background:#FF9500;"></div>
+        <div class="scam-text">Investment offers with guaranteed returns</div>
+        <div class="scam-count">Common</div>
+      </div>
+      <div class="scam-row">
+        <div class="scam-dot" style="background:#FF9500;"></div>
+        <div class="scam-text">Fake government fee payment requests</div>
+        <div class="scam-count">Growing</div>
+      </div>
+      <div class="scam-row">
+        <div class="scam-dot" style="background:#34C759;"></div>
+        <div class="scam-text">Contracts with missing UAE license info</div>
+        <div class="scam-count">Check always</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="tabbar">
+    <div class="tb-item on">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M2 20V9.5L11 2l9 7.5V20h-5.5v-7h-7v7H2z" fill="#FF6B00"/></svg>
+      <span class="tb-label" style="color:#FF6B00;">Home</span>
+    </div>
+    <div class="tb-item"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 2.5h16a1.5 1.5 0 011.5 1.5v10a1.5 1.5 0 01-1.5 1.5H7l-5 5.5V4a1.5 1.5 0 011.5-1.5z" stroke="rgba(0,0,0,.3)" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="tb-label">Chat</span></div>
+    <div class="tb-item"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="1.5" y="4.5" width="19" height="13" rx="2.5" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><path d="M1.5 9.5h19" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/></svg><span class="tb-label">Services</span></div>
+    <div class="tb-item"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M2 20V9.5L11 2l9 7.5V20H2z" stroke="rgba(0,0,0,.3)" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="tb-label">Cases</span></div>
+    <div class="tb-item"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="8" r="3.5" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><path d="M3 20c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="rgba(0,0,0,.3)" stroke-width="1.5" stroke-linecap="round"/></svg><span class="tb-label">Profile</span></div>
+  </div>
+</div>
+<div class="phone-label">Screen 11a · Input</div>
+</div>
+
+<!-- PHONE 2: High risk result -->
+<div class="phone-wrap">
+<div class="phone">
+  <div class="sbar">
+    <span class="sbar-time">9:41</span>
+    <div class="sbar-icons">
+      <svg width="17" height="12" viewBox="0 0 17 12" fill="none"><rect x="0" y="7" width="3" height="5" rx="1" fill="#1C1C1E"/><rect x="4.5" y="5" width="3" height="7" rx="1" fill="#1C1C1E"/><rect x="9" y="2.5" width="3" height="9.5" rx="1" fill="#1C1C1E"/><rect x="13.5" y="0" width="3" height="12" rx="1" fill="#1C1C1E"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><circle cx="8" cy="10.5" r="1.5" fill="#1C1C1E"/><path d="M3.5 7C4.8 5.7 6.3 5 8 5s3.2.7 4.5 2" stroke="#1C1C1E" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M1 4C2.9 2.1 5.3 1 8 1s5.1 1.1 7 3" stroke="#1C1C1E" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0" y="1" width="21" height="10" rx="3" stroke="#1C1C1E" stroke-width="1.2"/><rect x="1.5" y="2.5" width="16" height="7" rx="1.8" fill="#1C1C1E"/><path d="M22.5 4v4a2 2 0 000-4z" fill="#1C1C1E" opacity=".4"/></svg>
+    </div>
+  </div>
+
+  <div class="pg-header">
+    <div class="header-row">
+      <div class="back-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M8 2L4 6l4 4" stroke="rgba(0,0,0,.5)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div>
+        <div class="pg-title">Scam</div>
+        <span class="pg-grad">Result ›</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll">
+
+    <!-- Risk verdict -->
+    <div class="risk-card high">
+      <div class="risk-icon">
+        <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M13 4v9M13 16.5v1.5" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M2 22L13 3l11 19H2z" stroke="#fff" stroke-width="2" stroke-linejoin="round" fill="none"/></svg>
+      </div>
+      <div class="risk-level">HIGH RISK — Likely Scam</div>
+      <div class="risk-sub">3 red flags detected · Do not respond or pay</div>
+    </div>
+
+    <!-- Input preview -->
+    <div class="input-preview">
+      <div class="input-preview-label">Text you checked</div>
+      <div class="input-preview-text">"Congratulations! You have been selected for a Senior Engineer position at Dubai Petroleum. We require AED 1,500 for your UAE visa processing fee. Please send payment to account #..."</div>
+    </div>
+
+    <!-- Red flags -->
+    <div class="flags-card">
+      <div class="flags-header">
+        <div class="flags-header-icon">
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 2v5M6.5 8.5v1" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><path d="M1.5 11L6.5 2 11.5 11H1.5z" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="flags-header-title">3 red flags found</div>
+      </div>
+      <div class="flags-body">
+        <div class="flag-item">
+          <div class="flag-num">1</div>
+          <div>
+            <div class="flag-title">Upfront visa fee request</div>
+            <div class="flag-desc">Legitimate employers never charge for UAE visa processing. This is illegal under UAE Labor Law Article 17. The employer must pay all visa costs.</div>
+          </div>
+        </div>
+        <div class="flag-item">
+          <div class="flag-num">2</div>
+          <div>
+            <div class="flag-title">Government company impersonation</div>
+            <div class="flag-desc">Dubai Petroleum is a government-owned entity. They recruit only through official channels — never via WhatsApp or informal messages.</div>
+          </div>
+        </div>
+        <div class="flag-item">
+          <div class="flag-num">3</div>
+          <div>
+            <div class="flag-title">Unsolicited job offer</div>
+            <div class="flag-desc">You did not apply for this role. Receiving an unexpected job offer asking for payment is a classic UAE employment scam pattern.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Report row -->
+    <div class="report-row">
+      <div style="font-size:18px;flex-shrink:0;">🛡</div>
+      <div class="report-text">Report this to UAE Cybercrime Unit at <strong>eCrime.ae</strong> or call <strong>999</strong>. Do not pay or share any personal information.</div>
+      <div class="report-btn">Report</div>
+    </div>
+
+    <!-- Actions -->
+    <div class="action-row">
+      <div class="btn-primary">Ask AI about this</div>
+      <div class="btn-secondary">Check another</div>
+    </div>
+
+  </div>
+
+  <div class="tabbar">
+    <div class="tb-item on">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M2 20V9.5L11 2l9 7.5V20h-5.5v-7h-7v7H2z" fill="#FF6B00"/></svg>
+      <span class="tb-label" style="color:#FF6B00;">Home</span>
+    </div>
+    <div class="tb-item"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 2.5h16a1.5 1.5 0 011.5 1.5v10a1.5 1.5 0 01-1.5 1.5H7l-5 5.5V4a1.5 1.5 0 011.5-1.5z" stroke="rgba(0,0,0,.3)" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="tb-label">Chat</span></div>
+    <div class="tb-item"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="1.5" y="4.5" width="19" height="13" rx="2.5" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><path d="M1.5 9.5h19" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/></svg><span class="tb-label">Services</span></div>
+    <div class="tb-item"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M2 20V9.5L11 2l9 7.5V20H2z" stroke="rgba(0,0,0,.3)" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="tb-label">Cases</span></div>
+    <div class="tb-item"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="8" r="3.5" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><path d="M3 20c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="rgba(0,0,0,.3)" stroke-width="1.5" stroke-linecap="round"/></svg><span class="tb-label">Profile</span></div>
+  </div>
+</div>
+<div class="phone-label">Screen 11b · High Risk Result</div>
+</div>
+
+<!-- ANNOTATIONS -->
+<div class="ann">
+  <div>
+    <div class="ann-screen">Screen 11</div>
+    <div class="ann-title">Scam Checker</div>
+    <div class="ann-sub">Paste any message, job offer, or contract clause. AI checks against UAE scam patterns and illegal clause databases in seconds.</div>
+  </div>
+
+  <div class="ann-card">
+    <div class="ann-card-title">Type tabs</div>
+    <div class="ann-card-desc">Message · Contract · Job offer · Other. Changes the AI model's focus — job offer mode checks for recruitment scams, contract mode focuses on illegal clauses.</div>
+  </div>
+
+  <div class="ann-card">
+    <div class="ann-card-title">Common scams list</div>
+    <div class="ann-card-desc">Shown on the input screen — educates users on what to watch for before they even check anything. Red = very high risk, orange = common, green = check always.</div>
+  </div>
+
+  <div class="ann-card">
+    <div class="ann-card-title">Risk verdict card</div>
+    <div class="ann-card-desc">3 levels: HIGH RISK (red gradient) · MEDIUM RISK (orange gradient) · LOOKS SAFE (green gradient). Always shown at the top so the verdict is instant — user sees it before reading anything.</div>
+  </div>
+
+  <div class="ann-card">
+    <div class="ann-card-title">Red flags</div>
+    <div class="ann-card-desc">Each flag is numbered, titled, and explained in plain language. References specific UAE law when relevant (Labor Law Article 17 etc.). Real and actionable — not vague warnings.</div>
+  </div>
+
+  <div class="ann-card">
+    <div class="ann-card-title">Report button</div>
+    <div class="ann-card-desc">Links to eCrime.ae and shows 999. Appears only on HIGH RISK results. Bright red "Report" button takes user directly to UAE Cybercrime reporting portal.</div>
+  </div>
+
+  <div class="spec-block">
+    <div class="spec-lbl">Specs</div>
+    <div class="spec-row"><span class="spec-k">High risk card</span><span class="spec-v">#DC2626→#991B1B</span></div>
+    <div class="spec-row"><span class="spec-k">Safe card</span><span class="spec-v">#059669→#047857</span></div>
+    <div class="spec-row"><span class="spec-k">Flags bg</span><span class="spec-v">#FEF2F2</span></div>
+    <div class="spec-row"><span class="spec-k">Flag num</span><span class="spec-v">#DC2626</span></div>
+    <div class="spec-row"><span class="spec-k">Report btn</span><span class="spec-v">#DC2626</span></div>
+    <div class="spec-row"><span class="spec-k">Check btn</span><span class="spec-v o">#FF6B00</span></div>
+  </div>
+</div>
+
+</body>
+</html>

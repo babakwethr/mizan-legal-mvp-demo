@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Mizan — Screen 19 · Profile & Settings</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{
+  background:#D1D1D6;min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display',sans-serif;
+  padding:48px 32px;gap:52px;flex-wrap:wrap;
+}
+.page-meta{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.07);border-radius:100px;padding:5px 14px;font-size:11px;font-weight:600;color:rgba(0,0,0,.4);letter-spacing:.06em;white-space:nowrap;}
+.phone-wrap{display:flex;flex-direction:column;align-items:center;gap:14px;}
+.phone-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(0,0,0,.28);}
+.phone{width:390px;height:844px;background:#E8E8ED;border-radius:54px;border:10px solid #1C1C1E;overflow:hidden;position:relative;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 32px 72px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.18);display:flex;flex-direction:column;}
+.phone::before{content:'';position:absolute;top:12px;left:50%;transform:translateX(-50%);width:120px;height:34px;background:#1C1C1E;border-radius:20px;z-index:100;}
+.sbar{height:56px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 10px;z-index:10;flex-shrink:0;background:#E8E8ED;}
+.sbar-time{font-size:15px;font-weight:700;color:#1C1C1E;letter-spacing:-.02em;}
+.sbar-icons{display:flex;align-items:center;gap:5px;}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;padding:0 18px 14px;display:flex;flex-direction:column;gap:12px;scrollbar-width:none;}
+.scroll::-webkit-scrollbar{display:none;}
+.sec-lbl{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(0,0,0,.3);padding:4px 2px 0;}
+
+/* PROFILE HERO */
+.profile-hero{
+  background:linear-gradient(135deg,#1B3A6B,#2563EB);
+  border-radius:0 0 24px 24px;
+  padding:16px 22px 22px;
+  flex-shrink:0;
+}
+.profile-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+.profile-title{font-size:17px;font-weight:900;color:#fff;letter-spacing:-.03em;}
+.edit-btn{background:rgba(255,255,255,.15);border-radius:100px;padding:6px 14px;font-size:11px;font-weight:700;color:#fff;cursor:pointer;}
+.avatar-row{display:flex;align-items:center;gap:14px;}
+.avatar{width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,#FF6B00,#E91E8C);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:#fff;flex-shrink:0;border:2.5px solid rgba(255,255,255,.3);}
+.avatar-info{}
+.avatar-name{font-size:20px;font-weight:900;color:#fff;letter-spacing:-.04em;margin-bottom:3px;}
+.avatar-meta{font-size:11px;color:rgba(255,255,255,.55);}
+.plan-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:linear-gradient(135deg,#FF6B00,#E91E8C);
+  border-radius:100px;padding:6px 14px;
+  margin-top:14px;cursor:pointer;
+  box-shadow:0 3px 12px rgba(255,107,0,.3);
+}
+.plan-badge-text{font-size:11px;font-weight:800;color:#fff;}
+.plan-badge-arr{font-size:12px;color:rgba(255,255,255,.7);}
+
+/* STAT ROW */
+.profile-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-top:12px;}
+.p-stat{background:rgba(255,255,255,.12);border-radius:12px;padding:11px 8px;text-align:center;}
+.p-stat-num{font-size:20px;font-weight:900;color:#fff;letter-spacing:-.04em;line-height:1;}
+.p-stat-lbl{font-size:9px;font-weight:700;color:rgba(255,255,255,.45);margin-top:3px;text-transform:uppercase;letter-spacing:.05em;}
+
+/* SETTINGS GROUP */
+.settings-group{background:#fff;border-radius:16px;overflow:visible;box-shadow:0 1px 3px rgba(0,0,0,.06);}
+.settings-row{display:flex;align-items:center;gap:13px;padding:14px 15px;border-bottom:1px solid rgba(0,0,0,.05);cursor:pointer;background:#fff;}
+.settings-row:first-child{border-radius:16px 16px 0 0;}
+.settings-row:last-child{border-bottom:none;border-radius:0 0 16px 16px;}
+.settings-row:first-child:last-child{border-radius:16px;}
+.settings-icon{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.settings-label{flex:1;}
+.settings-name{font-size:14px;font-weight:700;color:#1C1C1E;letter-spacing:-.02em;}
+.settings-sub{font-size:11px;color:rgba(0,0,0,.35);margin-top:1px;}
+.settings-right{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.settings-val{font-size:12px;color:rgba(0,0,0,.35);font-weight:600;}
+.settings-arr{color:rgba(0,0,0,.2);font-size:16px;}
+
+/* Toggle switch */
+.toggle{width:44px;height:26px;border-radius:13px;background:#E8E8ED;position:relative;cursor:pointer;transition:background .2s;flex-shrink:0;}
+.toggle.on{background:#FF6B00;}
+.toggle-knob{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.2);transition:transform .2s;}
+.toggle.on .toggle-knob{transform:translateX(18px);}
+
+/* Danger zone */
+.danger-row{display:flex;align-items:center;gap:13px;padding:14px 15px;background:#fff;border-radius:14px;box-shadow:0 1px 3px rgba(0,0,0,.06);cursor:pointer;}
+.danger-icon{width:34px;height:34px;border-radius:10px;background:#FEF2F2;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.danger-name{font-size:14px;font-weight:700;color:#DC2626;flex:1;}
+
+/* Version */
+.version-row{text-align:center;padding:4px 0 8px;}
+.version-text{font-size:11px;color:rgba(0,0,0,.3);}
+.version-sub{font-size:10px;color:rgba(0,0,0,.2);margin-top:2px;}
+
+/* TABBAR */
+.tabbar{height:82px;background:#fff;border-top:1px solid rgba(0,0,0,.08);display:flex;align-items:flex-start;padding-top:8px;flex-shrink:0;}
+.tb-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:4px 0;}
+.tb-label{font-size:9px;font-weight:700;color:rgba(0,0,0,.3);}
+.tb-item.on .tb-label{color:#FF6B00;}
+
+/* ANN */
+.ann{max-width:260px;display:flex;flex-direction:column;gap:12px;}
+.ann-screen{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(0,0,0,.3);margin-bottom:2px;}
+.ann-title{font-size:20px;font-weight:900;color:#1C1C1E;letter-spacing:-.04em;margin-bottom:4px;}
+.ann-sub{font-size:13px;color:rgba(0,0,0,.45);line-height:1.6;margin-bottom:8px;}
+.ann-card{background:#fff;border-radius:12px;padding:13px 15px;box-shadow:0 1px 4px rgba(0,0,0,.06);border-left:3px solid #FF6B00;}
+.ann-card-title{font-size:11px;font-weight:800;color:#1C1C1E;margin-bottom:4px;}
+.ann-card-desc{font-size:11px;color:rgba(0,0,0,.45);line-height:1.55;}
+.spec-block{background:#1C1C1E;border-radius:12px;padding:14px 16px;}
+.spec-lbl{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:10px;}
+.spec-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;}
+.spec-row+.spec-row{border-top:1px solid rgba(255,255,255,.06);}
+.spec-k{font-size:11px;color:rgba(255,255,255,.38);}
+.spec-v{font-size:11px;font-weight:700;color:#fff;}
+.spec-v.o{color:#FF6B00;}
+</style>
+</head>
+<body>
+<div class="page-meta">Mizan · Screen 19 — Profile & Settings</div>
+
+<div class="phone-wrap">
+<div class="phone">
+  <div class="sbar" style="background:#1B3A6B;">
+    <span class="sbar-time" style="color:#fff;">9:41</span>
+    <div class="sbar-icons">
+      <svg width="17" height="12" viewBox="0 0 17 12" fill="none"><rect x="0" y="7" width="3" height="5" rx="1" fill="#fff" opacity=".7"/><rect x="4.5" y="5" width="3" height="7" rx="1" fill="#fff" opacity=".7"/><rect x="9" y="2.5" width="3" height="9.5" rx="1" fill="#fff" opacity=".7"/><rect x="13.5" y="0" width="3" height="12" rx="1" fill="#fff"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><circle cx="8" cy="10.5" r="1.5" fill="#fff"/><path d="M3.5 7C4.8 5.7 6.3 5 8 5s3.2.7 4.5 2" stroke="#fff" stroke-width="1.4" stroke-linecap="round" fill="none" opacity=".7"/><path d="M1 4C2.9 2.1 5.3 1 8 1s5.1 1.1 7 3" stroke="#fff" stroke-width="1.4" stroke-linecap="round" fill="none" opacity=".4"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0" y="1" width="21" height="10" rx="3" stroke="#fff" stroke-width="1.2" opacity=".5"/><rect x="1.5" y="2.5" width="14" height="7" rx="1.8" fill="#fff"/><path d="M22.5 4v4a2 2 0 000-4z" fill="#fff" opacity=".4"/></svg>
+    </div>
+  </div>
+
+  <!-- Profile hero — extends into status bar area -->
+  <div class="profile-hero">
+    <div class="profile-top">
+      <div class="profile-title">My Profile</div>
+      <div class="edit-btn">Edit ›</div>
+    </div>
+    <div class="avatar-row">
+      <div class="avatar">S</div>
+      <div class="avatar-info">
+        <div class="avatar-name">Sarah Al-Mansouri</div>
+        <div class="avatar-meta">Member since Jan 2024 · ID: MZN-4821</div>
+        <div class="plan-badge" style="margin-top:8px;">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1L5 4h2L6 1z" fill="#fff"/><path d="M3 4.5L2 7.5h2L3 4.5z" fill="#fff" opacity=".8"/><path d="M9 4.5L8 7.5h2L9 4.5z" fill="#fff" opacity=".8"/><line x1="2" y1="7.5" x2="10" y2="7.5" stroke="#fff" stroke-width="1" stroke-linecap="round"/><line x1="6" y1="7.5" x2="6" y2="10" stroke="#fff" stroke-width="1" stroke-linecap="round"/></svg>
+          <span class="plan-badge-text">Basic Plan</span>
+          <span class="plan-badge-arr">→ Upgrade</span>
+        </div>
+      </div>
+    </div>
+    <div class="profile-stats">
+      <div class="p-stat">
+        <div class="p-stat-num">2</div>
+        <div class="p-stat-lbl">Cases</div>
+      </div>
+      <div class="p-stat">
+        <div class="p-stat-num">8</div>
+        <div class="p-stat-lbl">Submissions</div>
+      </div>
+      <div class="p-stat">
+        <div class="p-stat-num">7</div>
+        <div class="p-stat-lbl">Documents</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll">
+
+    <!-- Personal info -->
+    <div class="sec-lbl">Personal Information</div>
+    <div class="settings-group">
+      <div class="settings-row">
+        <div class="settings-icon" style="background:#EEF2FF;">
+          <svg width="17" height="17" viewBox="0 0 17 17" fill="none"><circle cx="8.5" cy="6" r="3" stroke="#1A56DB" stroke-width="1.3"/><path d="M2.5 15c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke="#1A56DB" stroke-width="1.3" stroke-linecap="round"/></svg>
+        </div>
+        <div class="settings-label">
+          <div class="settings-name">Full Name</div>
+          <div class="settings-sub">Sarah Al-Mansouri</div>
+        </div>
+        <div class="settings-right"><div class="settings-arr">›</div></div>
+      </div>
+      <div class="settings-row">
+        <div class="settings-icon" style="background:#EEF2FF;">
+          <svg width="17" height="17" viewBox="0 0 17 17" fill="none"><rect x="1.5" y="3.5" width="14" height="10" rx="2" stroke="#1A56DB" stroke-width="1.3"/><path d="M1.5 7l7 4.5L15.5 7" stroke="#1A56DB" stroke-width="1.3" stroke-linecap="round"/></svg>
+        </div>
+        <div class="settings-label">
+          <div class="settings-name">Email</div>
+          <div class="settings-sub">sarah@email.com</div>
+        </div>
+        <div class="settings-right"><div class="settings-arr">›</div></div>
+      </div>
+      <div class="settings-row">
+        <div class="settings-icon" style="background:#EEF2FF;">
+          <svg width="17" height="17" viewBox="0 0 17 17" fill="none"><path d="M4 2.5C4 2.5 2.5 4 2.5 6.5c0 4 4 7.5 7.5 7.5 2.5 0 4-1.5 4-1.5L13 9l-2.5 1.5S9 9 8 8c-1-1-1.5-2.5-1.5-2.5L8 3.5 4 2.5z" stroke="#1A56DB" stroke-width="1.3" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="settings-label">
+          <div class="settings-name">Phone</div>
+          <div class="settings-sub">+971 50 123 4567</div>
+        </div>
+        <div class="settings-right"><div class="settings-arr">›</div></div>
+      </div>
+      <div class="settings-row">
+        <div class="settings-icon" style="background:#EEF2FF;">
+          <svg width="17" height="17" viewBox="0 0 17 17" fill="none"><rect x="1.5" y="3" width="14" height="11" rx="2" stroke="#1A56DB" stroke-width="1.3"/><path d="M5 3V2M12 3V2" stroke="#1A56DB" stroke-width="1.3" stroke-linecap="round"/><path d="M1.5 7.5h14" stroke="#1A56DB" stroke-width="1.3"/></svg>
+        </div>
+        <div class="settings-label">
+          <div class="settings-name">Visa type & Emirates</div>
+          <div class="settings-sub">Employment visa · Dubai</div>
+        </div>
+        <div class="settings-right"><div class="settings-arr">›</div></div>
+      </div>
+    </div>
+
+    <!-- Subscription -->
+    <div class="sec-lbl">Subscription</div>
+    <div class="settings-group">
+      <div class="settings-row">
+        <div class="settings-icon" style="background:#FFF0E6;">
+          <svg width="17" height="17" viewBox="0 0 17 17" fill="none"><rect x="1.5" y="5.5" width="14" height="8" rx="2" stroke="#FF6B00" stroke-width="1.4"/><path d="M1.5 9h14" stroke="#FF6B00" stroke-width="1.3"/><path d="M5 5.5V4a3.5 3.5 0 017 0v1.5" stroke="#FF6B00" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </div>
+        <div class="settings-label">
+          <div class="settings-name">Current plan</div>
+          <div class="settings-sub">Basic · AED 29/month · Renews Apr 1</div>
+        </div>
+        <div class="settings-right">
+          <div style="background:#FFF0E6;color:#FF6B00;border-radius:100px;padding:4px 10px;font-size:10px;font-weight:800;">Upgrade</div>
+        </div>
+      </div>
+      <div class="settings-row">
+        <div class="settings-icon" style="background:#ECFDF5;">
+          <svg width="17" height="17" viewBox="0 0 17 17" fill="none"><rect x="1.5" y="4" width="14" height="10" rx="2" stroke="#059669" stroke-width="1.3"/><path d="M1.5 8h14" stroke="#059669" stroke-width="1.3"/><path d="M5 5.5V3.5M12 5.5V3.5" stroke="#059669" stroke-width="1.3" stroke-linecap="round"/></svg>
+        </div>
+        <div class="settings-label">
+          <div class="settings-name">Billing & invoices</div>
+          <div class="settings-sub">Next charge Apr 1, 2025</div>
+        </div>
+        <div class="settings-right"><div class="settings-arr">›</div></div>
+      </div>
+    </div>
+
+    <!-- Preferences -->
+    <div class="sec-lbl">Preferences</div>
+    <div class="settings-group">
+      <div class="settings-row">
+        <div class="settings-icon" style="background:#EDE9FE;">
+          <svg width="17" height="17" viewBox="0 0 17 17" fill="none"><circle cx="8.5" cy="8.5" r="6" stroke="#7C3AED" stroke-width="1.3"/><path d="M8.5 5.5v4l2.5 1.5" stroke="#7C3AED" stroke-width="1.3" stroke-linecap="round"/></svg>
+        </div>
+        <div class="settings-label">
+          <div class="settings-name">App language</div>
+          <div class="settings-sub">English</div>
+        </div>
+        <div class="settings-right"><div class="settings-val">EN</div><div class="settings-arr">›</div></div>
+      </div>
+      <div class="settings-row">
+        <div class="settings-icon" style="background:#FFF5E6;">
+          <svg width="17" height="17" viewBox="0 0 17 17" fill="none"><path d="M8.5 2v1.5M8.5 13.5V15M3.2 4.2l1 1M12.8 12.8l1 1M2 8.5h1.5M13.5 8.5H15M4.2 12.8l1-1M11.8 4.2l1-1" stroke="#FF9500" stroke-width="1.3" stroke-linecap="round"/><circle cx="8.5" cy="8.5" r="3" stroke="#FF9500" stroke-width="1.3"/></svg>
+        </div>
+        <div class="settings-label">
+          <div class="settings-name">Deadline reminders</div>
+          <div class="settings-sub">30 days · 7 days · 1 day before</div>
+        </div>
+        <div class="settings-right">
+          <div class="toggle on"><div class="toggle-knob"></div></div>
+        </div>
+      </div>
+      <div class="settings-row">
+        <div class="settings-icon" style="background:#EEF2FF;">
+          <svg width="17" height="17" viewBox="0 0 17 17" fill="none"><path d="M8.5 1.5A5.5 5.5 0 0114 7v3l1.5 2.5H1.5L3 10V7a5.5 5.5 0 015.5-5.5z" stroke="#1A56DB" stroke-width="1.3" stroke-linejoin="round"/><path d="M6.5 13a2 2 0 004 0" stroke="#1A56DB" stroke-width="1.3" stroke-linecap="round"/></svg>
+        </div>
+        <div class="settings-label">
+          <div class="settings-name">Legal news alerts</div>
+          <div class="settings-sub">Personalized for Employment visa</div>
+        </div>
+        <div class="settings-right">
+          <div class="toggle on"><div class="toggle-knob"></div></div>
+        </div>
+      </div>
+      <div class="settings-row">
+        <div class="settings-icon" style="background:#ECFDF5;">
+          <svg width="17" height="17" viewBox="0 0 17 17" fill="none"><path d="M8.5 1.5L4.5 4v5.5c0 3.3 1.8 6 4 7 2.2-1 4-3.7 4-7V4L8.5 1.5z" stroke="#059669" stroke-width="1.3" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="settings-label">
+          <div class="settings-name">Biometric login</div>
+          <div class="settings-sub">Face ID · iPhone 14 Pro</div>
+        </div>
+        <div class="settings-right">
+          <div class="toggle on"><div class="toggle-knob"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Support -->
+    <div class="sec-lbl">Support</div>
+    <div class="settings-group">
+      <div class="settings-row">
+        <div class="settings-icon" style="background:#EEF2FF;">
+          <svg width="17" height="17" viewBox="0 0 17 17" fill="none"><circle cx="8.5" cy="8.5" r="6" stroke="#1A56DB" stroke-width="1.3"/><path d="M6.5 6.5a2 2 0 114 0c0 1.5-2 2-2 2.5" stroke="#1A56DB" stroke-width="1.3" stroke-linecap="round"/><circle cx="8.5" cy="11" r=".8" fill="#1A56DB"/></svg>
+        </div>
+        <div class="settings-label">
+          <div class="settings-name">Help centre</div>
+        </div>
+        <div class="settings-right"><div class="settings-arr">›</div></div>
+      </div>
+      <div class="settings-row">
+        <div class="settings-icon" style="background:#EDE9FE;">
+          <svg width="17" height="17" viewBox="0 0 17 17" fill="none"><path d="M2.5 3.5h12a1 1 0 011 1v7a1 1 0 01-1 1H5.5l-4 4V4.5a1 1 0 011-1z" stroke="#7C3AED" stroke-width="1.3" stroke-linejoin="round"/><path d="M6 8h5M6 10.5h3" stroke="#7C3AED" stroke-width="1.2" stroke-linecap="round"/></svg>
+        </div>
+        <div class="settings-label">
+          <div class="settings-name">Contact support</div>
+        </div>
+        <div class="settings-right"><div class="settings-arr">›</div></div>
+      </div>
+      <div class="settings-row">
+        <div class="settings-icon" style="background:#ECFDF5;">
+          <svg width="17" height="17" viewBox="0 0 17 17" fill="none"><path d="M8.5 1.5L3 4v5.5c0 3.3 1.8 6 4 7 2.2-1 4-3.7 4-7V4L8.5 1.5z" stroke="#059669" stroke-width="1.3" stroke-linejoin="round"/><path d="M6.5 8.5l1.5 1.5 2.5-2.5" stroke="#059669" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="settings-label">
+          <div class="settings-name">Privacy policy</div>
+        </div>
+        <div class="settings-right"><div class="settings-arr">›</div></div>
+      </div>
+    </div>
+
+    <!-- Danger -->
+    <div class="danger-row">
+      <div class="danger-icon">
+        <svg width="17" height="17" viewBox="0 0 17 17" fill="none"><path d="M2.5 4.5h12M6.5 4.5V3a1 1 0 011-1h2a1 1 0 011 1v1.5M6.5 7v6M10.5 7v6M3.5 4.5l.8 9a1 1 0 001 .9h6.4a1 1 0 001-.9l.8-9" stroke="#DC2626" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="danger-name">Sign out</div>
+      <div class="settings-arr" style="color:rgba(220,38,38,.3);">›</div>
+    </div>
+
+    <div class="version-row">
+      <div class="version-text">Mizan ميزان</div>
+      <div class="version-sub">Version 1.0.0 · Built in Dubai 🇦🇪</div>
+    </div>
+
+  </div>
+
+  <div class="tabbar">
+    <div class="tb-item"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M2 20V9.5L11 2l9 7.5V20h-5.5v-7h-7v7H2z" stroke="rgba(0,0,0,.3)" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="tb-label">Home</span></div>
+    <div class="tb-item"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 2.5h16a1.5 1.5 0 011.5 1.5v10a1.5 1.5 0 01-1.5 1.5H7l-5 5.5V4a1.5 1.5 0 011.5-1.5z" stroke="rgba(0,0,0,.3)" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="tb-label">Chat</span></div>
+    <div class="tb-item"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="1.5" y="4.5" width="19" height="13" rx="2.5" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><path d="M1.5 9.5h19" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/></svg><span class="tb-label">Services</span></div>
+    <div class="tb-item"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M2 20V9.5L11 2l9 7.5V20H2z" stroke="rgba(0,0,0,.3)" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="tb-label">Cases</span></div>
+    <div class="tb-item on">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="8" r="3.5" fill="#FF6B00"/><path d="M3 20c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="#FF6B00" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span class="tb-label" style="color:#FF6B00;">Profile</span>
+    </div>
+  </div>
+</div>
+<div class="phone-label">Screen 19 · Profile & Settings</div>
+</div>
+
+<!-- ANNOTATIONS -->
+<div class="ann">
+  <div>
+    <div class="ann-screen">Screen 19</div>
+    <div class="ann-title">Profile & Settings</div>
+    <div class="ann-sub">Accessible from the Profile tab. Shows the user's identity, plan, stats, and all app preferences in one clean scroll.</div>
+  </div>
+  <div class="ann-card">
+    <div class="ann-card-title">Profile hero</div>
+    <div class="ann-card-desc">Navy gradient extends behind the status bar — the status bar icons turn white. Avatar initial circle (orange→pink gradient), name, member ID. Plan badge shows current plan with "→ Upgrade" inline. 3 stat chips: Cases · Submissions · Documents.</div>
+  </div>
+  <div class="ann-card">
+    <div class="ann-card-title">Personal information</div>
+    <div class="ann-card-desc">Full name · Email · Phone · Visa type & Emirate. These four fields power personalization across the entire app — news feed, deadline tracker, lawyer matching, and AI context. All editable.</div>
+  </div>
+  <div class="ann-card">
+    <div class="ann-card-title">Subscription section</div>
+    <div class="ann-card-desc">Shows current plan (Basic, AED 29/month), renewal date, and an orange "Upgrade" pill. Billing & invoices row below. Tapping the plan row opens the subscription upgrade screen with all 4 plan options.</div>
+  </div>
+  <div class="ann-card">
+    <div class="ann-card-title">Preferences with toggles</div>
+    <div class="ann-card-desc">App language (EN) · Deadline reminders (on, orange toggle) · Legal news alerts (on) · Biometric login (on). Orange toggle for active, gray for inactive. Toggles operate in-place with no page navigation.</div>
+  </div>
+  <div class="ann-card">
+    <div class="ann-card-title">Sign out & version</div>
+    <div class="ann-card-desc">Red sign out row at the bottom (not buried in a submenu). Below it: "Mizan ميزان · Version 1.0.0 · Built in Dubai 🇦🇪" — small but deliberate brand moment at the very end of the scroll.</div>
+  </div>
+  <div class="spec-block">
+    <div class="spec-lbl">Specs</div>
+    <div class="spec-row"><span class="spec-k">Hero bg</span><span class="spec-v">#1B3A6B→#2563EB</span></div>
+    <div class="spec-row"><span class="spec-k">Avatar</span><span class="spec-v o">#FF6B00→#E91E8C</span></div>
+    <div class="spec-row"><span class="spec-k">Toggle on</span><span class="spec-v o">#FF6B00</span></div>
+    <div class="spec-row"><span class="spec-k">Toggle off</span><span class="spec-v">#E8E8ED</span></div>
+    <div class="spec-row"><span class="spec-k">Upgrade pill</span><span class="spec-v o">#FFF0E6</span></div>
+    <div class="spec-row"><span class="spec-k">Sign out</span><span class="spec-v">#DC2626</span></div>
+  </div>
+</div>
+
+</body>
+</html>

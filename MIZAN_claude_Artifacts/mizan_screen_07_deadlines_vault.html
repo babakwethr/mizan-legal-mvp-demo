@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Mizan — Screen 07 · Deadlines & Vault</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{
+  background:#D1D1D6;min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display',sans-serif;
+  padding:48px 32px;gap:52px;flex-wrap:wrap;
+}
+.page-meta{
+  position:fixed;top:16px;left:50%;transform:translateX(-50%);
+  background:rgba(0,0,0,.07);border-radius:100px;padding:5px 14px;
+  font-size:11px;font-weight:600;color:rgba(0,0,0,.4);letter-spacing:.06em;white-space:nowrap;
+}
+
+/* ── PHONE ── */
+.phone-wrap{display:flex;flex-direction:column;align-items:center;gap:14px;}
+.phone-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(0,0,0,.28);}
+.phone{
+  width:390px;height:844px;background:#E8E8ED;
+  border-radius:54px;border:10px solid #1C1C1E;overflow:hidden;position:relative;
+  box-shadow:0 0 0 1px rgba(255,255,255,.12),0 32px 72px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.18);
+  display:flex;flex-direction:column;
+}
+.phone::before{
+  content:'';position:absolute;top:12px;left:50%;transform:translateX(-50%);
+  width:120px;height:34px;background:#1C1C1E;border-radius:20px;z-index:100;
+}
+
+/* ── STATUS BAR ── */
+.sbar{
+  height:56px;display:flex;align-items:flex-end;justify-content:space-between;
+  padding:0 28px 10px;z-index:10;flex-shrink:0;background:#E8E8ED;
+}
+.sbar-time{font-size:15px;font-weight:700;color:#1C1C1E;letter-spacing:-.02em;}
+.sbar-icons{display:flex;align-items:center;gap:5px;}
+
+/* ── PAGE HEADER ── */
+.pg-header{
+  padding:4px 20px 14px;background:#E8E8ED;flex-shrink:0;
+}
+.pg-title{font-size:26px;font-weight:900;color:#1C1C1E;letter-spacing:-.04em;text-transform:uppercase;line-height:1.05;margin-bottom:2px;}
+.pg-title-grad{
+  font-size:26px;font-weight:900;text-transform:uppercase;letter-spacing:-.04em;line-height:1.0;
+  background:linear-gradient(to right,#FF6B00,#E91E8C,#6B21A8);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;display:block;margin-bottom:12px;
+}
+
+/* ── SECTION TABS ── */
+.sec-tabs{
+  display:flex;background:#fff;border-radius:12px;padding:3px;gap:3px;
+  box-shadow:0 1px 3px rgba(0,0,0,.06);
+}
+.sec-tab{
+  flex:1;text-align:center;padding:8px;border-radius:9px;
+  font-size:12px;font-weight:800;color:rgba(0,0,0,.35);cursor:pointer;transition:all .15s;
+}
+.sec-tab.on{background:#FF6B00;color:#fff;box-shadow:0 2px 8px rgba(255,107,0,.35);}
+
+/* ── SCROLL ── */
+.scroll{
+  flex:1;overflow-y:auto;overflow-x:hidden;
+  padding:14px 18px;display:flex;flex-direction:column;gap:10px;
+  scrollbar-width:none;
+}
+.scroll::-webkit-scrollbar{display:none;}
+
+/* ── SEC LABEL ── */
+.sec-lbl{
+  font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:rgba(0,0,0,.3);padding:2px 0;
+}
+
+/* ── STATS ROW ── */
+.stats-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;}
+.stat-card{
+  background:#fff;border-radius:14px;padding:12px;
+  box-shadow:0 1px 3px rgba(0,0,0,.06);text-align:center;
+}
+.stat-num{font-size:22px;font-weight:900;letter-spacing:-.04em;line-height:1;}
+.stat-lbl{font-size:9px;font-weight:700;color:rgba(0,0,0,.35);margin-top:3px;text-transform:uppercase;letter-spacing:.06em;}
+
+/* ── DEADLINE CARDS ── */
+.dl-card{
+  background:#fff;border-radius:16px;overflow:hidden;
+  box-shadow:0 1px 3px rgba(0,0,0,.06),0 2px 8px rgba(0,0,0,.04);
+}
+.dl-card-inner{display:flex;align-items:center;gap:12px;padding:13px 15px;}
+.dl-bar{width:4px;border-radius:2px;align-self:stretch;flex-shrink:0;}
+.dl-icon{
+  width:38px;height:38px;border-radius:11px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.dl-info{flex:1;min-width:0;}
+.dl-name{font-size:14px;font-weight:800;color:#1C1C1E;letter-spacing:-.02em;}
+.dl-meta{font-size:11px;color:rgba(0,0,0,.38);margin-top:2px;}
+.dl-right{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0;}
+.dl-days{font-size:22px;font-weight:900;letter-spacing:-.04em;line-height:1;}
+.dl-unit{font-size:9px;font-weight:700;color:rgba(0,0,0,.35);text-transform:uppercase;}
+.dl-renew{
+  background:#FF6B00;color:#fff;border-radius:100px;
+  padding:5px 13px;font-size:11px;font-weight:800;
+  box-shadow:0 2px 8px rgba(255,107,0,.3);cursor:pointer;
+}
+.dl-badge{
+  border-radius:100px;padding:4px 10px;font-size:11px;font-weight:800;
+}
+
+/* Expand row */
+.dl-expand{
+  border-top:1px solid rgba(0,0,0,.05);
+  padding:9px 15px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:#FAFAFA;cursor:pointer;
+}
+.dl-expand-text{font-size:11px;color:rgba(0,0,0,.4);font-weight:600;}
+.dl-expand-arr{font-size:12px;color:rgba(0,0,0,.25);}
+
+/* ── VAULT GRID ── */
+.vault-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+.vault-card{
+  background:#fff;border-radius:14px;padding:14px;
+  display:flex;flex-direction:column;gap:10px;
+  box-shadow:0 1px 3px rgba(0,0,0,.06),0 2px 8px rgba(0,0,0,.04);
+  cursor:pointer;position:relative;
+}
+.vault-icon{
+  width:38px;height:38px;border-radius:11px;
+  display:flex;align-items:center;justify-content:center;
+}
+.vault-name{font-size:13px;font-weight:800;color:#1C1C1E;letter-spacing:-.02em;line-height:1.2;}
+.vault-date{font-size:10px;color:rgba(0,0,0,.35);margin-top:1px;}
+.vault-status{
+  position:absolute;top:10px;right:10px;
+  border-radius:100px;padding:3px 8px;font-size:9px;font-weight:800;
+}
+
+/* Add card */
+.vault-add{
+  background:rgba(255,255,255,.6);border:2px dashed rgba(0,0,0,.12);
+  border-radius:14px;padding:14px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:8px;cursor:pointer;min-height:90px;
+}
+.vault-add-icon{
+  width:32px;height:32px;border-radius:50%;
+  background:#E8E8ED;display:flex;align-items:center;justify-content:center;
+}
+.vault-add-label{font-size:11px;font-weight:700;color:rgba(0,0,0,.35);}
+
+/* ── BOTTOM TAB BAR ── */
+.tabbar{
+  height:82px;background:#fff;border-top:1px solid rgba(0,0,0,.08);
+  display:flex;align-items:flex-start;padding-top:8px;flex-shrink:0;
+}
+.tb-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:4px 0;}
+.tb-label{font-size:9px;font-weight:700;color:rgba(0,0,0,.3);}
+.tb-item.on .tb-label{color:#FF6B00;}
+
+/* ── ANNOTATION ── */
+.ann{max-width:260px;display:flex;flex-direction:column;gap:12px;}
+.ann-screen{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(0,0,0,.3);margin-bottom:2px;}
+.ann-title{font-size:20px;font-weight:900;color:#1C1C1E;letter-spacing:-.04em;margin-bottom:4px;}
+.ann-sub{font-size:13px;color:rgba(0,0,0,.45);line-height:1.6;margin-bottom:8px;}
+.ann-card{background:#fff;border-radius:12px;padding:13px 15px;box-shadow:0 1px 4px rgba(0,0,0,.06);border-left:3px solid #FF6B00;}
+.ann-card-title{font-size:11px;font-weight:800;color:#1C1C1E;margin-bottom:4px;}
+.ann-card-desc{font-size:11px;color:rgba(0,0,0,.45);line-height:1.55;}
+.spec-block{background:#1C1C1E;border-radius:12px;padding:14px 16px;}
+.spec-lbl{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:10px;}
+.spec-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;}
+.spec-row+.spec-row{border-top:1px solid rgba(255,255,255,.06);}
+.spec-k{font-size:11px;color:rgba(255,255,255,.38);}
+.spec-v{font-size:11px;font-weight:700;color:#fff;}
+.spec-v.o{color:#FF6B00;}
+</style>
+</head>
+<body>
+
+<div class="page-meta">Mizan · Screen 07 — Deadlines & Document Vault</div>
+
+<div class="phone-wrap">
+<div class="phone">
+  <div class="sbar">
+    <span class="sbar-time">9:41</span>
+    <div class="sbar-icons">
+      <svg width="17" height="12" viewBox="0 0 17 12" fill="none"><rect x="0" y="7" width="3" height="5" rx="1" fill="#1C1C1E"/><rect x="4.5" y="5" width="3" height="7" rx="1" fill="#1C1C1E"/><rect x="9" y="2.5" width="3" height="9.5" rx="1" fill="#1C1C1E"/><rect x="13.5" y="0" width="3" height="12" rx="1" fill="#1C1C1E"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><circle cx="8" cy="10.5" r="1.5" fill="#1C1C1E"/><path d="M3.5 7C4.8 5.7 6.3 5 8 5s3.2.7 4.5 2" stroke="#1C1C1E" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M1 4C2.9 2.1 5.3 1 8 1s5.1 1.1 7 3" stroke="#1C1C1E" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0" y="1" width="21" height="10" rx="3" stroke="#1C1C1E" stroke-width="1.2"/><rect x="1.5" y="2.5" width="16" height="7" rx="1.8" fill="#1C1C1E"/><path d="M22.5 4v4a2 2 0 000-4z" fill="#1C1C1E" opacity=".4"/></svg>
+    </div>
+  </div>
+
+  <div class="pg-header">
+    <div class="pg-title">MY</div>
+    <span class="pg-title-grad">DEADLINES ›</span>
+    <div class="sec-tabs">
+      <div class="sec-tab on">Deadlines</div>
+      <div class="sec-tab">Document Vault</div>
+    </div>
+  </div>
+
+  <div class="scroll">
+
+    <!-- Stats row -->
+    <div class="stats-row">
+      <div class="stat-card" style="border-top:3px solid #FF3B30;">
+        <div class="stat-num" style="color:#FF3B30;">1</div>
+        <div class="stat-lbl">Urgent</div>
+      </div>
+      <div class="stat-card" style="border-top:3px solid #FF9500;">
+        <div class="stat-num" style="color:#FF9500;">1</div>
+        <div class="stat-lbl">Warning</div>
+      </div>
+      <div class="stat-card" style="border-top:3px solid #34C759;">
+        <div class="stat-num" style="color:#34C759;">2</div>
+        <div class="stat-lbl">Safe</div>
+      </div>
+    </div>
+
+    <!-- Urgent -->
+    <div class="sec-lbl">🔴 Urgent — act now</div>
+
+    <!-- Visa card — full width urgent style -->
+    <div style="background:linear-gradient(135deg,#FF6B00,#E91E8C);border-radius:18px;padding:16px 18px;box-shadow:0 6px 20px rgba(255,107,0,.28);">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px;">
+        <div>
+          <div style="font-size:11px;font-weight:700;color:rgba(255,255,255,.65);margin-bottom:3px;">VISA RENEWAL</div>
+          <div style="font-size:13px;color:rgba(255,255,255,.7);">Employment · Expires Apr 28</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:36px;font-weight:900;color:#fff;letter-spacing:-.04em;line-height:1;">23</div>
+          <div style="font-size:10px;font-weight:700;color:rgba(255,255,255,.6);text-transform:uppercase;">days left</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <div style="flex:1;height:4px;background:rgba(255,255,255,.2);border-radius:2px;">
+          <div style="width:8%;height:100%;background:#fff;border-radius:2px;"></div>
+        </div>
+        <div style="background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.35);border-radius:100px;padding:7px 16px;font-size:12px;font-weight:800;color:#fff;white-space:nowrap;cursor:pointer;">Renew now →</div>
+      </div>
+    </div>
+
+    <!-- Warning -->
+    <div class="sec-lbl">🟡 Warning — coming up</div>
+
+    <div style="background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06),0 2px 8px rgba(0,0,0,.04);">
+      <div style="display:flex;align-items:center;gap:13px;padding:14px 16px;">
+        <div style="width:4px;align-self:stretch;background:#FF9500;border-radius:2px;flex-shrink:0;"></div>
+        <div style="width:40px;height:40px;border-radius:12px;background:#FFF5E6;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="1.5" y="5.5" width="17" height="9" rx="2" stroke="#FF9500" stroke-width="1.5"/><path d="M5 9h3M5 12h2" stroke="#FF9500" stroke-width="1.3" stroke-linecap="round"/><circle cx="13.5" cy="10.5" r="2" stroke="#FF9500" stroke-width="1.3"/></svg>
+        </div>
+        <div style="flex:1;min-width:0;">
+          <div style="font-size:14px;font-weight:800;color:#1C1C1E;letter-spacing:-.02em;">Emirates ID</div>
+          <div style="font-size:11px;color:rgba(0,0,0,.38);margin-top:2px;">Expires May 20, 2025</div>
+        </div>
+        <div style="text-align:right;flex-shrink:0;">
+          <div style="font-size:28px;font-weight:900;color:#FF9500;letter-spacing:-.04em;line-height:1;">45</div>
+          <div style="font-size:9px;font-weight:700;color:rgba(0,0,0,.3);text-transform:uppercase;margin-bottom:5px;">days</div>
+          <div style="background:#FFF5E6;color:#FF9500;border-radius:100px;padding:4px 10px;font-size:10px;font-weight:800;white-space:nowrap;">Renew soon</div>
+        </div>
+      </div>
+      <div style="border-top:1px solid rgba(0,0,0,.05);padding:8px 16px;background:#FAFAFA;display:flex;justify-content:space-between;align-items:center;">
+        <div style="font-size:10px;color:rgba(0,0,0,.38);font-weight:600;">⏰ Reminders: 30d · 7d before</div>
+        <div style="font-size:11px;color:rgba(0,0,0,.25);">›</div>
+      </div>
+    </div>
+
+    <!-- Safe -->
+    <div class="sec-lbl">🟢 Safe — no action needed</div>
+
+    <div style="background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06);">
+      <div style="display:flex;align-items:center;gap:13px;padding:14px 16px;">
+        <div style="width:4px;align-self:stretch;background:#34C759;border-radius:2px;flex-shrink:0;"></div>
+        <div style="width:40px;height:40px;border-radius:12px;background:#ECFDF5;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M2 18V8.5L10 2l8 6.5V18H7v-5H3v5H2z" stroke="#34C759" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </div>
+        <div style="flex:1;">
+          <div style="font-size:14px;font-weight:800;color:#1C1C1E;letter-spacing:-.02em;">Tenancy Contract</div>
+          <div style="font-size:11px;color:rgba(0,0,0,.38);margin-top:2px;">Ejari active · Renews Jul 24</div>
+        </div>
+        <div style="text-align:right;flex-shrink:0;">
+          <div style="font-size:28px;font-weight:900;color:#34C759;letter-spacing:-.04em;line-height:1;">120</div>
+          <div style="font-size:9px;font-weight:700;color:rgba(0,0,0,.3);text-transform:uppercase;margin-bottom:5px;">days</div>
+          <div style="background:#ECFDF5;color:#059669;border-radius:100px;padding:4px 10px;font-size:10px;font-weight:800;">✓ Active</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06);">
+      <div style="display:flex;align-items:center;gap:13px;padding:16px 16px;">
+        <div style="width:4px;align-self:stretch;background:#007AFF;border-radius:2px;flex-shrink:0;"></div>
+        <div style="width:40px;height:40px;border-radius:12px;background:#EEF2FF;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2L7.5 7h5L10 2z" stroke="#007AFF" stroke-width="1.3" stroke-linejoin="round" fill="none"/><path d="M4.5 8L2.5 13h4L4.5 8z" stroke="#007AFF" stroke-width="1.3" stroke-linejoin="round" fill="none"/><path d="M15.5 8L13.5 13h4L15.5 8z" stroke="#007AFF" stroke-width="1.3" stroke-linejoin="round" fill="none"/><line x1="2.5" y1="13" x2="17.5" y2="13" stroke="#007AFF" stroke-width="1.5" stroke-linecap="round"/><line x1="10" y1="13" x2="10" y2="17" stroke="#007AFF" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <div style="flex:1;min-width:0;">
+          <div style="font-size:14px;font-weight:800;color:#1C1C1E;letter-spacing:-.02em;">Court Hearing</div>
+          <div style="font-size:11px;color:rgba(0,0,0,.38);margin-top:3px;">Case #DXB-2024-1847</div>
+          <div style="margin-top:7px;display:inline-block;background:#EEF2FF;color:#1A56DB;border-radius:100px;padding:4px 11px;font-size:10px;font-weight:800;">⏰ Reminder set</div>
+        </div>
+        <div style="text-align:right;flex-shrink:0;">
+          <div style="font-size:22px;font-weight:900;color:#007AFF;line-height:1.1;">Mar 15</div>
+          <div style="font-size:10px;font-weight:700;color:rgba(0,0,0,.3);margin-top:3px;">2025</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="tabbar">
+    <div class="tb-item on">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M2 20V9.5L11 2l9 7.5V20h-5.5v-7h-7v7H2z" fill="#FF6B00"/></svg>
+      <span class="tb-label" style="color:#FF6B00;">Home</span>
+    </div>
+    <div class="tb-item">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 2.5h16a1.5 1.5 0 011.5 1.5v10a1.5 1.5 0 01-1.5 1.5H7l-5 5.5V4a1.5 1.5 0 011.5-1.5z" stroke="rgba(0,0,0,.3)" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      <span class="tb-label">Chat</span>
+    </div>
+    <div class="tb-item">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="1.5" y="4.5" width="19" height="13" rx="2.5" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><path d="M1.5 9.5h19" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/></svg>
+      <span class="tb-label">Services</span>
+    </div>
+    <div class="tb-item">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M2 20V9.5L11 2l9 7.5V20H2z" stroke="rgba(0,0,0,.3)" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      <span class="tb-label">Cases</span>
+    </div>
+    <div class="tb-item">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="8" r="3.5" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><path d="M3 20c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="rgba(0,0,0,.3)" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <span class="tb-label">Profile</span>
+    </div>
+  </div>
+
+</div>
+<div class="phone-label">Screen 07 · Deadlines</div>
+</div>
+
+<!-- PHONE 2 — Vault tab -->
+<div class="phone-wrap">
+<div class="phone">
+  <div class="sbar">
+    <span class="sbar-time">9:41</span>
+    <div class="sbar-icons">
+      <svg width="17" height="12" viewBox="0 0 17 12" fill="none"><rect x="0" y="7" width="3" height="5" rx="1" fill="#1C1C1E"/><rect x="4.5" y="5" width="3" height="7" rx="1" fill="#1C1C1E"/><rect x="9" y="2.5" width="3" height="9.5" rx="1" fill="#1C1C1E"/><rect x="13.5" y="0" width="3" height="12" rx="1" fill="#1C1C1E"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><circle cx="8" cy="10.5" r="1.5" fill="#1C1C1E"/><path d="M3.5 7C4.8 5.7 6.3 5 8 5s3.2.7 4.5 2" stroke="#1C1C1E" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M1 4C2.9 2.1 5.3 1 8 1s5.1 1.1 7 3" stroke="#1C1C1E" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0" y="1" width="21" height="10" rx="3" stroke="#1C1C1E" stroke-width="1.2"/><rect x="1.5" y="2.5" width="16" height="7" rx="1.8" fill="#1C1C1E"/><path d="M22.5 4v4a2 2 0 000-4z" fill="#1C1C1E" opacity=".4"/></svg>
+    </div>
+  </div>
+
+  <div class="pg-header">
+    <div class="pg-title">MY</div>
+    <span class="pg-title-grad">DOCUMENTS ›</span>
+    <div class="sec-tabs">
+      <div class="sec-tab">Deadlines</div>
+      <div class="sec-tab on">Document Vault</div>
+    </div>
+  </div>
+
+  <div class="scroll">
+    <div class="sec-lbl">7 documents saved · 256-bit encrypted</div>
+
+    <div class="vault-grid">
+
+      <div class="vault-card">
+        <div class="vault-status" style="background:#EEF2FF;color:#1A56DB;">Valid</div>
+        <div class="vault-icon" style="background:#EEF2FF;">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="1.5" y="2" width="17" height="16" rx="2" stroke="#1A56DB" stroke-width="1.5"/><path d="M5 8h10M5 11.5h7" stroke="#1A56DB" stroke-width="1.3" stroke-linecap="round"/><circle cx="10" cy="5.5" r="1.5" fill="#1A56DB" opacity=".4"/></svg>
+        </div>
+        <div>
+          <div class="vault-name">Passport</div>
+          <div class="vault-date">Added Jan 12</div>
+        </div>
+      </div>
+
+      <div class="vault-card">
+        <div class="vault-status" style="background:#FEF2F2;color:#DC2626;">23d left</div>
+        <div class="vault-icon" style="background:#EEF2FF;">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="1.5" y="5" width="17" height="11" rx="2" stroke="#1A56DB" stroke-width="1.5"/><path d="M1.5 9h17" stroke="#1A56DB" stroke-width="1.5"/><circle cx="5" cy="12.5" r="1.5" fill="#1A56DB" opacity=".5"/></svg>
+        </div>
+        <div>
+          <div class="vault-name">Visa Copy</div>
+          <div class="vault-date">Added Jan 12</div>
+        </div>
+      </div>
+
+      <div class="vault-card">
+        <div class="vault-status" style="background:#FFF5E6;color:#FF9500;">45d left</div>
+        <div class="vault-icon" style="background:#FEF3C7;">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="1.5" y="5.5" width="17" height="9" rx="2" stroke="#D97706" stroke-width="1.5"/><path d="M5 9h3M5 12h2" stroke="#D97706" stroke-width="1.3" stroke-linecap="round"/><circle cx="13.5" cy="10.5" r="2" stroke="#D97706" stroke-width="1.3"/></svg>
+        </div>
+        <div>
+          <div class="vault-name">Emirates ID</div>
+          <div class="vault-date">Added Jan 12</div>
+        </div>
+      </div>
+
+      <div class="vault-card">
+        <div class="vault-status" style="background:#ECFDF5;color:#059669;">Active</div>
+        <div class="vault-icon" style="background:#ECFDF5;">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M2 18V8.5L10 2l8 6.5V18H7v-5H3v5H2z" stroke="#059669" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </div>
+        <div>
+          <div class="vault-name">Tenancy Contract</div>
+          <div class="vault-date">Added Feb 3</div>
+        </div>
+      </div>
+
+      <div class="vault-card">
+        <div class="vault-icon" style="background:#FFF0E6;">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 3h8l4 4v10H4V3z" stroke="#FF6B00" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 3v4h4" stroke="#FF6B00" stroke-width="1.5" stroke-linejoin="round"/><path d="M7 10h6M7 13h4" stroke="#FF6B00" stroke-width="1.3" stroke-linecap="round"/></svg>
+        </div>
+        <div>
+          <div class="vault-name">Employment Contract</div>
+          <div class="vault-date">Added Mar 1</div>
+        </div>
+      </div>
+
+      <div class="vault-card">
+        <div class="vault-icon" style="background:#EDE9FE;">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2L3.5 5.5v5c0 4 2.8 7.6 6.5 8.8C13.7 18.1 16.5 14.5 16.5 10.5v-5L10 2z" stroke="#7C3AED" stroke-width="1.5" stroke-linejoin="round"/><path d="M7 10l2 2 4-4" stroke="#7C3AED" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div>
+          <div class="vault-name">Police Clearance</div>
+          <div class="vault-date">Added Mar 10</div>
+        </div>
+      </div>
+
+      <div class="vault-card">
+        <div class="vault-icon" style="background:#F5F4F0;">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="8" r="3.5" stroke="rgba(0,0,0,.4)" stroke-width="1.5"/><path d="M3 18c0-3.9 3.1-7 7-7s7 3.1 7 7" stroke="rgba(0,0,0,.4)" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <div>
+          <div class="vault-name">Profile Photo</div>
+          <div class="vault-date">Added Jan 12</div>
+        </div>
+      </div>
+
+      <div class="vault-add">
+        <div class="vault-add-icon">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="rgba(0,0,0,.4)" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </div>
+        <div class="vault-add-label">Add document</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="tabbar">
+    <div class="tb-item on">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M2 20V9.5L11 2l9 7.5V20h-5.5v-7h-7v7H2z" fill="#FF6B00"/></svg>
+      <span class="tb-label" style="color:#FF6B00;">Home</span>
+    </div>
+    <div class="tb-item">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 2.5h16a1.5 1.5 0 011.5 1.5v10a1.5 1.5 0 01-1.5 1.5H7l-5 5.5V4a1.5 1.5 0 011.5-1.5z" stroke="rgba(0,0,0,.3)" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      <span class="tb-label">Chat</span>
+    </div>
+    <div class="tb-item">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="1.5" y="4.5" width="19" height="13" rx="2.5" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><path d="M1.5 9.5h19" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/></svg>
+      <span class="tb-label">Services</span>
+    </div>
+    <div class="tb-item">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M2 20V9.5L11 2l9 7.5V20H2z" stroke="rgba(0,0,0,.3)" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      <span class="tb-label">Cases</span>
+    </div>
+    <div class="tb-item">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="8" r="3.5" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><path d="M3 20c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="rgba(0,0,0,.3)" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <span class="tb-label">Profile</span>
+    </div>
+  </div>
+</div>
+<div class="phone-label">Screen 07b · Document Vault</div>
+</div>
+
+<!-- ANNOTATIONS -->
+<div class="ann">
+  <div>
+    <div class="ann-screen">Screen 07</div>
+    <div class="ann-title">Deadlines & Vault</div>
+    <div class="ann-sub">Two tabs in one screen. Deadlines track all expiry dates. Vault stores all personal documents securely.</div>
+  </div>
+
+  <div class="ann-card">
+    <div class="ann-card-title">Stats row</div>
+    <div class="ann-card-desc">3 summary numbers at the top — Urgent / Warning / Safe counts. Gives instant overview before scrolling into the list.</div>
+  </div>
+
+  <div class="ann-card">
+    <div class="ann-card-title">Deadline cards — colour system</div>
+    <div class="ann-card-desc">Left bar colour encodes urgency: Red = &lt;30 days (Renew button shown). Orange = 30–60 days (Renew soon badge). Green = &gt;60 days (Active badge). Blue = court dates (date shown).</div>
+  </div>
+
+  <div class="ann-card">
+    <div class="ann-card-title">Expand row</div>
+    <div class="ann-card-desc">Each deadline card has a subtle expand row showing which reminders are set. Tapping opens reminder settings for that item specifically.</div>
+  </div>
+
+  <div class="ann-card">
+    <div class="ann-card-title">Document vault</div>
+    <div class="ann-card-desc">2-column grid. Each card shows document type icon in its brand color, name, upload date, and a status badge (Valid / days remaining / Active). Plus (+) tile to add a new document. 7 document types supported at launch.</div>
+  </div>
+
+  <div class="spec-block">
+    <div class="spec-lbl">Specs</div>
+    <div class="spec-row"><span class="spec-k">Urgent bar</span><span class="spec-v">#FF3B30</span></div>
+    <div class="spec-row"><span class="spec-k">Warning bar</span><span class="spec-v">#FF9500</span></div>
+    <div class="spec-row"><span class="spec-k">Safe bar</span><span class="spec-v">#34C759</span></div>
+    <div class="spec-row"><span class="spec-k">Court bar</span><span class="spec-v">#007AFF</span></div>
+    <div class="spec-row"><span class="spec-k">Vault grid</span><span class="spec-v">2 columns</span></div>
+    <div class="spec-row"><span class="spec-k">Card radius</span><span class="spec-v">14–16px</span></div>
+    <div class="spec-row"><span class="spec-k">Active tab</span><span class="spec-v o">#FF6B00</span></div>
+  </div>
+</div>
+
+</body>
+</html>

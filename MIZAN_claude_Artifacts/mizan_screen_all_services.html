@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Mizan — All Services</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{
+  background:#D1D1D6;min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display',sans-serif;
+  padding:48px 32px;gap:52px;flex-wrap:wrap;
+}
+.page-meta{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.07);border-radius:100px;padding:5px 14px;font-size:11px;font-weight:600;color:rgba(0,0,0,.4);letter-spacing:.06em;white-space:nowrap;}
+.phone-wrap{display:flex;flex-direction:column;align-items:center;gap:14px;}
+.phone-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(0,0,0,.28);}
+.phone{width:390px;height:844px;background:#E8E8ED;border-radius:54px;border:10px solid #1C1C1E;overflow:hidden;position:relative;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 32px 72px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.18);display:flex;flex-direction:column;}
+.phone::before{content:'';position:absolute;top:12px;left:50%;transform:translateX(-50%);width:120px;height:34px;background:#1C1C1E;border-radius:20px;z-index:100;}
+.sbar{height:56px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 10px;z-index:10;flex-shrink:0;background:#E8E8ED;}
+.sbar-time{font-size:15px;font-weight:700;color:#1C1C1E;letter-spacing:-.02em;}
+.sbar-icons{display:flex;align-items:center;gap:5px;}
+.pg-header{padding:4px 20px 14px;background:#E8E8ED;flex-shrink:0;}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;padding:0 18px 14px;display:flex;flex-direction:column;gap:14px;scrollbar-width:none;}
+.scroll::-webkit-scrollbar{display:none;}
+.sec-lbl{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(0,0,0,.3);padding:0 2px;}
+
+/* HEADER */
+.header-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.pg-title{font-size:26px;font-weight:900;color:#1C1C1E;letter-spacing:-.04em;text-transform:uppercase;line-height:1.05;}
+.pg-grad{font-size:26px;font-weight:900;text-transform:uppercase;letter-spacing:-.04em;background:linear-gradient(to right,#FF6B00,#E91E8C,#6B21A8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:block;margin-bottom:10px;}
+.search-box{background:#fff;border-radius:13px;padding:11px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 1px 3px rgba(0,0,0,.06);margin-bottom:4px;}
+.search-icon{flex-shrink:0;opacity:.4;}
+.search-placeholder{font-size:14px;color:rgba(0,0,0,.3);flex:1;}
+
+/* SERVICE GRID — 3 columns */
+.svc-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;}
+.svc-tile{
+  background:#fff;border-radius:16px;padding:14px 10px;
+  display:flex;flex-direction:column;align-items:center;gap:9px;
+  text-align:center;cursor:pointer;
+  box-shadow:0 1px 3px rgba(0,0,0,.06),0 2px 6px rgba(0,0,0,.04);
+  transition:transform .15s;position:relative;
+}
+.svc-tile:active{transform:scale(.96);}
+.svc-tile-icon{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;}
+.svc-tile-name{font-size:11px;font-weight:800;color:#1C1C1E;letter-spacing:-.01em;line-height:1.25;}
+.svc-tile-badge{
+  position:absolute;top:8px;right:8px;
+  width:8px;height:8px;border-radius:50%;background:#FF3B30;
+  border:1.5px solid #fff;
+}
+.new-badge{
+  position:absolute;top:-5px;right:-5px;
+  background:#FF6B00;border-radius:100px;
+  padding:2px 6px;font-size:8px;font-weight:800;color:#fff;
+  border:1.5px solid #E8E8ED;
+}
+
+/* 2-COLUMN LARGE for Gov Services */
+.svc-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+.svc-tile-lg{
+  background:#fff;border-radius:16px;padding:14px;
+  display:flex;align-items:center;gap:12px;
+  cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.06),0 2px 6px rgba(0,0,0,.04);
+  transition:transform .15s;
+}
+.svc-tile-lg:active{transform:scale(.97);}
+.svc-tile-lg-icon{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.svc-tile-lg-info{}
+.svc-tile-lg-name{font-size:12px;font-weight:800;color:#1C1C1E;letter-spacing:-.02em;line-height:1.2;margin-bottom:2px;}
+.svc-tile-lg-sub{font-size:10px;color:rgba(0,0,0,.38);}
+
+/* PLAN UPSELL */
+.plan-strip{
+  background:linear-gradient(135deg,#FF6B00,#E91E8C);
+  border-radius:16px;padding:14px 16px;
+  display:flex;align-items:center;gap:13px;cursor:pointer;
+  box-shadow:0 4px 16px rgba(255,107,0,.28);
+}
+.plan-icon{width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.plan-info{flex:1;}
+.plan-title{font-size:13px;font-weight:900;color:#fff;letter-spacing:-.02em;margin-bottom:2px;}
+.plan-sub{font-size:11px;color:rgba(255,255,255,.65);}
+.plan-btn{background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.3);border-radius:100px;padding:6px 13px;font-size:11px;font-weight:800;color:#fff;white-space:nowrap;flex-shrink:0;}
+
+/* TAB BAR */
+.tabbar{height:82px;background:#fff;border-top:1px solid rgba(0,0,0,.08);display:flex;align-items:flex-start;padding-top:8px;flex-shrink:0;}
+.tb-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:4px 0;}
+.tb-label{font-size:9px;font-weight:700;color:rgba(0,0,0,.3);}
+.tb-item.on .tb-label{color:#FF6B00;}
+
+/* ANN */
+.ann{max-width:260px;display:flex;flex-direction:column;gap:12px;}
+.ann-screen{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(0,0,0,.3);margin-bottom:2px;}
+.ann-title{font-size:20px;font-weight:900;color:#1C1C1E;letter-spacing:-.04em;margin-bottom:4px;}
+.ann-sub{font-size:13px;color:rgba(0,0,0,.45);line-height:1.6;margin-bottom:8px;}
+.ann-card{background:#fff;border-radius:12px;padding:13px 15px;box-shadow:0 1px 4px rgba(0,0,0,.06);border-left:3px solid #FF6B00;}
+.ann-card-title{font-size:11px;font-weight:800;color:#1C1C1E;margin-bottom:4px;}
+.ann-card-desc{font-size:11px;color:rgba(0,0,0,.45);line-height:1.55;}
+.spec-block{background:#1C1C1E;border-radius:12px;padding:14px 16px;}
+.spec-lbl{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:10px;}
+.spec-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;}
+.spec-row+.spec-row{border-top:1px solid rgba(255,255,255,.06);}
+.spec-k{font-size:11px;color:rgba(255,255,255,.38);}
+.spec-v{font-size:11px;font-weight:700;color:#fff;}
+.spec-v.o{color:#FF6B00;}
+</style>
+</head>
+<body>
+<div class="page-meta">Mizan · All Services Screen</div>
+
+<div class="phone-wrap">
+<div class="phone">
+  <div class="sbar">
+    <span class="sbar-time">9:41</span>
+    <div class="sbar-icons">
+      <svg width="17" height="12" viewBox="0 0 17 12" fill="none"><rect x="0" y="7" width="3" height="5" rx="1" fill="#1C1C1E"/><rect x="4.5" y="5" width="3" height="7" rx="1" fill="#1C1C1E"/><rect x="9" y="2.5" width="3" height="9.5" rx="1" fill="#1C1C1E"/><rect x="13.5" y="0" width="3" height="12" rx="1" fill="#1C1C1E"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><circle cx="8" cy="10.5" r="1.5" fill="#1C1C1E"/><path d="M3.5 7C4.8 5.7 6.3 5 8 5s3.2.7 4.5 2" stroke="#1C1C1E" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M1 4C2.9 2.1 5.3 1 8 1s5.1 1.1 7 3" stroke="#1C1C1E" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0" y="1" width="21" height="10" rx="3" stroke="#1C1C1E" stroke-width="1.2"/><rect x="1.5" y="2.5" width="16" height="7" rx="1.8" fill="#1C1C1E"/><path d="M22.5 4v4a2 2 0 000-4z" fill="#1C1C1E" opacity=".4"/></svg>
+    </div>
+  </div>
+
+  <div class="pg-header">
+    <div class="header-row">
+      <div>
+        <div class="pg-title">ALL</div>
+        <span class="pg-grad">SERVICES ›</span>
+      </div>
+    </div>
+    <!-- Search -->
+    <div class="search-box">
+      <div class="search-icon">
+        <svg width="17" height="17" viewBox="0 0 17 17" fill="none"><circle cx="7.5" cy="7.5" r="5.5" stroke="#1C1C1E" stroke-width="1.5"/><path d="M12 12l3.5 3.5" stroke="#1C1C1E" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </div>
+      <div class="search-placeholder">Search all tools...</div>
+    </div>
+  </div>
+
+  <div class="scroll">
+
+    <!-- AI Tools -->
+    <div class="sec-lbl">AI Legal Tools</div>
+    <div class="svc-grid">
+
+      <div class="svc-tile">
+        <div class="svc-tile-badge"></div>
+        <div class="svc-tile-icon" style="background:#EDE9FE;">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 2.5h16a1.5 1.5 0 011.5 1.5v10a1.5 1.5 0 01-1.5 1.5H7l-5 5.5V4a1.5 1.5 0 011.5-1.5z" stroke="#7C3AED" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="svc-tile-name">AI Legal Chat</div>
+      </div>
+
+      <div class="svc-tile">
+        <div class="svc-tile-icon" style="background:#FFF0E6;">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 2.5h10l5 5V19.5H3V2.5z" stroke="#FF6B00" stroke-width="1.5" stroke-linejoin="round"/><path d="M13 2.5V7.5h5" stroke="#FF6B00" stroke-width="1.5" stroke-linejoin="round"/><path d="M7 12h8M7 15h5" stroke="#FF6B00" stroke-width="1.3" stroke-linecap="round"/></svg>
+        </div>
+        <div class="svc-tile-name">Document Explainer</div>
+      </div>
+
+      <div class="svc-tile">
+        <div class="svc-tile-icon" style="background:#FEF2F2;">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M11 3v8M11 14.5v1" stroke="#DC2626" stroke-width="2" stroke-linecap="round"/><path d="M2.5 19L11 4l8.5 15H2.5z" stroke="#DC2626" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="svc-tile-name">Scam Checker</div>
+      </div>
+
+      <div class="svc-tile">
+        <div class="svc-tile-icon" style="background:#ECFDF5;">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 3h8l4 4v3.5m-2 2.5H3V3z" stroke="#059669" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 15.5a5.5 5.5 0 1011 0 5.5 5.5 0 00-11 0z" stroke="#059669" stroke-width="1.5"/><path d="M13.5 15.5h4M15.5 13.5v4" stroke="#059669" stroke-width="1.3" stroke-linecap="round"/></svg>
+        </div>
+        <div class="svc-tile-name">Document Templates</div>
+      </div>
+
+      <div class="svc-tile">
+        <div class="svc-tile-icon" style="background:#EEF2FF;">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="1.5" y="4" width="19" height="14" rx="2.5" stroke="#1A56DB" stroke-width="1.5"/><path d="M7 9h8M7 13h5" stroke="#1A56DB" stroke-width="1.3" stroke-linecap="round"/><path d="M16 13h1" stroke="#1A56DB" stroke-width="1.3" stroke-linecap="round"/></svg>
+        </div>
+        <div class="svc-tile-name">Cost Estimator</div>
+      </div>
+
+      <div class="svc-tile">
+        <div class="new-badge">NEW</div>
+        <div class="svc-tile-icon" style="background:#FEF3C7;">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M11 2L9 7h4L11 2z" fill="#D97706"/><path d="M5.5 8.5L4 13h3L5.5 8.5z" fill="#D97706" opacity=".7"/><path d="M16.5 8.5L15 13h3L16.5 8.5z" fill="#D97706" opacity=".7"/><line x1="4" y1="13" x2="18" y2="13" stroke="#D97706" stroke-width="1.5" stroke-linecap="round"/><line x1="11" y1="13" x2="11" y2="17" stroke="#D97706" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <div class="svc-tile-name">Golden Visa Check</div>
+      </div>
+
+    </div>
+
+    <!-- Track & Manage -->
+    <div class="sec-lbl">Track & Manage</div>
+    <div class="svc-grid">
+
+      <div class="svc-tile">
+        <div class="svc-tile-icon" style="background:#ECFDF5;">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M10 1.5L7 7h6L10 1.5z" stroke="#059669" stroke-width="1.3" stroke-linejoin="round" fill="none"/><path d="M4.5 8.5L2.5 14h4L4.5 8.5z" stroke="#059669" stroke-width="1.3" stroke-linejoin="round" fill="none"/><path d="M15.5 8.5L13.5 14h4L15.5 8.5z" stroke="#059669" stroke-width="1.3" stroke-linejoin="round" fill="none"/><line x1="2.5" y1="14" x2="17.5" y2="14" stroke="#059669" stroke-width="1.5" stroke-linecap="round"/><line x1="10" y1="14" x2="10" y2="18" stroke="#059669" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <div class="svc-tile-name">Court Cases</div>
+      </div>
+
+      <div class="svc-tile">
+        <div class="svc-tile-icon" style="background:#FFF5E6;">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="1.5" y="4" width="19" height="15" rx="2.5" stroke="#FF9500" stroke-width="1.5"/><path d="M7 2v4M15 2v4" stroke="#FF9500" stroke-width="1.5" stroke-linecap="round"/><path d="M1.5 9h19" stroke="#FF9500" stroke-width="1.5"/><circle cx="7" cy="14" r="1" fill="#FF9500"/><circle cx="11" cy="14" r="1" fill="#FF9500"/><circle cx="15" cy="14" r="1" fill="#FF9500"/></svg>
+        </div>
+        <div class="svc-tile-name">Deadline Tracker</div>
+      </div>
+
+      <div class="svc-tile">
+        <div class="svc-tile-icon" style="background:#EEF2FF;">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 2.5h10l5 5V19.5H3V2.5z" stroke="#1A56DB" stroke-width="1.5" stroke-linejoin="round"/><path d="M13 2.5V7.5h5" stroke="#1A56DB" stroke-width="1.5" stroke-linejoin="round"/><path d="M7 12h8M7 15h5" stroke="#1A56DB" stroke-width="1.3" stroke-linecap="round"/></svg>
+        </div>
+        <div class="svc-tile-name">Document Vault</div>
+      </div>
+
+      <div class="svc-tile">
+        <div class="svc-tile-icon" style="background:#FFF0E6;">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M11 2.5L3 7v7c0 4.4 3.4 8.4 8 9.5C16.6 22.4 20 18.4 20 14V7L11 2.5z" stroke="#FF6B00" stroke-width="1.5" stroke-linejoin="round"/><path d="M7.5 11l2.5 2.5 5-5" stroke="#FF6B00" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="svc-tile-name">Case Passport</div>
+      </div>
+
+      <div class="svc-tile">
+        <div class="svc-tile-icon" style="background:#FEF2F2;">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M11 2.5v9M11 15v1" stroke="#DC2626" stroke-width="2" stroke-linecap="round"/><path d="M2.5 19.5h17" stroke="#DC2626" stroke-width="1.5" stroke-linecap="round"/><path d="M5 19.5L11 2.5l6 17" stroke="#DC2626" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="svc-tile-name">Emergency Guide</div>
+      </div>
+
+      <div class="svc-tile">
+        <div class="svc-tile-icon" style="background:#EDE9FE;">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="9" r="4.5" stroke="#7C3AED" stroke-width="1.5"/><path d="M3 19.5c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="#7C3AED" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <div class="svc-tile-name">Lawyer Matching</div>
+      </div>
+
+    </div>
+
+    <!-- Gov Services -->
+    <div class="sec-lbl">Government Services</div>
+    <div class="svc-grid-2">
+
+      <div class="svc-tile-lg">
+        <div class="svc-tile-lg-icon" style="background:#EEF2FF;">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="1.5" y="5" width="17" height="11" rx="2" stroke="#1A56DB" stroke-width="1.5"/><path d="M1.5 9h17" stroke="#1A56DB" stroke-width="1.5"/><circle cx="5" cy="13" r="1.5" fill="#1A56DB" opacity=".5"/></svg>
+        </div>
+        <div class="svc-tile-lg-info">
+          <div class="svc-tile-lg-name">Visa Renewal</div>
+          <div class="svc-tile-lg-sub">GDRFA · AED 70</div>
+        </div>
+      </div>
+
+      <div class="svc-tile-lg">
+        <div class="svc-tile-lg-icon" style="background:#FEF3C7;">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="1.5" y="5.5" width="17" height="9" rx="2" stroke="#D97706" stroke-width="1.5"/><path d="M5 9h3M5 12h2" stroke="#D97706" stroke-width="1.3" stroke-linecap="round"/><circle cx="13.5" cy="10.5" r="2" stroke="#D97706" stroke-width="1.3"/></svg>
+        </div>
+        <div class="svc-tile-lg-info">
+          <div class="svc-tile-lg-name">Emirates ID</div>
+          <div class="svc-tile-lg-sub">ICA · AED 50</div>
+        </div>
+      </div>
+
+      <div class="svc-tile-lg">
+        <div class="svc-tile-lg-icon" style="background:#ECFDF5;">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M2 18V8.5L10 2l8 6.5V18H7v-5H3v5H2z" stroke="#059669" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="svc-tile-lg-info">
+          <div class="svc-tile-lg-name">Ejari</div>
+          <div class="svc-tile-lg-sub">DLD · AED 60</div>
+        </div>
+      </div>
+
+      <div class="svc-tile-lg">
+        <div class="svc-tile-lg-icon" style="background:#FFF0E6;">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2l2 5h5l-4 3 1.5 5L10 12.5 5.5 15 7 10 3 7h5L10 2z" stroke="#FF6B00" stroke-width="1.3" stroke-linejoin="round" fill="none"/></svg>
+        </div>
+        <div class="svc-tile-lg-info">
+          <div class="svc-tile-lg-name">Labor Complaint</div>
+          <div class="svc-tile-lg-sub">MOHRE · AED 40</div>
+        </div>
+      </div>
+
+      <div class="svc-tile-lg">
+        <div class="svc-tile-lg-icon" style="background:#EDE9FE;">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 1.5L3 5.5v5c0 4 2.8 7.5 7 8.8C17.2 18 20 14.5 20 10.5v-5L10 1.5z" stroke="#7C3AED" stroke-width="1.3" stroke-linejoin="round" fill="none"/><path d="M7 10l2 2 4-4" stroke="#7C3AED" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="svc-tile-lg-info">
+          <div class="svc-tile-lg-name">Police Clearance</div>
+          <div class="svc-tile-lg-sub">Dubai Police · AED 60</div>
+        </div>
+      </div>
+
+      <div class="svc-tile-lg">
+        <div class="svc-tile-lg-icon" style="background:#FEF2F2;">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2L7.5 7h5L10 2z" stroke="#DC2626" stroke-width="1.3" stroke-linejoin="round" fill="none"/><path d="M4.5 8L2.5 13h4L4.5 8z" stroke="#DC2626" stroke-width="1.3" stroke-linejoin="round" fill="none"/><path d="M15.5 8L13.5 13h4L15.5 8z" stroke="#DC2626" stroke-width="1.3" stroke-linejoin="round" fill="none"/><line x1="2.5" y1="13" x2="17.5" y2="13" stroke="#DC2626" stroke-width="1.5" stroke-linecap="round"/><line x1="10" y1="13" x2="10" y2="17" stroke="#DC2626" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <div class="svc-tile-lg-info">
+          <div class="svc-tile-lg-name">Court Petition</div>
+          <div class="svc-tile-lg-sub">Dubai Courts · AED 90</div>
+        </div>
+      </div>
+
+      <div class="svc-tile-lg">
+        <div class="svc-tile-lg-icon" style="background:#F5F4F0;">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 2.5h10l4 4V17.5H3V2.5z" stroke="rgba(0,0,0,.35)" stroke-width="1.4" stroke-linejoin="round"/><path d="M13 2.5V6.5h4" stroke="rgba(0,0,0,.35)" stroke-width="1.4" stroke-linejoin="round"/><path d="M6 10h8M6 13h5" stroke="rgba(0,0,0,.35)" stroke-width="1.3" stroke-linecap="round"/></svg>
+        </div>
+        <div class="svc-tile-lg-info">
+          <div class="svc-tile-lg-name">Power of Attorney</div>
+          <div class="svc-tile-lg-sub">Notary · AED 120</div>
+        </div>
+      </div>
+
+      <div class="svc-tile-lg">
+        <div class="svc-tile-lg-icon" style="background:#ECFDF5;">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 2.5h10l4 4V17.5H3V2.5z" stroke="#059669" stroke-width="1.4" stroke-linejoin="round"/><path d="M13 2.5V6.5h4" stroke="#059669" stroke-width="1.4" stroke-linejoin="round"/><path d="M6 10h8M6 13h5" stroke="#059669" stroke-width="1.3" stroke-linecap="round"/></svg>
+        </div>
+        <div class="svc-tile-lg-info">
+          <div class="svc-tile-lg-name">Labor Contract</div>
+          <div class="svc-tile-lg-sub">MOHRE · AED 50</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Community -->
+    <div class="sec-lbl">Community & News</div>
+    <div class="svc-grid">
+
+      <div class="svc-tile">
+        <div class="svc-tile-icon" style="background:#FFF0E6;">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 4h16a1 1 0 011 1v11a1 1 0 01-1 1H7l-5 5V5a1 1 0 011-1z" stroke="#FF6B00" stroke-width="1.5" stroke-linejoin="round"/><path d="M7 9h8M7 13h5" stroke="#FF6B00" stroke-width="1.3" stroke-linecap="round"/></svg>
+        </div>
+        <div class="svc-tile-name">Community Q&A</div>
+      </div>
+
+      <div class="svc-tile">
+        <div class="svc-tile-icon" style="background:#EEF2FF;">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="2" y="4" width="18" height="14" rx="2.5" stroke="#1A56DB" stroke-width="1.5"/><path d="M2 9h18" stroke="#1A56DB" stroke-width="1.5"/><path d="M6 6h.01M9 6h.01" stroke="#1A56DB" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <div class="svc-tile-name">Legal News</div>
+      </div>
+
+      <div class="svc-tile">
+        <div class="svc-tile-icon" style="background:#EDE9FE;">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="8.5" stroke="#7C3AED" stroke-width="1.5"/><path d="M7 11h8M11 7v8" stroke="#7C3AED" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </div>
+        <div class="svc-tile-name">Legal Profile</div>
+      </div>
+
+    </div>
+
+    <!-- Premium upsell -->
+    <div class="plan-strip">
+      <div class="plan-icon">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 1.5L8 6.5h4L10 1.5z" fill="#fff"/><path d="M4.5 8L3 12.5h3L4.5 8z" fill="#fff" opacity=".8"/><path d="M15.5 8L14 12.5h3L15.5 8z" fill="#fff" opacity=".8"/><line x1="3" y1="12.5" x2="17" y2="12.5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><line x1="10" y1="12.5" x2="10" y2="16.5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </div>
+      <div class="plan-info">
+        <div class="plan-title">Unlock Premium — AED 79/month</div>
+        <div class="plan-sub">Unlimited AI chat · 3 free submissions · Priority queue</div>
+      </div>
+      <div class="plan-btn">Upgrade</div>
+    </div>
+
+  </div>
+
+  <div class="tabbar">
+    <div class="tb-item"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M2 20V9.5L11 2l9 7.5V20h-5.5v-7h-7v7H2z" stroke="rgba(0,0,0,.3)" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="tb-label">Home</span></div>
+    <div class="tb-item"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 2.5h16a1.5 1.5 0 011.5 1.5v10a1.5 1.5 0 01-1.5 1.5H7l-5 5.5V4a1.5 1.5 0 011.5-1.5z" stroke="rgba(0,0,0,.3)" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="tb-label">Chat</span></div>
+    <div class="tb-item"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="1.5" y="4.5" width="19" height="13" rx="2.5" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><path d="M1.5 9.5h19" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/></svg><span class="tb-label">Services</span></div>
+    <div class="tb-item"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M2 20V9.5L11 2l9 7.5V20H2z" stroke="rgba(0,0,0,.3)" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="tb-label">Cases</span></div>
+    <div class="tb-item on">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="8" r="3.5" fill="#FF6B00"/><path d="M3 20c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="#FF6B00" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span class="tb-label" style="color:#FF6B00;">Profile</span>
+    </div>
+  </div>
+
+</div>
+<div class="phone-label">All Services Screen</div>
+</div>
+
+<!-- ANNOTATIONS -->
+<div class="ann">
+  <div>
+    <div class="ann-screen">All Services</div>
+    <div class="ann-title">Full Feature Directory</div>
+    <div class="ann-sub">Accessible from the Profile tab. Shows every tool in the app grouped by category — the complete Mizan feature map.</div>
+  </div>
+  <div class="ann-card">
+    <div class="ann-card-title">Where does this live?</div>
+    <div class="ann-card-desc">Accessible via the Profile tab → "All Services", or from a "See all" link on the home screen quick actions grid. The tab bar only has 5 tabs — this screen is the discovery surface for everything else.</div>
+  </div>
+  <div class="ann-card">
+    <div class="ann-card-title">AI Legal Tools — 3-column grid</div>
+    <div class="ann-card-desc">AI Chat · Document Explainer · Scam Checker · Document Templates · Cost Estimator · Golden Visa Check. Compact icon tiles — 6 features visible at a glance. Red badge on AI Chat for unread messages.</div>
+  </div>
+  <div class="ann-card">
+    <div class="ann-card-title">Track & Manage — 3-column grid</div>
+    <div class="ann-card-desc">Court Cases · Deadline Tracker · Document Vault · Case Passport · Emergency Guide · Lawyer Matching. Same compact 3-column layout as AI tools section.</div>
+  </div>
+  <div class="ann-card">
+    <div class="ann-card-title">Government Services — 2-column list</div>
+    <div class="ann-card-desc">Wider tiles with icon, service name, authority, and fee. All 8 launch services shown. Clear at a glance what each costs. Tapping any tile goes directly to that service's flow.</div>
+  </div>
+  <div class="ann-card">
+    <div class="ann-card-title">Search bar</div>
+    <div class="ann-card-desc">Prominent search at the top. As the feature set grows to 15+ consumer tools plus 16 gov services, search becomes essential. Works across tool names, categories, and keywords ("eviction", "salary", "ID renewal").</div>
+  </div>
+  <div class="ann-card">
+    <div class="ann-card-title">Premium upsell strip</div>
+    <div class="ann-card-desc">Orange→pink gradient at the very bottom. "Unlock Premium — AED 79/month · Unlimited AI chat · 3 free submissions · Priority queue." Natural placement — after the user has seen all features, they understand the value.</div>
+  </div>
+  <div class="spec-block">
+    <div class="spec-lbl">Specs</div>
+    <div class="spec-row"><span class="spec-k">AI tools grid</span><span class="spec-v">3 columns</span></div>
+    <div class="spec-row"><span class="spec-k">Gov services</span><span class="spec-v">2 columns</span></div>
+    <div class="spec-row"><span class="spec-k">Tile radius</span><span class="spec-v">16px</span></div>
+    <div class="spec-row"><span class="spec-k">Unread badge</span><span class="spec-v">#FF3B30</span></div>
+    <div class="spec-row"><span class="spec-k">NEW badge</span><span class="spec-v o">#FF6B00</span></div>
+    <div class="spec-row"><span class="spec-k">Upsell strip</span><span class="spec-v o">#FF6B00→#E91E8C</span></div>
+  </div>
+</div>
+
+</body>
+</html>

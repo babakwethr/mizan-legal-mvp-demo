@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Mizan — Screen 12 · Legal Cost Estimator</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{
+  background:#D1D1D6;min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display',sans-serif;
+  padding:48px 32px;gap:52px;flex-wrap:wrap;
+}
+.page-meta{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.07);border-radius:100px;padding:5px 14px;font-size:11px;font-weight:600;color:rgba(0,0,0,.4);letter-spacing:.06em;white-space:nowrap;}
+.phone-wrap{display:flex;flex-direction:column;align-items:center;gap:14px;}
+.phone-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(0,0,0,.28);}
+.phone{width:390px;height:844px;background:#E8E8ED;border-radius:54px;border:10px solid #1C1C1E;overflow:hidden;position:relative;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 32px 72px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.18);display:flex;flex-direction:column;}
+.phone::before{content:'';position:absolute;top:12px;left:50%;transform:translateX(-50%);width:120px;height:34px;background:#1C1C1E;border-radius:20px;z-index:100;}
+.sbar{height:56px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 10px;z-index:10;flex-shrink:0;background:#E8E8ED;}
+.sbar-time{font-size:15px;font-weight:700;color:#1C1C1E;letter-spacing:-.02em;}
+.sbar-icons{display:flex;align-items:center;gap:5px;}
+.pg-header{padding:4px 20px 14px;background:#E8E8ED;flex-shrink:0;}
+.header-row{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+.back-btn{width:34px;height:34px;border-radius:50%;background:#fff;border:1.5px solid rgba(0,0,0,.08);display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.06);flex-shrink:0;}
+.pg-title{font-size:20px;font-weight:900;color:#1C1C1E;letter-spacing:-.04em;text-transform:uppercase;}
+.pg-grad{font-size:22px;font-weight:900;text-transform:uppercase;letter-spacing:-.04em;background:linear-gradient(to right,#FF6B00,#E91E8C,#6B21A8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:block;}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;padding:14px 18px;display:flex;flex-direction:column;gap:11px;scrollbar-width:none;}
+.scroll::-webkit-scrollbar{display:none;}
+.sec-lbl{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(0,0,0,.3);}
+
+/* ── INPUT STATE ── */
+.case-type-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.ct-card{background:#fff;border-radius:14px;padding:13px;display:flex;flex-direction:column;gap:8px;cursor:pointer;border:2px solid transparent;box-shadow:0 1px 3px rgba(0,0,0,.06);transition:all .15s;}
+.ct-card.on{border-color:#FF6B00;}
+.ct-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;}
+.ct-name{font-size:12px;font-weight:800;color:#1C1C1E;letter-spacing:-.02em;}
+.ct-example{font-size:10px;color:rgba(0,0,0,.38);margin-top:1px;}
+
+/* Claim amount input */
+.amount-card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.06);}
+.amount-label{font-size:11px;font-weight:700;color:rgba(0,0,0,.4);text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px;}
+.amount-row{display:flex;align-items:center;gap:10px;}
+.amount-prefix{font-size:16px;font-weight:900;color:rgba(0,0,0,.4);}
+.amount-input{
+  flex:1;background:#F5F4F0;border:1.5px solid rgba(0,0,0,.08);border-radius:10px;
+  padding:11px 13px;font-size:20px;font-weight:900;color:#1C1C1E;
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display',sans-serif;
+  letter-spacing:-.03em;outline:none;
+}
+.amount-hint{font-size:10px;color:rgba(0,0,0,.3);margin-top:8px;}
+
+/* Quick amounts */
+.quick-amounts{display:flex;gap:7px;flex-wrap:wrap;}
+.qa-pill{background:#fff;border-radius:100px;padding:6px 13px;font-size:11px;font-weight:700;color:rgba(0,0,0,.5);border:1.5px solid rgba(0,0,0,.08);cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.05);}
+.qa-pill.on{background:#FF6B00;color:#fff;border-color:#FF6B00;}
+
+/* Estimate button */
+.est-btn{background:#FF6B00;color:#fff;border-radius:14px;padding:15px;font-size:15px;font-weight:800;text-align:center;cursor:pointer;box-shadow:0 4px 14px rgba(255,107,0,.35);letter-spacing:-.02em;}
+
+/* ── RESULT STATE ── */
+
+/* Total cost hero */
+.total-card{background:#fff;border-radius:18px;padding:20px;box-shadow:0 1px 3px rgba(0,0,0,.06),0 4px 16px rgba(0,0,0,.06);text-align:center;}
+.total-case-type{font-size:11px;font-weight:700;color:rgba(0,0,0,.4);text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px;}
+.total-range{font-size:38px;font-weight:900;color:#1C1C1E;letter-spacing:-.05em;line-height:1;}
+.total-currency{font-size:16px;font-weight:700;color:rgba(0,0,0,.4);margin-bottom:4px;}
+.total-sub{font-size:12px;color:rgba(0,0,0,.4);margin-bottom:14px;}
+/* Success rate bar */
+.success-bar-wrap{background:#F5F4F0;border-radius:100px;height:8px;overflow:hidden;margin-bottom:6px;}
+.success-bar-fill{height:100%;background:linear-gradient(to right,#FF6B00,#34C759);border-radius:100px;}
+.success-label{display:flex;justify-content:space-between;}
+.success-lbl-text{font-size:10px;font-weight:700;color:rgba(0,0,0,.35);}
+.success-pct{font-size:13px;font-weight:900;color:#34C759;}
+
+/* Cost breakdown */
+.breakdown-card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06);}
+.breakdown-header{padding:12px 15px;border-bottom:1px solid rgba(0,0,0,.06);display:flex;align-items:center;gap:8px;}
+.bh-icon{width:26px;height:26px;border-radius:7px;background:#FFF0E6;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.bh-title{font-size:13px;font-weight:900;color:#1C1C1E;}
+.brow{display:flex;align-items:center;padding:10px 15px;border-bottom:1px solid rgba(0,0,0,.05);}
+.brow:last-child{border-bottom:none;}
+.brow-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-right:11px;}
+.brow-label{flex:1;font-size:12px;color:rgba(0,0,0,.55);}
+.brow-range{font-size:12px;font-weight:800;color:#1C1C1E;}
+.brow-free{font-size:11px;font-weight:800;color:#059669;background:#ECFDF5;padding:2px 8px;border-radius:100px;}
+
+/* Timeline card */
+.timeline-card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06);}
+.timeline-header{padding:12px 15px;border-bottom:1px solid rgba(0,0,0,.06);display:flex;align-items:center;gap:8px;}
+.th-icon{width:26px;height:26px;border-radius:7px;background:#EEF2FF;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.tstep{display:flex;align-items:flex-start;gap:12px;padding:10px 15px;border-bottom:1px solid rgba(0,0,0,.05);}
+.tstep:last-child{border-bottom:none;}
+.tstep-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;margin-top:3px;}
+.tstep-info{flex:1;}
+.tstep-name{font-size:12px;font-weight:700;color:#1C1C1E;}
+.tstep-dur{font-size:11px;color:rgba(0,0,0,.38);margin-top:1px;}
+.tstep-dur span{font-weight:800;color:#FF6B00;}
+
+/* Mizan discount */
+.discount-card{background:linear-gradient(135deg,#FFF0E6,#FFE0C8);border-radius:14px;padding:14px 16px;display:flex;align-items:center;gap:12px;border:1.5px solid rgba(255,107,0,.2);}
+.disc-icon{font-size:24px;flex-shrink:0;}
+.disc-title{font-size:13px;font-weight:900;color:#92400E;margin-bottom:2px;}
+.disc-sub{font-size:11px;color:#B45309;}
+
+/* Action row */
+.action-row{display:flex;gap:8px;}
+.btn-primary{flex:1;background:#FF6B00;color:#fff;border-radius:12px;padding:13px;font-size:13px;font-weight:800;text-align:center;cursor:pointer;box-shadow:0 3px 10px rgba(255,107,0,.3);}
+.btn-secondary{flex:1;background:#fff;border:1.5px solid rgba(0,0,0,.1);border-radius:12px;padding:13px;font-size:13px;font-weight:700;text-align:center;color:#1C1C1E;cursor:pointer;}
+
+.tabbar{height:82px;background:#fff;border-top:1px solid rgba(0,0,0,.08);display:flex;align-items:flex-start;padding-top:8px;flex-shrink:0;}
+.tb-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:4px 0;}
+.tb-label{font-size:9px;font-weight:700;color:rgba(0,0,0,.3);}
+.tb-item.on .tb-label{color:#FF6B00;}
+
+.ann{max-width:260px;display:flex;flex-direction:column;gap:12px;}
+.ann-screen{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(0,0,0,.3);margin-bottom:2px;}
+.ann-title{font-size:20px;font-weight:900;color:#1C1C1E;letter-spacing:-.04em;margin-bottom:4px;}
+.ann-sub{font-size:13px;color:rgba(0,0,0,.45);line-height:1.6;margin-bottom:8px;}
+.ann-card{background:#fff;border-radius:12px;padding:13px 15px;box-shadow:0 1px 4px rgba(0,0,0,.06);border-left:3px solid #FF6B00;}
+.ann-card-title{font-size:11px;font-weight:800;color:#1C1C1E;margin-bottom:4px;}
+.ann-card-desc{font-size:11px;color:rgba(0,0,0,.45);line-height:1.55;}
+.spec-block{background:#1C1C1E;border-radius:12px;padding:14px 16px;}
+.spec-lbl{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:10px;}
+.spec-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;}
+.spec-row+.spec-row{border-top:1px solid rgba(255,255,255,.06);}
+.spec-k{font-size:11px;color:rgba(255,255,255,.38);}
+.spec-v{font-size:11px;font-weight:700;color:#fff;}
+.spec-v.o{color:#FF6B00;}
+</style>
+</head>
+<body>
+
+<div class="page-meta">Mizan · Screen 12 — Legal Cost Estimator</div>
+
+<!-- PHONE 1: Input -->
+<div class="phone-wrap">
+<div class="phone">
+  <div class="sbar">
+    <span class="sbar-time">9:41</span>
+    <div class="sbar-icons">
+      <svg width="17" height="12" viewBox="0 0 17 12" fill="none"><rect x="0" y="7" width="3" height="5" rx="1" fill="#1C1C1E"/><rect x="4.5" y="5" width="3" height="7" rx="1" fill="#1C1C1E"/><rect x="9" y="2.5" width="3" height="9.5" rx="1" fill="#1C1C1E"/><rect x="13.5" y="0" width="3" height="12" rx="1" fill="#1C1C1E"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><circle cx="8" cy="10.5" r="1.5" fill="#1C1C1E"/><path d="M3.5 7C4.8 5.7 6.3 5 8 5s3.2.7 4.5 2" stroke="#1C1C1E" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M1 4C2.9 2.1 5.3 1 8 1s5.1 1.1 7 3" stroke="#1C1C1E" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0" y="1" width="21" height="10" rx="3" stroke="#1C1C1E" stroke-width="1.2"/><rect x="1.5" y="2.5" width="16" height="7" rx="1.8" fill="#1C1C1E"/><path d="M22.5 4v4a2 2 0 000-4z" fill="#1C1C1E" opacity=".4"/></svg>
+    </div>
+  </div>
+
+  <div class="pg-header">
+    <div class="header-row">
+      <div class="back-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M8 2L4 6l4 4" stroke="rgba(0,0,0,.5)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div>
+        <div class="pg-title">Cost</div>
+        <span class="pg-grad">Estimator ›</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll">
+
+    <div class="sec-lbl">What is your case type?</div>
+
+    <div class="case-type-grid">
+      <div class="ct-card on">
+        <div class="ct-icon" style="background:#FFF0E6;"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2L8 6.5h4L10 2z" fill="#FF6B00" opacity=".8"/><path d="M5.5 8L4 12h3L5.5 8z" fill="#FF6B00" opacity=".6"/><path d="M14.5 8L13 12h3L14.5 8z" fill="#FF6B00" opacity=".6"/><line x1="4" y1="12" x2="16" y2="12" stroke="#FF6B00" stroke-width="1.5" stroke-linecap="round"/><line x1="10" y1="12" x2="10" y2="16" stroke="#FF6B00" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+        <div class="ct-name">Labor Dispute</div>
+        <div class="ct-example">Unpaid salary, termination</div>
+      </div>
+      <div class="ct-card">
+        <div class="ct-icon" style="background:#ECFDF5;"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M2 18V8.5L10 2l8 6.5V18H7v-5H3v5H2z" stroke="#059669" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+        <div class="ct-name">Tenancy Dispute</div>
+        <div class="ct-example">Eviction, rent, Ejari</div>
+      </div>
+      <div class="ct-card">
+        <div class="ct-icon" style="background:#EEF2FF;"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="2" y="3" width="16" height="14" rx="2" stroke="#1A56DB" stroke-width="1.5"/><path d="M6 3V2M14 3V2" stroke="#1A56DB" stroke-width="1.5" stroke-linecap="round"/><path d="M2 8h16" stroke="#1A56DB" stroke-width="1.5"/></svg></div>
+        <div class="ct-name">Debt Recovery</div>
+        <div class="ct-example">Bounced cheque, loans</div>
+      </div>
+      <div class="ct-card">
+        <div class="ct-icon" style="background:#EDE9FE;"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 3h8l4 4v10H4V3z" stroke="#7C3AED" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 3v4h4" stroke="#7C3AED" stroke-width="1.5" stroke-linejoin="round"/><path d="M7 11h6M7 14h4" stroke="#7C3AED" stroke-width="1.3" stroke-linecap="round"/></svg></div>
+        <div class="ct-name">Contract Dispute</div>
+        <div class="ct-example">Business, services</div>
+      </div>
+    </div>
+
+    <!-- Claim amount -->
+    <div class="amount-card">
+      <div class="amount-label">Claim amount (optional)</div>
+      <div class="amount-row">
+        <div class="amount-prefix">AED</div>
+        <input class="amount-input" type="text" value="28,000" readonly/>
+      </div>
+      <div class="amount-hint">Helps estimate court filing fees which are % of claim value</div>
+    </div>
+
+    <!-- Quick amounts -->
+    <div class="sec-lbl">Common claim amounts</div>
+    <div class="quick-amounts">
+      <div class="qa-pill">AED 5,000</div>
+      <div class="qa-pill">AED 10,000</div>
+      <div class="qa-pill on">AED 28,000</div>
+      <div class="qa-pill">AED 50,000</div>
+      <div class="qa-pill">AED 100,000+</div>
+    </div>
+
+    <!-- Estimate button -->
+    <div class="est-btn">Get my cost estimate →</div>
+
+  </div>
+
+  <div class="tabbar">
+    <div class="tb-item on"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M2 20V9.5L11 2l9 7.5V20h-5.5v-7h-7v7H2z" fill="#FF6B00"/></svg><span class="tb-label" style="color:#FF6B00;">Home</span></div>
+    <div class="tb-item"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 2.5h16a1.5 1.5 0 011.5 1.5v10a1.5 1.5 0 01-1.5 1.5H7l-5 5.5V4a1.5 1.5 0 011.5-1.5z" stroke="rgba(0,0,0,.3)" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="tb-label">Chat</span></div>
+    <div class="tb-item"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="1.5" y="4.5" width="19" height="13" rx="2.5" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><path d="M1.5 9.5h19" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/></svg><span class="tb-label">Services</span></div>
+    <div class="tb-item"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M2 20V9.5L11 2l9 7.5V20H2z" stroke="rgba(0,0,0,.3)" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="tb-label">Cases</span></div>
+    <div class="tb-item"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="8" r="3.5" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><path d="M3 20c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="rgba(0,0,0,.3)" stroke-width="1.5" stroke-linecap="round"/></svg><span class="tb-label">Profile</span></div>
+  </div>
+</div>
+<div class="phone-label">Screen 12a · Input</div>
+</div>
+
+<!-- PHONE 2: Result -->
+<div class="phone-wrap">
+<div class="phone">
+  <div class="sbar">
+    <span class="sbar-time">9:41</span>
+    <div class="sbar-icons">
+      <svg width="17" height="12" viewBox="0 0 17 12" fill="none"><rect x="0" y="7" width="3" height="5" rx="1" fill="#1C1C1E"/><rect x="4.5" y="5" width="3" height="7" rx="1" fill="#1C1C1E"/><rect x="9" y="2.5" width="3" height="9.5" rx="1" fill="#1C1C1E"/><rect x="13.5" y="0" width="3" height="12" rx="1" fill="#1C1C1E"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><circle cx="8" cy="10.5" r="1.5" fill="#1C1C1E"/><path d="M3.5 7C4.8 5.7 6.3 5 8 5s3.2.7 4.5 2" stroke="#1C1C1E" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M1 4C2.9 2.1 5.3 1 8 1s5.1 1.1 7 3" stroke="#1C1C1E" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0" y="1" width="21" height="10" rx="3" stroke="#1C1C1E" stroke-width="1.2"/><rect x="1.5" y="2.5" width="16" height="7" rx="1.8" fill="#1C1C1E"/><path d="M22.5 4v4a2 2 0 000-4z" fill="#1C1C1E" opacity=".4"/></svg>
+    </div>
+  </div>
+
+  <div class="pg-header">
+    <div class="header-row">
+      <div class="back-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M8 2L4 6l4 4" stroke="rgba(0,0,0,.5)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div>
+        <div class="pg-title">Your</div>
+        <span class="pg-grad">Estimate ›</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll">
+
+    <!-- Total card -->
+    <div class="total-card">
+      <div class="total-case-type">Labor Dispute · AED 28,000 claim</div>
+      <div class="total-currency">AED</div>
+      <div class="total-range">2,500 – 4,500</div>
+      <div class="total-sub">Estimated total cost including all fees</div>
+      <div style="height:1px;background:rgba(0,0,0,.07);margin:14px 0;"></div>
+      <div style="font-size:11px;font-weight:700;color:rgba(0,0,0,.35);margin-bottom:7px;text-transform:uppercase;letter-spacing:.07em;">Success rate for your case type</div>
+      <div class="success-bar-wrap">
+        <div class="success-bar-fill" style="width:87%;"></div>
+      </div>
+      <div class="success-label">
+        <div class="success-lbl-text">Based on 142 similar cases in Dubai</div>
+        <div class="success-pct">87%</div>
+      </div>
+    </div>
+
+    <!-- Cost breakdown -->
+    <div class="breakdown-card">
+      <div class="breakdown-header">
+        <div class="bh-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1" y="1.5" width="12" height="11" rx="1.5" stroke="#FF6B00" stroke-width="1.3"/><path d="M4 5h6M4 7.5h6M4 10h3" stroke="#FF6B00" stroke-width="1.2" stroke-linecap="round"/></svg></div>
+        <div class="bh-title">Cost breakdown</div>
+      </div>
+      <div class="brow">
+        <div class="brow-dot" style="background:#7C3AED;"></div>
+        <div class="brow-label">Lawyer retainer fee</div>
+        <div class="brow-range">AED 1,500 – 3,000</div>
+      </div>
+      <div class="brow">
+        <div class="brow-dot" style="background:#1A56DB;"></div>
+        <div class="brow-label">MOHRE complaint filing</div>
+        <div class="brow-free">Free</div>
+      </div>
+      <div class="brow">
+        <div class="brow-dot" style="background:#FF9500;"></div>
+        <div class="brow-label">Court filing fee (if needed)</div>
+        <div class="brow-range">AED 700 – 1,000</div>
+      </div>
+      <div class="brow">
+        <div class="brow-dot" style="background:#34C759;"></div>
+        <div class="brow-label">Document translation</div>
+        <div class="brow-range">AED 100 – 300</div>
+      </div>
+      <div class="brow">
+        <div class="brow-dot" style="background:#FF6B00;"></div>
+        <div class="brow-label">Enforcement (if judgment won)</div>
+        <div class="brow-range">AED 200 – 500</div>
+      </div>
+    </div>
+
+    <!-- Timeline -->
+    <div class="timeline-card">
+      <div class="timeline-header">
+        <div class="th-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="#1A56DB" stroke-width="1.3"/><path d="M7 4v3.5l2.5 1.5" stroke="#1A56DB" stroke-width="1.3" stroke-linecap="round"/></svg></div>
+        <div class="bh-title">Expected timeline</div>
+      </div>
+      <div class="tstep">
+        <div class="tstep-dot" style="background:#34C759;"></div>
+        <div class="tstep-info">
+          <div class="tstep-name">MOHRE mediation</div>
+          <div class="tstep-dur">Usually resolved in <span>1–2 weeks</span> · Free</div>
+        </div>
+      </div>
+      <div class="tstep">
+        <div class="tstep-dot" style="background:#FF9500;"></div>
+        <div class="tstep-info">
+          <div class="tstep-name">Labor court (if mediation fails)</div>
+          <div class="tstep-dur">Additional <span>2–4 months</span> · Fees apply</div>
+        </div>
+      </div>
+      <div class="tstep">
+        <div class="tstep-dot" style="background:#1A56DB;"></div>
+        <div class="tstep-info">
+          <div class="tstep-name">Judgment & enforcement</div>
+          <div class="tstep-dur">Additional <span>2–6 weeks</span> if employer appeals</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mizan discount -->
+    <div class="discount-card">
+      <div class="disc-icon">🎟</div>
+      <div>
+        <div class="disc-title">Premium members save up to 35%</div>
+        <div class="disc-sub">On legal submissions and typing center fees with a Premium plan (AED 79/month)</div>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="action-row">
+      <div class="btn-primary">Connect to a lawyer →</div>
+      <div class="btn-secondary">Estimate again</div>
+    </div>
+
+  </div>
+
+  <div class="tabbar">
+    <div class="tb-item on"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M2 20V9.5L11 2l9 7.5V20h-5.5v-7h-7v7H2z" fill="#FF6B00"/></svg><span class="tb-label" style="color:#FF6B00;">Home</span></div>
+    <div class="tb-item"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 2.5h16a1.5 1.5 0 011.5 1.5v10a1.5 1.5 0 01-1.5 1.5H7l-5 5.5V4a1.5 1.5 0 011.5-1.5z" stroke="rgba(0,0,0,.3)" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="tb-label">Chat</span></div>
+    <div class="tb-item"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="1.5" y="4.5" width="19" height="13" rx="2.5" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><path d="M1.5 9.5h19" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/></svg><span class="tb-label">Services</span></div>
+    <div class="tb-item"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M2 20V9.5L11 2l9 7.5V20H2z" stroke="rgba(0,0,0,.3)" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="tb-label">Cases</span></div>
+    <div class="tb-item"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="8" r="3.5" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><path d="M3 20c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="rgba(0,0,0,.3)" stroke-width="1.5" stroke-linecap="round"/></svg><span class="tb-label">Profile</span></div>
+  </div>
+</div>
+<div class="phone-label">Screen 12b · Result</div>
+</div>
+
+<!-- ANNOTATIONS -->
+<div class="ann">
+  <div>
+    <div class="ann-screen">Screen 12</div>
+    <div class="ann-title">Cost Estimator</div>
+    <div class="ann-sub">Before calling any lawyer, users see realistic fees, court costs, timeline, and success rate. Removes the fear of the unknown.</div>
+  </div>
+  <div class="ann-card">
+    <div class="ann-card-title">Case type grid</div>
+    <div class="ann-card-desc">4 case types: Labor Dispute · Tenancy · Debt Recovery · Contract Dispute. Orange border on selected. Sub-label gives a concrete example (unpaid salary, eviction etc.).</div>
+  </div>
+  <div class="ann-card">
+    <div class="ann-card-title">Claim amount</div>
+    <div class="ann-card-desc">Optional but improves accuracy — court filing fees are % of claim value. Quick amount pills for common amounts. User can type any value.</div>
+  </div>
+  <div class="ann-card">
+    <div class="ann-card-title">Total + success rate</div>
+    <div class="ann-card-desc">Range shown (not a single figure) — honest and accurate. Orange→green gradient bar for success rate. "Based on 142 similar cases in Dubai" builds trust in the number.</div>
+  </div>
+  <div class="ann-card">
+    <div class="ann-card-title">Cost breakdown rows</div>
+    <div class="ann-card-desc">Each fee item has a color dot, label, and range. MOHRE filing shown as "Free" in green — highlights that starting the process costs nothing. Enforcement shown separately so users understand the full picture.</div>
+  </div>
+  <div class="ann-card">
+    <div class="ann-card-title">Timeline steps</div>
+    <div class="ann-card-desc">3 steps with colour-coded dots: green (quick/cheap), orange (if needed), blue (enforcement). Duration in orange. Sets realistic expectations before users commit to anything.</div>
+  </div>
+  <div class="spec-block">
+    <div class="spec-lbl">Specs</div>
+    <div class="spec-row"><span class="spec-k">Success bar</span><span class="spec-v o">#FF6B00 → #34C759</span></div>
+    <div class="spec-row"><span class="spec-k">Free badge</span><span class="spec-v">#059669</span></div>
+    <div class="spec-row"><span class="spec-k">Discount card</span><span class="spec-v o">#FFF0E6</span></div>
+    <div class="spec-row"><span class="spec-k">Selected type</span><span class="spec-v o">2px #FF6B00</span></div>
+    <div class="spec-row"><span class="spec-k">Active pill</span><span class="spec-v o">#FF6B00</span></div>
+    <div class="spec-row"><span class="spec-k">CTA btn</span><span class="spec-v o">#FF6B00</span></div>
+  </div>
+</div>
+
+</body>
+</html>

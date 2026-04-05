@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Mizan — Screen 18 · Document Templates</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{
+  background:#D1D1D6;min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display',sans-serif;
+  padding:48px 32px;gap:52px;flex-wrap:wrap;
+}
+.page-meta{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.07);border-radius:100px;padding:5px 14px;font-size:11px;font-weight:600;color:rgba(0,0,0,.4);letter-spacing:.06em;white-space:nowrap;}
+.phone-wrap{display:flex;flex-direction:column;align-items:center;gap:14px;}
+.phone-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(0,0,0,.28);}
+.phone{width:390px;height:844px;background:#E8E8ED;border-radius:54px;border:10px solid #1C1C1E;overflow:hidden;position:relative;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 32px 72px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.18);display:flex;flex-direction:column;}
+.phone::before{content:'';position:absolute;top:12px;left:50%;transform:translateX(-50%);width:120px;height:34px;background:#1C1C1E;border-radius:20px;z-index:100;}
+.sbar{height:56px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 10px;z-index:10;flex-shrink:0;background:#E8E8ED;}
+.sbar-time{font-size:15px;font-weight:700;color:#1C1C1E;letter-spacing:-.02em;}
+.sbar-icons{display:flex;align-items:center;gap:5px;}
+.pg-header{padding:4px 20px 14px;background:#E8E8ED;flex-shrink:0;}
+.header-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.back-btn{width:34px;height:34px;border-radius:50%;background:#fff;border:1.5px solid rgba(0,0,0,.08);display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.06);flex-shrink:0;}
+.pg-title{font-size:26px;font-weight:900;color:#1C1C1E;letter-spacing:-.04em;text-transform:uppercase;line-height:1.05;}
+.pg-grad{font-size:26px;font-weight:900;text-transform:uppercase;letter-spacing:-.04em;background:linear-gradient(to right,#FF6B00,#E91E8C,#6B21A8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:block;margin-bottom:10px;}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;padding:14px 18px;display:flex;flex-direction:column;gap:10px;scrollbar-width:none;}
+.scroll::-webkit-scrollbar{display:none;}
+.sec-lbl{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(0,0,0,.3);}
+
+/* ── BROWSE STATE ── */
+
+/* AI generate strip */
+.ai-strip{
+  background:linear-gradient(135deg,#FF6B00,#E91E8C);
+  border-radius:16px;padding:13px 16px;
+  display:flex;align-items:center;gap:12px;cursor:pointer;
+  box-shadow:0 4px 16px rgba(255,107,0,.28);
+}
+.ai-strip-icon{width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.ai-strip-title{font-size:14px;font-weight:900;color:#fff;letter-spacing:-.02em;margin-bottom:2px;}
+.ai-strip-sub{font-size:11px;color:rgba(255,255,255,.65);}
+.ai-strip-arr{background:rgba(255,255,255,.2);border-radius:8px;padding:6px 12px;font-size:12px;font-weight:800;color:#fff;flex-shrink:0;}
+
+/* Category pills */
+.cat-row{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;}
+.cat-row::-webkit-scrollbar{display:none;}
+.cat-pill{background:#fff;border-radius:100px;padding:7px 13px;font-size:11px;font-weight:700;color:rgba(0,0,0,.45);white-space:nowrap;flex-shrink:0;cursor:pointer;border:1.5px solid rgba(0,0,0,.08);box-shadow:0 1px 3px rgba(0,0,0,.05);}
+.cat-pill.on{background:#FF6B00;color:#fff;border-color:#FF6B00;box-shadow:0 2px 8px rgba(255,107,0,.3);}
+
+/* Template card */
+.tmpl-card{
+  background:#fff;border-radius:16px;padding:14px 16px;
+  display:flex;align-items:flex-start;gap:13px;
+  box-shadow:0 1px 3px rgba(0,0,0,.06),0 2px 8px rgba(0,0,0,.04);
+  cursor:pointer;
+}
+.tmpl-icon{width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.tmpl-info{flex:1;min-width:0;}
+.tmpl-name{font-size:14px;font-weight:800;color:#1C1C1E;letter-spacing:-.02em;margin-bottom:3px;}
+.tmpl-desc{font-size:11px;color:rgba(0,0,0,.45);line-height:1.45;margin-bottom:8px;}
+.tmpl-tags{display:flex;gap:6px;flex-wrap:wrap;}
+.tmpl-tag{background:#F5F4F0;border-radius:100px;padding:3px 9px;font-size:9px;font-weight:700;color:rgba(0,0,0,.45);}
+.tmpl-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0;}
+.tmpl-lang{font-size:9px;font-weight:700;color:rgba(0,0,0,.3);}
+.tmpl-free{background:#ECFDF5;color:#059669;border-radius:100px;padding:3px 9px;font-size:9px;font-weight:800;}
+
+/* ── FILL / PREVIEW STATE ── */
+
+/* Template header card */
+.tmpl-header-card{
+  background:linear-gradient(135deg,#1B3A6B,#2563EB);
+  border-radius:16px;padding:16px 18px;
+  display:flex;align-items:center;gap:14px;
+}
+.th-icon{width:44px;height:44px;border-radius:13px;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.th-info{flex:1;}
+.th-name{font-size:15px;font-weight:900;color:#fff;letter-spacing:-.03em;margin-bottom:3px;}
+.th-meta{font-size:11px;color:rgba(255,255,255,.55);}
+.th-lang{background:rgba(255,255,255,.18);border-radius:100px;padding:4px 11px;font-size:10px;font-weight:800;color:#fff;flex-shrink:0;}
+
+/* AI filled badge */
+.ai-filled-row{display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:11px 13px;box-shadow:0 1px 3px rgba(0,0,0,.06);}
+.ai-check{width:22px;height:22px;border-radius:50%;background:#34C759;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.ai-filled-text{flex:1;}
+.ai-filled-title{font-size:12px;font-weight:800;color:#1C1C1E;}
+.ai-filled-sub{font-size:10px;color:rgba(0,0,0,.4);}
+.ai-edit-btn{font-size:11px;font-weight:700;color:#FF6B00;flex-shrink:0;}
+
+/* Document preview */
+.doc-preview-card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06),0 4px 16px rgba(0,0,0,.06);}
+.doc-preview-header{background:#F5F4F0;padding:10px 15px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(0,0,0,.06);}
+.doc-preview-title{font-size:11px;font-weight:700;color:rgba(0,0,0,.4);}
+.doc-preview-pages{font-size:10px;color:rgba(0,0,0,.3);}
+.doc-body{padding:16px 15px;}
+/* Simulated document lines */
+.doc-section-title{font-size:11px;font-weight:900;color:#1C1C1E;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;margin-top:10px;}
+.doc-section-title:first-child{margin-top:0;}
+.doc-field{display:flex;gap:8px;margin-bottom:6px;align-items:center;}
+.doc-field-label{font-size:10px;color:rgba(0,0,0,.35);width:80px;flex-shrink:0;}
+.doc-field-value{font-size:11px;font-weight:700;color:#1C1C1E;flex:1;}
+.doc-field-value.highlighted{background:#FFF0E6;border-radius:4px;padding:1px 6px;color:#FF6B00;}
+.doc-body-text{font-size:11px;color:rgba(0,0,0,.55);line-height:1.65;border-left:3px solid rgba(0,0,0,.1);padding-left:10px;font-style:italic;}
+.doc-sig-row{display:flex;gap:16px;margin-top:12px;}
+.doc-sig{flex:1;border-top:1.5px solid rgba(0,0,0,.15);padding-top:6px;}
+.doc-sig-label{font-size:9px;color:rgba(0,0,0,.3);font-weight:600;}
+
+/* Language selector */
+.lang-card{background:#fff;border-radius:14px;padding:12px 15px;box-shadow:0 1px 3px rgba(0,0,0,.06);}
+.lang-title{font-size:11px;font-weight:800;color:#1C1C1E;margin-bottom:9px;}
+.lang-row{display:flex;gap:7px;flex-wrap:wrap;}
+.lang-pill{background:#F5F4F0;border-radius:100px;padding:6px 13px;font-size:11px;font-weight:700;color:rgba(0,0,0,.5);cursor:pointer;border:1.5px solid transparent;}
+.lang-pill.on{background:#FFF0E6;border-color:#FF6B00;color:#FF6B00;}
+
+/* Download buttons */
+.dl-btns{display:flex;gap:8px;}
+.btn-dl-primary{flex:1;background:#FF6B00;color:#fff;border-radius:12px;padding:14px;font-size:14px;font-weight:800;text-align:center;cursor:pointer;box-shadow:0 3px 12px rgba(255,107,0,.3);display:flex;align-items:center;justify-content:center;gap:8px;}
+.btn-dl-secondary{flex:1;background:#fff;border:1.5px solid rgba(0,0,0,.1);border-radius:12px;padding:14px;font-size:13px;font-weight:700;text-align:center;color:#1C1C1E;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;}
+
+.tabbar{height:82px;background:#fff;border-top:1px solid rgba(0,0,0,.08);display:flex;align-items:flex-start;padding-top:8px;flex-shrink:0;}
+.tb-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:4px 0;}
+.tb-label{font-size:9px;font-weight:700;color:rgba(0,0,0,.3);}
+.tb-item.on .tb-label{color:#FF6B00;}
+
+.ann{max-width:260px;display:flex;flex-direction:column;gap:12px;}
+.ann-screen{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(0,0,0,.3);margin-bottom:2px;}
+.ann-title{font-size:20px;font-weight:900;color:#1C1C1E;letter-spacing:-.04em;margin-bottom:4px;}
+.ann-sub{font-size:13px;color:rgba(0,0,0,.45);line-height:1.6;margin-bottom:8px;}
+.ann-card{background:#fff;border-radius:12px;padding:13px 15px;box-shadow:0 1px 4px rgba(0,0,0,.06);border-left:3px solid #FF6B00;}
+.ann-card-title{font-size:11px;font-weight:800;color:#1C1C1E;margin-bottom:4px;}
+.ann-card-desc{font-size:11px;color:rgba(0,0,0,.45);line-height:1.55;}
+.spec-block{background:#1C1C1E;border-radius:12px;padding:14px 16px;}
+.spec-lbl{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:10px;}
+.spec-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;}
+.spec-row+.spec-row{border-top:1px solid rgba(255,255,255,.06);}
+.spec-k{font-size:11px;color:rgba(255,255,255,.38);}
+.spec-v{font-size:11px;font-weight:700;color:#fff;}
+.spec-v.o{color:#FF6B00;}
+</style>
+</head>
+<body>
+<div class="page-meta">Mizan · Screen 18 — Document Templates</div>
+
+<!-- PHONE 1: Browse -->
+<div class="phone-wrap">
+<div class="phone">
+  <div class="sbar">
+    <span class="sbar-time">9:41</span>
+    <div class="sbar-icons">
+      <svg width="17" height="12" viewBox="0 0 17 12" fill="none"><rect x="0" y="7" width="3" height="5" rx="1" fill="#1C1C1E"/><rect x="4.5" y="5" width="3" height="7" rx="1" fill="#1C1C1E"/><rect x="9" y="2.5" width="3" height="9.5" rx="1" fill="#1C1C1E"/><rect x="13.5" y="0" width="3" height="12" rx="1" fill="#1C1C1E"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><circle cx="8" cy="10.5" r="1.5" fill="#1C1C1E"/><path d="M3.5 7C4.8 5.7 6.3 5 8 5s3.2.7 4.5 2" stroke="#1C1C1E" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M1 4C2.9 2.1 5.3 1 8 1s5.1 1.1 7 3" stroke="#1C1C1E" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0" y="1" width="21" height="10" rx="3" stroke="#1C1C1E" stroke-width="1.2"/><rect x="1.5" y="2.5" width="16" height="7" rx="1.8" fill="#1C1C1E"/><path d="M22.5 4v4a2 2 0 000-4z" fill="#1C1C1E" opacity=".4"/></svg>
+    </div>
+  </div>
+
+  <div class="pg-header">
+    <div class="header-row">
+      <div>
+        <div class="pg-title">LEGAL</div>
+        <span class="pg-grad">TEMPLATES ›</span>
+      </div>
+      <div style="width:34px;height:34px;border-radius:50%;background:#fff;border:1.5px solid rgba(0,0,0,.08);display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.06);">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5" stroke="rgba(0,0,0,.4)" stroke-width="1.4"/><path d="M11 11l3 3" stroke="rgba(0,0,0,.4)" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll">
+
+    <!-- AI generate strip -->
+    <div class="ai-strip">
+      <div class="ai-strip-icon">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2L8.5 6.5h3L10 2z" fill="#fff"/><path d="M5.5 8L4 12.5h3L5.5 8z" fill="#fff" opacity=".8"/><path d="M14.5 8L13 12.5h3L14.5 8z" fill="#fff" opacity=".8"/><line x1="4" y1="12.5" x2="16" y2="12.5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><line x1="10" y1="12.5" x2="10" y2="16.5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </div>
+      <div style="flex:1;">
+        <div class="ai-strip-title">AI can draft any letter</div>
+        <div class="ai-strip-sub">Describe your situation — AI writes a custom legal letter in any language</div>
+      </div>
+      <div class="ai-strip-arr">Try →</div>
+    </div>
+
+    <!-- Category pills -->
+    <div class="cat-row">
+      <div class="cat-pill on">All</div>
+      <div class="cat-pill">Labor</div>
+      <div class="cat-pill">Tenancy</div>
+      <div class="cat-pill">Courts</div>
+      <div class="cat-pill">Family</div>
+    </div>
+
+    <div class="sec-lbl">Most used templates</div>
+
+    <!-- Template 1 -->
+    <div class="tmpl-card">
+      <div class="tmpl-icon" style="background:#FFF0E6;">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 2.5h10l5 5V19.5H3V2.5z" stroke="#FF6B00" stroke-width="1.5" stroke-linejoin="round"/><path d="M13 2.5V7.5h5" stroke="#FF6B00" stroke-width="1.5" stroke-linejoin="round"/><path d="M7 12h8M7 15h5" stroke="#FF6B00" stroke-width="1.3" stroke-linecap="round"/></svg>
+      </div>
+      <div class="tmpl-info">
+        <div class="tmpl-name">MOHRE Salary Complaint Letter</div>
+        <div class="tmpl-desc">Formal complaint to MOHRE for unpaid or delayed salary. References Article 56 of UAE Labor Law.</div>
+        <div class="tmpl-tags">
+          <div class="tmpl-tag">Labor</div>
+          <div class="tmpl-tag">MOHRE</div>
+          <div class="tmpl-tag">Salary</div>
+        </div>
+      </div>
+      <div class="tmpl-right">
+        <div class="tmpl-free">FREE</div>
+        <div class="tmpl-lang">EN · AR · हि · اردو</div>
+      </div>
+    </div>
+
+    <!-- Template 2 -->
+    <div class="tmpl-card">
+      <div class="tmpl-icon" style="background:#ECFDF5;">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M2 19V9L11 2l9 7v10H2z" stroke="#059669" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 19v-7h6v7" stroke="#059669" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="tmpl-info">
+        <div class="tmpl-name">Illegal Eviction Response Letter</div>
+        <div class="tmpl-desc">Formal response to an unlawful eviction notice. Asserts tenant rights under UAE Tenancy Law No. 26.</div>
+        <div class="tmpl-tags">
+          <div class="tmpl-tag">Tenancy</div>
+          <div class="tmpl-tag">Eviction</div>
+          <div class="tmpl-tag">RDC</div>
+        </div>
+      </div>
+      <div class="tmpl-right">
+        <div class="tmpl-free">FREE</div>
+        <div class="tmpl-lang">EN · AR</div>
+      </div>
+    </div>
+
+    <!-- Template 3 -->
+    <div class="tmpl-card">
+      <div class="tmpl-icon" style="background:#EEF2FF;">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M11 2.5L3 7v7c0 4.4 3.4 8.4 8 9.5C16.6 22.4 20 18.4 20 14V7L11 2.5z" stroke="#1A56DB" stroke-width="1.5" stroke-linejoin="round"/><path d="M7.5 11l2.5 2.5 5-5" stroke="#1A56DB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="tmpl-info">
+        <div class="tmpl-name">Debt Demand Letter (Bounced Cheque)</div>
+        <div class="tmpl-desc">Formal payment demand for a dishonoured cheque. Triggers criminal process under UAE Penal Code Article 401.</div>
+        <div class="tmpl-tags">
+          <div class="tmpl-tag">Debt</div>
+          <div class="tmpl-tag">Cheque</div>
+          <div class="tmpl-tag">Courts</div>
+        </div>
+      </div>
+      <div class="tmpl-right">
+        <div class="tmpl-free">FREE</div>
+        <div class="tmpl-lang">EN · AR</div>
+      </div>
+    </div>
+
+    <!-- Template 4 -->
+    <div class="tmpl-card">
+      <div class="tmpl-icon" style="background:#EDE9FE;">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 2.5h10l5 5V19.5H3V2.5z" stroke="#7C3AED" stroke-width="1.5" stroke-linejoin="round"/><path d="M13 2.5V7.5h5" stroke="#7C3AED" stroke-width="1.5" stroke-linejoin="round"/><path d="M7 12h8M7 15h5" stroke="#7C3AED" stroke-width="1.3" stroke-linecap="round"/></svg>
+      </div>
+      <div class="tmpl-info">
+        <div class="tmpl-name">Power of Attorney (General)</div>
+        <div class="tmpl-desc">General UAE power of attorney template. Must be notarized at a UAE Notary Public to be legally valid.</div>
+        <div class="tmpl-tags">
+          <div class="tmpl-tag">Legal</div>
+          <div class="tmpl-tag">Notary</div>
+        </div>
+      </div>
+      <div class="tmpl-right">
+        <div class="tmpl-free">FREE</div>
+        <div class="tmpl-lang">EN · AR</div>
+      </div>
+    </div>
+
+    <!-- Template 5 -->
+    <div class="tmpl-card">
+      <div class="tmpl-icon" style="background:#FEF3C7;">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="8.5" stroke="#D97706" stroke-width="1.5"/><path d="M11 7v5M11 14.5v.5" stroke="#D97706" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </div>
+      <div class="tmpl-info">
+        <div class="tmpl-name">RERA Rent Dispute Filing</div>
+        <div class="tmpl-desc">Formal application to the Rental Disputes Center for illegal rent increases or deposit disputes in Dubai.</div>
+        <div class="tmpl-tags">
+          <div class="tmpl-tag">Tenancy</div>
+          <div class="tmpl-tag">RERA</div>
+          <div class="tmpl-tag">Dubai</div>
+        </div>
+      </div>
+      <div class="tmpl-right">
+        <div class="tmpl-free">FREE</div>
+        <div class="tmpl-lang">EN · AR</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="tabbar">
+    <div class="tb-item on"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M2 20V9.5L11 2l9 7.5V20h-5.5v-7h-7v7H2z" fill="#FF6B00"/></svg><span class="tb-label" style="color:#FF6B00;">Home</span></div>
+    <div class="tb-item"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 2.5h16a1.5 1.5 0 011.5 1.5v10a1.5 1.5 0 01-1.5 1.5H7l-5 5.5V4a1.5 1.5 0 011.5-1.5z" stroke="rgba(0,0,0,.3)" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="tb-label">Chat</span></div>
+    <div class="tb-item"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="1.5" y="4.5" width="19" height="13" rx="2.5" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><path d="M1.5 9.5h19" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/></svg><span class="tb-label">Services</span></div>
+    <div class="tb-item"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M2 20V9.5L11 2l9 7.5V20H2z" stroke="rgba(0,0,0,.3)" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="tb-label">Cases</span></div>
+    <div class="tb-item"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="8" r="3.5" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><path d="M3 20c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="rgba(0,0,0,.3)" stroke-width="1.5" stroke-linecap="round"/></svg><span class="tb-label">Profile</span></div>
+  </div>
+</div>
+<div class="phone-label">Screen 18a · Browse</div>
+</div>
+
+<!-- PHONE 2: Preview + Download -->
+<div class="phone-wrap">
+<div class="phone">
+  <div class="sbar">
+    <span class="sbar-time">9:41</span>
+    <div class="sbar-icons">
+      <svg width="17" height="12" viewBox="0 0 17 12" fill="none"><rect x="0" y="7" width="3" height="5" rx="1" fill="#1C1C1E"/><rect x="4.5" y="5" width="3" height="7" rx="1" fill="#1C1C1E"/><rect x="9" y="2.5" width="3" height="9.5" rx="1" fill="#1C1C1E"/><rect x="13.5" y="0" width="3" height="12" rx="1" fill="#1C1C1E"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><circle cx="8" cy="10.5" r="1.5" fill="#1C1C1E"/><path d="M3.5 7C4.8 5.7 6.3 5 8 5s3.2.7 4.5 2" stroke="#1C1C1E" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M1 4C2.9 2.1 5.3 1 8 1s5.1 1.1 7 3" stroke="#1C1C1E" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0" y="1" width="21" height="10" rx="3" stroke="#1C1C1E" stroke-width="1.2"/><rect x="1.5" y="2.5" width="16" height="7" rx="1.8" fill="#1C1C1E"/><path d="M22.5 4v4a2 2 0 000-4z" fill="#1C1C1E" opacity=".4"/></svg>
+    </div>
+  </div>
+
+  <div class="pg-header">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+      <div class="back-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M8 2L4 6l4 4" stroke="rgba(0,0,0,.5)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div style="font-size:14px;font-weight:700;color:rgba(0,0,0,.4);">Document Templates</div>
+    </div>
+  </div>
+
+  <div class="scroll">
+
+    <!-- Template header -->
+    <div class="tmpl-header-card">
+      <div class="th-icon">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 2.5h10l5 5V19.5H3V2.5z" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/><path d="M13 2.5V7.5h5" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/><path d="M7 12h8M7 15h5" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/></svg>
+      </div>
+      <div class="th-info">
+        <div class="th-name">MOHRE Salary Complaint Letter</div>
+        <div class="th-meta">AI filled · Ready to download · 2 pages</div>
+      </div>
+      <div class="th-lang">EN</div>
+    </div>
+
+    <!-- AI filled confirmation -->
+    <div class="ai-filled-row">
+      <div class="ai-check"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2 2 4-4" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="ai-filled-text">
+        <div class="ai-filled-title">AI filled 6 fields from your profile</div>
+        <div class="ai-filled-sub">Name, passport, employer, salary, dates — all pre-filled</div>
+      </div>
+      <div class="ai-edit-btn">Edit</div>
+    </div>
+
+    <!-- Document preview -->
+    <div class="doc-preview-card">
+      <div class="doc-preview-header">
+        <div class="doc-preview-title">Document preview</div>
+        <div class="doc-preview-pages">Page 1 of 2</div>
+      </div>
+      <div class="doc-body">
+        <div class="doc-section-title">To</div>
+        <div class="doc-field">
+          <div class="doc-field-label">Ministry:</div>
+          <div class="doc-field-value">Ministry of Human Resources &amp; Emiratisation (MOHRE)</div>
+        </div>
+        <div class="doc-field">
+          <div class="doc-field-label">Via:</div>
+          <div class="doc-field-value">tasheel.ae / MOHRE Smart App</div>
+        </div>
+        <div class="doc-section-title">From</div>
+        <div class="doc-field">
+          <div class="doc-field-label">Full Name:</div>
+          <div class="doc-field-value highlighted">Sarah Al-Mansouri</div>
+        </div>
+        <div class="doc-field">
+          <div class="doc-field-label">Passport:</div>
+          <div class="doc-field-value highlighted">A12345678</div>
+        </div>
+        <div class="doc-field">
+          <div class="doc-field-label">Employer:</div>
+          <div class="doc-field-value highlighted">Gulf Engineering LLC</div>
+        </div>
+        <div class="doc-section-title">Complaint</div>
+        <div class="doc-body-text">I, Sarah Al-Mansouri, hereby file a formal complaint against my employer Gulf Engineering LLC for failure to pay my salary of AED 8,500 for the month of February 2025, in violation of Article 56 of Federal Decree Law No. 33 of 2021...</div>
+        <div class="doc-sig-row">
+          <div class="doc-sig">
+            <div class="doc-sig-label">Complainant signature</div>
+          </div>
+          <div class="doc-sig">
+            <div class="doc-sig-label">Date: March 5, 2025</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Language selector -->
+    <div class="lang-card">
+      <div class="lang-title">Download in another language</div>
+      <div class="lang-row">
+        <div class="lang-pill on">English</div>
+        <div class="lang-pill">العربية</div>
+        <div class="lang-pill">हिंदी</div>
+        <div class="lang-pill">اردو</div>
+      </div>
+    </div>
+
+    <!-- Download buttons -->
+    <div class="dl-btns">
+      <div class="btn-dl-primary">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2v8M5 7l3 3 3-3" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 12v1a1 1 0 001 1h10a1 1 0 001-1v-1" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Download PDF
+      </div>
+      <div class="btn-dl-secondary">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1" y="1" width="12" height="12" rx="2" stroke="rgba(0,0,0,.4)" stroke-width="1.3"/><path d="M4 7h6M7 4v6" stroke="rgba(0,0,0,.4)" stroke-width="1.3" stroke-linecap="round"/></svg>
+        Save to Vault
+      </div>
+    </div>
+
+  </div>
+
+  <div class="tabbar">
+    <div class="tb-item on"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M2 20V9.5L11 2l9 7.5V20h-5.5v-7h-7v7H2z" fill="#FF6B00"/></svg><span class="tb-label" style="color:#FF6B00;">Home</span></div>
+    <div class="tb-item"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 2.5h16a1.5 1.5 0 011.5 1.5v10a1.5 1.5 0 01-1.5 1.5H7l-5 5.5V4a1.5 1.5 0 011.5-1.5z" stroke="rgba(0,0,0,.3)" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="tb-label">Chat</span></div>
+    <div class="tb-item"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="1.5" y="4.5" width="19" height="13" rx="2.5" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><path d="M1.5 9.5h19" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/></svg><span class="tb-label">Services</span></div>
+    <div class="tb-item"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M2 20V9.5L11 2l9 7.5V20H2z" stroke="rgba(0,0,0,.3)" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="tb-label">Cases</span></div>
+    <div class="tb-item"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="8" r="3.5" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><path d="M3 20c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="rgba(0,0,0,.3)" stroke-width="1.5" stroke-linecap="round"/></svg><span class="tb-label">Profile</span></div>
+  </div>
+</div>
+<div class="phone-label">Screen 18b · Preview & Download</div>
+</div>
+
+<!-- ANNOTATIONS -->
+<div class="ann">
+  <div>
+    <div class="ann-screen">Screen 18</div>
+    <div class="ann-title">Document Templates</div>
+    <div class="ann-sub">Browse UAE legal letter templates — AI fills them from your profile in seconds. Download in PDF in 8 languages.</div>
+  </div>
+  <div class="ann-card">
+    <div class="ann-card-title">AI draft strip</div>
+    <div class="ann-card-desc">Orange→pink gradient at the top. "AI can draft any letter — Describe your situation" with a "Try →" button. Opens a chat-style input where the user explains their case and AI writes a custom letter not based on any template.</div>
+  </div>
+  <div class="ann-card">
+    <div class="ann-card-title">Template cards</div>
+    <div class="ann-card-desc">Icon in brand color, template name, description with specific law article reference, category tags, and supported languages. FREE badge on all — templates are always free to generate and download.</div>
+  </div>
+  <div class="ann-card">
+    <div class="ann-card-title">AI filled confirmation</div>
+    <div class="ann-card-desc">Green checkmark row confirms how many fields were pre-filled from the user's vault and profile. "Edit" link to correct any field. Orange highlighted text in the preview shows AI-filled values so they're easy to spot and verify.</div>
+  </div>
+  <div class="ann-card">
+    <div class="ann-card-title">Document preview</div>
+    <div class="ann-card-desc">Shows a real-looking document with the user's data filled in. Orange highlight on AI-filled fields (name, passport, employer) — makes it easy to spot and check before downloading.</div>
+  </div>
+  <div class="ann-card">
+    <div class="ann-card-title">Language selector + download</div>
+    <div class="ann-card-desc">4 languages shown (English selected). Generates the same letter in Arabic, Hindi, or Urdu with one tap. "Download PDF" primary button. "Save to Vault" secondary — stores the completed letter alongside the user's other documents.</div>
+  </div>
+  <div class="spec-block">
+    <div class="spec-lbl">Specs</div>
+    <div class="spec-row"><span class="spec-k">AI strip</span><span class="spec-v o">#FF6B00→#E91E8C</span></div>
+    <div class="spec-row"><span class="spec-k">Template header</span><span class="spec-v">#1B3A6B→#2563EB</span></div>
+    <div class="spec-row"><span class="spec-k">Filled highlight</span><span class="spec-v o">#FFF0E6</span></div>
+    <div class="spec-row"><span class="spec-k">FREE badge</span><span class="spec-v">#059669</span></div>
+    <div class="spec-row"><span class="spec-k">Download btn</span><span class="spec-v o">#FF6B00</span></div>
+    <div class="spec-row"><span class="spec-k">Lang selected</span><span class="spec-v o">#FFF0E6</span></div>
+  </div>
+</div>
+
+</body>
+</html>

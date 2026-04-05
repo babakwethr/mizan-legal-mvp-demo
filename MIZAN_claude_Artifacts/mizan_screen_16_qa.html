@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Mizan — Screen 16 · Community Q&A</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{
+  background:#D1D1D6;min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display',sans-serif;
+  padding:48px 32px;gap:52px;flex-wrap:wrap;
+}
+.page-meta{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.07);border-radius:100px;padding:5px 14px;font-size:11px;font-weight:600;color:rgba(0,0,0,.4);letter-spacing:.06em;white-space:nowrap;}
+.phone-wrap{display:flex;flex-direction:column;align-items:center;gap:14px;}
+.phone-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(0,0,0,.28);}
+.phone{width:390px;height:844px;background:#E8E8ED;border-radius:54px;border:10px solid #1C1C1E;overflow:hidden;position:relative;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 32px 72px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.18);display:flex;flex-direction:column;}
+.phone::before{content:'';position:absolute;top:12px;left:50%;transform:translateX(-50%);width:120px;height:34px;background:#1C1C1E;border-radius:20px;z-index:100;}
+.sbar{height:56px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 10px;z-index:10;flex-shrink:0;background:#E8E8ED;}
+.sbar-time{font-size:15px;font-weight:700;color:#1C1C1E;letter-spacing:-.02em;}
+.sbar-icons{display:flex;align-items:center;gap:5px;}
+.pg-header{padding:4px 20px 14px;background:#E8E8ED;flex-shrink:0;}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;padding:14px 18px;display:flex;flex-direction:column;gap:10px;scrollbar-width:none;}
+.scroll::-webkit-scrollbar{display:none;}
+.sec-lbl{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(0,0,0,.3);}
+
+/* HEADER */
+.header-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.pg-title{font-size:26px;font-weight:900;color:#1C1C1E;letter-spacing:-.04em;text-transform:uppercase;line-height:1.05;}
+.pg-grad{font-size:26px;font-weight:900;text-transform:uppercase;letter-spacing:-.04em;background:linear-gradient(to right,#FF6B00,#E91E8C,#6B21A8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:block;margin-bottom:10px;}
+.search-btn{width:34px;height:34px;border-radius:50%;background:#fff;border:1.5px solid rgba(0,0,0,.08);display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.06);}
+
+/* Stats row */
+.stats-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;}
+.stat-card{background:#fff;border-radius:14px;padding:11px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.06);}
+.stat-num{font-size:18px;font-weight:900;letter-spacing:-.04em;line-height:1;}
+.stat-lbl{font-size:9px;font-weight:700;color:rgba(0,0,0,.35);margin-top:3px;text-transform:uppercase;letter-spacing:.05em;}
+
+/* Category pills */
+.cat-row{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;}
+.cat-row::-webkit-scrollbar{display:none;}
+.cat-pill{background:#fff;border-radius:100px;padding:7px 13px;font-size:11px;font-weight:700;color:rgba(0,0,0,.45);white-space:nowrap;flex-shrink:0;cursor:pointer;border:1.5px solid rgba(0,0,0,.08);box-shadow:0 1px 3px rgba(0,0,0,.05);}
+.cat-pill.on{background:#FF6B00;color:#fff;border-color:#FF6B00;box-shadow:0 2px 8px rgba(255,107,0,.3);}
+
+/* Q&A Card */
+.qa-card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06),0 2px 8px rgba(0,0,0,.04);cursor:pointer;}
+.qa-q{padding:13px 15px 10px;}
+.qa-q-meta{display:flex;align-items:center;gap:8px;margin-bottom:7px;}
+.qa-cat-tag{border-radius:6px;padding:3px 9px;font-size:9px;font-weight:800;}
+.qa-time{font-size:10px;color:rgba(0,0,0,.3);}
+.qa-views{font-size:10px;color:rgba(0,0,0,.3);margin-left:auto;}
+.qa-question{font-size:14px;font-weight:800;color:#1C1C1E;letter-spacing:-.02em;line-height:1.35;}
+
+/* Answer preview */
+.qa-ans{background:#F5F4F0;padding:11px 15px;}
+.qa-ans-header{display:flex;align-items:center;gap:8px;margin-bottom:7px;}
+.lawyer-avatar{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#fff;flex-shrink:0;}
+.lawyer-name{font-size:11px;font-weight:800;color:#1C1C1E;}
+.verified-badge{background:#ECFDF5;border-radius:5px;padding:2px 7px;font-size:9px;font-weight:800;color:#059669;}
+.ans-preview{font-size:12px;color:rgba(0,0,0,.6);line-height:1.55;}
+.ans-preview strong{color:#1C1C1E;font-weight:800;}
+
+/* Footer row */
+.qa-footer{padding:9px 15px;display:flex;align-items:center;gap:12px;border-top:1px solid rgba(0,0,0,.05);}
+.helpful-row{display:flex;align-items:center;gap:5px;}
+.helpful-btn{font-size:11px;font-weight:700;color:#FF6B00;cursor:pointer;}
+.helpful-count{font-size:11px;color:rgba(0,0,0,.35);}
+.read-more{font-size:11px;font-weight:800;color:#FF6B00;margin-left:auto;}
+
+/* ASK BUTTON floating */
+.ask-fab{
+  position:absolute;bottom:96px;right:18px;
+  background:#FF6B00;border-radius:100px;
+  padding:11px 18px;display:flex;align-items:center;gap:8px;
+  box-shadow:0 6px 20px rgba(255,107,0,.4);cursor:pointer;z-index:20;
+}
+.ask-fab span{font-size:13px;font-weight:800;color:#fff;}
+
+/* ── QUESTION DETAIL ── */
+.back-row{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+.back-btn{width:34px;height:34px;border-radius:50%;background:#fff;border:1.5px solid rgba(0,0,0,.08);display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.06);flex-shrink:0;}
+.back-label{font-size:14px;font-weight:700;color:rgba(0,0,0,.4);}
+
+/* Full question card */
+.full-q-card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.06);}
+.full-q-meta{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
+.full-q-text{font-size:16px;font-weight:900;color:#1C1C1E;letter-spacing:-.03em;line-height:1.3;margin-bottom:10px;}
+.full-q-asker{display:flex;align-items:center;gap:8px;}
+.asker-avatar{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#fff;background:#E8E8ED;}
+.asker-info{font-size:11px;color:rgba(0,0,0,.4);}
+.asker-info strong{color:#1C1C1E;font-weight:700;}
+
+/* Answer card */
+.answer-card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06),0 2px 8px rgba(0,0,0,.04);}
+.ans-header{padding:13px 15px 0;display:flex;align-items:center;gap:10px;}
+.ans-lawyer-info{flex:1;}
+.ans-lawyer-name{font-size:13px;font-weight:900;color:#1C1C1E;letter-spacing:-.02em;margin-bottom:3px;}
+.ans-lawyer-meta{display:flex;align-items:center;gap:6px;}
+.ans-lawyer-spec{font-size:10px;color:rgba(0,0,0,.4);}
+.ans-body{padding:12px 15px 14px;}
+.ans-full{font-size:13px;color:#1C1C1E;line-height:1.65;}
+.ans-law-ref{background:#EEF2FF;border-radius:9px;padding:9px 11px;margin-top:10px;display:flex;align-items:flex-start;gap:8px;}
+.ans-law-icon{width:18px;height:18px;border-radius:5px;background:#1A56DB;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+.ans-law-text{font-size:11px;font-weight:700;color:#1A56DB;line-height:1.4;}
+.ans-footer{padding:10px 15px;border-top:1px solid rgba(0,0,0,.05);display:flex;align-items:center;gap:10px;}
+.helpful-big{display:flex;align-items:center;gap:7px;background:#FFF0E6;border-radius:100px;padding:7px 14px;cursor:pointer;}
+.helpful-big-icon{font-size:14px;}
+.helpful-big-text{font-size:12px;font-weight:800;color:#FF6B00;}
+.helpful-big-count{font-size:11px;color:rgba(0,0,0,.35);margin-left:auto;}
+
+/* Related Qs */
+.related-q{background:#fff;border-radius:13px;padding:12px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 1px 3px rgba(0,0,0,.06);cursor:pointer;}
+.rq-icon{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.rq-text{flex:1;font-size:12px;font-weight:700;color:#1C1C1E;line-height:1.3;}
+.rq-ans{font-size:10px;color:rgba(0,0,0,.35);margin-top:2px;}
+.rq-arr{font-size:14px;color:rgba(0,0,0,.2);}
+
+/* Ask your own */
+.ask-own{
+  background:#FF6B00;border-radius:14px;padding:14px 16px;
+  display:flex;align-items:center;justify-content:space-between;
+  cursor:pointer;box-shadow:0 4px 14px rgba(255,107,0,.3);
+}
+.ask-own-title{font-size:14px;font-weight:900;color:#fff;letter-spacing:-.02em;}
+.ask-own-sub{font-size:11px;color:rgba(255,255,255,.65);margin-top:2px;}
+.ask-own-arr{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+
+.tabbar{height:82px;background:#fff;border-top:1px solid rgba(0,0,0,.08);display:flex;align-items:flex-start;padding-top:8px;flex-shrink:0;}
+.tb-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:4px 0;}
+.tb-label{font-size:9px;font-weight:700;color:rgba(0,0,0,.3);}
+.tb-item.on .tb-label{color:#FF6B00;}
+
+.ann{max-width:260px;display:flex;flex-direction:column;gap:12px;}
+.ann-screen{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(0,0,0,.3);margin-bottom:2px;}
+.ann-title{font-size:20px;font-weight:900;color:#1C1C1E;letter-spacing:-.04em;margin-bottom:4px;}
+.ann-sub{font-size:13px;color:rgba(0,0,0,.45);line-height:1.6;margin-bottom:8px;}
+.ann-card{background:#fff;border-radius:12px;padding:13px 15px;box-shadow:0 1px 4px rgba(0,0,0,.06);border-left:3px solid #FF6B00;}
+.ann-card-title{font-size:11px;font-weight:800;color:#1C1C1E;margin-bottom:4px;}
+.ann-card-desc{font-size:11px;color:rgba(0,0,0,.45);line-height:1.55;}
+.spec-block{background:#1C1C1E;border-radius:12px;padding:14px 16px;}
+.spec-lbl{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:10px;}
+.spec-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;}
+.spec-row+.spec-row{border-top:1px solid rgba(255,255,255,.06);}
+.spec-k{font-size:11px;color:rgba(255,255,255,.38);}
+.spec-v{font-size:11px;font-weight:700;color:#fff;}
+.spec-v.o{color:#FF6B00;}
+</style>
+</head>
+<body>
+
+<div class="page-meta">Mizan · Screen 16 — Community Q&A</div>
+
+<!-- PHONE 1: Q&A Feed -->
+<div class="phone-wrap">
+<div class="phone" style="position:relative;">
+  <div class="sbar">
+    <span class="sbar-time">9:41</span>
+    <div class="sbar-icons">
+      <svg width="17" height="12" viewBox="0 0 17 12" fill="none"><rect x="0" y="7" width="3" height="5" rx="1" fill="#1C1C1E"/><rect x="4.5" y="5" width="3" height="7" rx="1" fill="#1C1C1E"/><rect x="9" y="2.5" width="3" height="9.5" rx="1" fill="#1C1C1E"/><rect x="13.5" y="0" width="3" height="12" rx="1" fill="#1C1C1E"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><circle cx="8" cy="10.5" r="1.5" fill="#1C1C1E"/><path d="M3.5 7C4.8 5.7 6.3 5 8 5s3.2.7 4.5 2" stroke="#1C1C1E" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M1 4C2.9 2.1 5.3 1 8 1s5.1 1.1 7 3" stroke="#1C1C1E" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0" y="1" width="21" height="10" rx="3" stroke="#1C1C1E" stroke-width="1.2"/><rect x="1.5" y="2.5" width="16" height="7" rx="1.8" fill="#1C1C1E"/><path d="M22.5 4v4a2 2 0 000-4z" fill="#1C1C1E" opacity=".4"/></svg>
+    </div>
+  </div>
+
+  <div class="pg-header">
+    <div class="header-row">
+      <div>
+        <div class="pg-title">COMMUNITY</div>
+        <span class="pg-grad">Q&A ›</span>
+      </div>
+      <div class="search-btn"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5" stroke="rgba(0,0,0,.4)" stroke-width="1.4"/><path d="M11 11l3 3" stroke="rgba(0,0,0,.4)" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-num" style="color:#FF6B00;">2,400+</div>
+        <div class="stat-lbl">Answered</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" style="color:#1A56DB;">48h</div>
+        <div class="stat-lbl">Avg reply</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" style="color:#059669;">100%</div>
+        <div class="stat-lbl">Verified</div>
+      </div>
+    </div>
+
+    <!-- Categories -->
+    <div class="cat-row" style="margin-top:10px;">
+      <div class="cat-pill on">All</div>
+      <div class="cat-pill">Labor</div>
+      <div class="cat-pill">Tenancy</div>
+      <div class="cat-pill">Visa</div>
+      <div class="cat-pill">Courts</div>
+      <div class="cat-pill">Family</div>
+    </div>
+  </div>
+
+  <div class="scroll">
+
+    <!-- Q1 -->
+    <div class="qa-card">
+      <div class="qa-q">
+        <div class="qa-q-meta">
+          <div class="qa-cat-tag" style="background:#FFF0E6;color:#FF6B00;">Labor</div>
+          <div class="qa-time">2 days ago</div>
+          <div class="qa-views">1,847 views</div>
+        </div>
+        <div class="qa-question">Can my employer ask me to sign a new contract with a lower salary?</div>
+      </div>
+      <div class="qa-ans">
+        <div class="qa-ans-header">
+          <div class="lawyer-avatar" style="background:linear-gradient(135deg,#1B3A6B,#2563EB);">ML</div>
+          <div class="lawyer-name">Mohammed Al-Lawati</div>
+          <div class="verified-badge">✓ Verified Lawyer</div>
+        </div>
+        <div class="ans-preview">No. Under UAE Labor Law <strong>Article 57</strong>, an employer cannot unilaterally reduce your salary. You must consent in writing. If you are pressured to sign, file a MOHRE complaint immediately...</div>
+      </div>
+      <div class="qa-footer">
+        <div class="helpful-row">
+          <div class="helpful-btn">👍 Helpful</div>
+          <div class="helpful-count">234 found this helpful</div>
+        </div>
+        <div class="read-more">Read full →</div>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="qa-card">
+      <div class="qa-q">
+        <div class="qa-q-meta">
+          <div class="qa-cat-tag" style="background:#ECFDF5;color:#059669;">Tenancy</div>
+          <div class="qa-time">4 days ago</div>
+          <div class="qa-views">983 views</div>
+        </div>
+        <div class="qa-question">Can my landlord enter my apartment without giving notice?</div>
+      </div>
+      <div class="qa-ans">
+        <div class="qa-ans-header">
+          <div class="lawyer-avatar" style="background:linear-gradient(135deg,#059669,#047857);">LA</div>
+          <div class="lawyer-name">Layla Al-Ameri</div>
+          <div class="verified-badge">✓ Verified Lawyer</div>
+        </div>
+        <div class="ans-preview">No. UAE Tenancy Law requires the landlord to give <strong>24 hours written notice</strong> before entering for maintenance. Entry without notice or consent is a violation of your right to peaceful enjoyment...</div>
+      </div>
+      <div class="qa-footer">
+        <div class="helpful-row">
+          <div class="helpful-btn">👍 Helpful</div>
+          <div class="helpful-count">189 found this helpful</div>
+        </div>
+        <div class="read-more">Read full →</div>
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="qa-card">
+      <div class="qa-q">
+        <div class="qa-q-meta">
+          <div class="qa-cat-tag" style="background:#EEF2FF;color:#1A56DB;">Visa</div>
+          <div class="qa-time">1 week ago</div>
+          <div class="qa-views">2,341 views</div>
+        </div>
+        <div class="qa-question">My employer is threatening to cancel my visa if I complain about unpaid salary. Is this legal?</div>
+      </div>
+      <div class="qa-ans">
+        <div class="qa-ans-header">
+          <div class="lawyer-avatar" style="background:linear-gradient(135deg,#7C3AED,#4C1D95);">KM</div>
+          <div class="lawyer-name">Khalid Al-Marzouqi</div>
+          <div class="verified-badge">✓ Verified Lawyer</div>
+        </div>
+        <div class="ans-preview">This is <strong>retaliation and is illegal</strong> under UAE Labor Law. Filing a MOHRE complaint automatically protects you from retaliatory cancellation. Your employer faces significant penalties for this...</div>
+      </div>
+      <div class="qa-footer">
+        <div class="helpful-row">
+          <div class="helpful-btn">👍 Helpful</div>
+          <div class="helpful-count">412 found this helpful</div>
+        </div>
+        <div class="read-more">Read full →</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FAB -->
+  <div class="ask-fab">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2v10M2 7h10" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+    <span>Ask a question</span>
+  </div>
+
+  <div class="tabbar">
+    <div class="tb-item on"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M2 20V9.5L11 2l9 7.5V20h-5.5v-7h-7v7H2z" fill="#FF6B00"/></svg><span class="tb-label" style="color:#FF6B00;">Home</span></div>
+    <div class="tb-item"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 2.5h16a1.5 1.5 0 011.5 1.5v10a1.5 1.5 0 01-1.5 1.5H7l-5 5.5V4a1.5 1.5 0 011.5-1.5z" stroke="rgba(0,0,0,.3)" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="tb-label">Chat</span></div>
+    <div class="tb-item"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="1.5" y="4.5" width="19" height="13" rx="2.5" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><path d="M1.5 9.5h19" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/></svg><span class="tb-label">Services</span></div>
+    <div class="tb-item"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M2 20V9.5L11 2l9 7.5V20H2z" stroke="rgba(0,0,0,.3)" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="tb-label">Cases</span></div>
+    <div class="tb-item"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="8" r="3.5" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><path d="M3 20c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="rgba(0,0,0,.3)" stroke-width="1.5" stroke-linecap="round"/></svg><span class="tb-label">Profile</span></div>
+  </div>
+</div>
+<div class="phone-label">Screen 16a · Q&A Feed</div>
+</div>
+
+<!-- PHONE 2: Question Detail -->
+<div class="phone-wrap">
+<div class="phone">
+  <div class="sbar">
+    <span class="sbar-time">9:41</span>
+    <div class="sbar-icons">
+      <svg width="17" height="12" viewBox="0 0 17 12" fill="none"><rect x="0" y="7" width="3" height="5" rx="1" fill="#1C1C1E"/><rect x="4.5" y="5" width="3" height="7" rx="1" fill="#1C1C1E"/><rect x="9" y="2.5" width="3" height="9.5" rx="1" fill="#1C1C1E"/><rect x="13.5" y="0" width="3" height="12" rx="1" fill="#1C1C1E"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><circle cx="8" cy="10.5" r="1.5" fill="#1C1C1E"/><path d="M3.5 7C4.8 5.7 6.3 5 8 5s3.2.7 4.5 2" stroke="#1C1C1E" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M1 4C2.9 2.1 5.3 1 8 1s5.1 1.1 7 3" stroke="#1C1C1E" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0" y="1" width="21" height="10" rx="3" stroke="#1C1C1E" stroke-width="1.2"/><rect x="1.5" y="2.5" width="16" height="7" rx="1.8" fill="#1C1C1E"/><path d="M22.5 4v4a2 2 0 000-4z" fill="#1C1C1E" opacity=".4"/></svg>
+    </div>
+  </div>
+
+  <div class="pg-header">
+    <div class="back-row">
+      <div class="back-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M8 2L4 6l4 4" stroke="rgba(0,0,0,.5)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="back-label">Community Q&A</div>
+    </div>
+  </div>
+
+  <div class="scroll">
+
+    <!-- Full question -->
+    <div class="full-q-card">
+      <div class="full-q-meta">
+        <div class="qa-cat-tag" style="background:#FFF0E6;color:#FF6B00;">Labor</div>
+        <div class="qa-time">2 days ago · 1,847 views</div>
+      </div>
+      <div class="full-q-text">Can my employer ask me to sign a new contract with a lower salary?</div>
+      <div class="full-q-asker">
+        <div class="asker-avatar" style="background:#E8E8ED;color:rgba(0,0,0,.4);font-size:9px;">A</div>
+        <div class="asker-info">Asked by <strong>Anonymous</strong> · Dubai · Employment visa</div>
+      </div>
+    </div>
+
+    <!-- Verified answer -->
+    <div class="sec-lbl">Verified lawyer answer</div>
+    <div class="answer-card">
+      <div class="ans-header">
+        <div class="lawyer-avatar" style="width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#1B3A6B,#2563EB);font-size:13px;">ML</div>
+        <div class="ans-lawyer-info">
+          <div class="ans-lawyer-name">Mohammed Al-Lawati</div>
+          <div class="ans-lawyer-meta">
+            <div class="verified-badge">✓ Verified Lawyer</div>
+            <div class="ans-lawyer-spec" style="margin-left:4px;">Labor · Employment · Dubai</div>
+          </div>
+        </div>
+      </div>
+      <div class="ans-body">
+        <div class="ans-full">No. Under UAE Labor Law, your employer cannot unilaterally reduce your agreed salary without your written consent.<br/><br/>If your employer asks you to sign a new contract with a lower salary, you are not legally required to do so. Your original agreed salary remains binding on the employer.<br/><br/>If you are being pressured or threatened, you should:<br/>1. Refuse to sign in writing (send an email)<br/>2. Keep all original contract documents<br/>3. File a complaint with MOHRE if the pressure continues</div>
+        <div class="ans-law-ref">
+          <div class="ans-law-icon">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M5 1L4 3.5h2L5 1z" fill="#fff"/><path d="M2.5 4L1.5 6.5h2L2.5 4z" fill="#fff" opacity=".8"/><path d="M7.5 4L6.5 6.5h2L7.5 4z" fill="#fff" opacity=".8"/><line x1="1.5" y1="6.5" x2="8.5" y2="6.5" stroke="#fff" stroke-width=".9" stroke-linecap="round"/><line x1="5" y1="6.5" x2="5" y2="8.5" stroke="#fff" stroke-width=".9" stroke-linecap="round"/></svg>
+          </div>
+          <div class="ans-law-text">UAE Labor Law Federal Decree No. 33 of 2021 — Article 57: Employment contract terms may only be modified by mutual written agreement of both parties.</div>
+        </div>
+      </div>
+      <div class="ans-footer">
+        <div class="helpful-big">
+          <div class="helpful-big-icon">👍</div>
+          <div class="helpful-big-text">Helpful</div>
+        </div>
+        <div class="helpful-big-count">234 people found this helpful</div>
+      </div>
+    </div>
+
+    <!-- Related -->
+    <div class="sec-lbl">Related questions</div>
+    <div class="related-q">
+      <div class="rq-icon" style="background:#FFF0E6;"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 2h10a1 1 0 011 1v7a1 1 0 01-1 1H4.5L2 13V3a1 1 0 010-1z" stroke="#FF6B00" stroke-width="1.3" stroke-linejoin="round"/></svg></div>
+      <div style="flex:1;"><div class="rq-text">Can my employer change my job role without my consent?</div><div class="rq-ans">Answered by 2 lawyers · 892 views</div></div>
+      <div class="rq-arr">›</div>
+    </div>
+    <div class="related-q">
+      <div class="rq-icon" style="background:#FFF0E6;"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 2h10a1 1 0 011 1v7a1 1 0 01-1 1H4.5L2 13V3a1 1 0 010-1z" stroke="#FF6B00" stroke-width="1.3" stroke-linejoin="round"/></svg></div>
+      <div style="flex:1;"><div class="rq-text">What counts as constructive dismissal in UAE?</div><div class="rq-ans">Answered by 1 lawyer · 561 views</div></div>
+      <div class="rq-arr">›</div>
+    </div>
+
+    <!-- Ask your own -->
+    <div class="ask-own">
+      <div>
+        <div class="ask-own-title">Have a similar question?</div>
+        <div class="ask-own-sub">Post it publicly — a verified lawyer will answer</div>
+      </div>
+      <div class="ask-own-arr"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7 4l3 3-3 3" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    </div>
+
+  </div>
+
+  <div class="tabbar">
+    <div class="tb-item on"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M2 20V9.5L11 2l9 7.5V20h-5.5v-7h-7v7H2z" fill="#FF6B00"/></svg><span class="tb-label" style="color:#FF6B00;">Home</span></div>
+    <div class="tb-item"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 2.5h16a1.5 1.5 0 011.5 1.5v10a1.5 1.5 0 01-1.5 1.5H7l-5 5.5V4a1.5 1.5 0 011.5-1.5z" stroke="rgba(0,0,0,.3)" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="tb-label">Chat</span></div>
+    <div class="tb-item"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="1.5" y="4.5" width="19" height="13" rx="2.5" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><path d="M1.5 9.5h19" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/></svg><span class="tb-label">Services</span></div>
+    <div class="tb-item"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M2 20V9.5L11 2l9 7.5V20H2z" stroke="rgba(0,0,0,.3)" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="tb-label">Cases</span></div>
+    <div class="tb-item"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="8" r="3.5" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><path d="M3 20c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="rgba(0,0,0,.3)" stroke-width="1.5" stroke-linecap="round"/></svg><span class="tb-label">Profile</span></div>
+  </div>
+</div>
+<div class="phone-label">Screen 16b · Question Detail</div>
+</div>
+
+<!-- ANNOTATIONS -->
+<div class="ann">
+  <div>
+    <div class="ann-screen">Screen 16</div>
+    <div class="ann-title">Community Q&A</div>
+    <div class="ann-sub">Browse 2,400+ questions answered by verified UAE lawyers. Post your own question free. No consultation fee.</div>
+  </div>
+  <div class="ann-card">
+    <div class="ann-card-title">Stats row</div>
+    <div class="ann-card-desc">3 trust numbers at the top: 2,400+ answered · 48h avg reply · 100% verified. Sets expectations before the user reads anything — free, fast, and trustworthy.</div>
+  </div>
+  <div class="ann-card">
+    <div class="ann-card-title">Q&A card structure</div>
+    <div class="ann-card-desc">Category tag + time + views in the question header. Answer preview below on gray background — visually separated from the question. Lawyer name + Verified badge + answer snippet. "Helpful" count + "Read full →" footer.</div>
+  </div>
+  <div class="ann-card">
+    <div class="ann-card-title">Floating "Ask a question" FAB</div>
+    <div class="ann-card-desc">Orange pill button floating above the tab bar — always visible while browsing. Orange + scales icon + "Ask a question". Tapping opens a compose screen where the user types and picks a category.</div>
+  </div>
+  <div class="ann-card">
+    <div class="ann-card-title">Question detail</div>
+    <div class="ann-card-desc">Full question card with asker info (anonymous). Full lawyer answer with law reference callout (blue, same as AI chat). "👍 Helpful" button. Related questions and "Ask your own" orange CTA at the bottom.</div>
+  </div>
+  <div class="ann-card">
+    <div class="ann-card-title">Law reference in answers</div>
+    <div class="ann-card-desc">Same blue callout box used in AI Chat — consistent across the app. Shows the exact UAE law article the lawyer is citing. Tapping it opens the full law text.</div>
+  </div>
+  <div class="spec-block">
+    <div class="spec-lbl">Specs</div>
+    <div class="spec-row"><span class="spec-k">Ans. preview bg</span><span class="spec-v">#F5F4F0</span></div>
+    <div class="spec-row"><span class="spec-k">Verified badge</span><span class="spec-v">#059669</span></div>
+    <div class="spec-row"><span class="spec-k">Law ref bg</span><span class="spec-v">#EEF2FF</span></div>
+    <div class="spec-row"><span class="spec-k">Law ref text</span><span class="spec-v">#1A56DB</span></div>
+    <div class="spec-row"><span class="spec-k">FAB btn</span><span class="spec-v o">#FF6B00</span></div>
+    <div class="spec-row"><span class="spec-k">Ask CTA</span><span class="spec-v o">#FF6B00</span></div>
+  </div>
+</div>
+
+</body>
+</html>

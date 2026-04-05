@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Mizan — Screen 04 · AI Legal Chat</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{
+  background:#D1D1D6;min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display',sans-serif;
+  padding:48px 32px;gap:52px;flex-wrap:wrap;
+}
+.page-meta{
+  position:fixed;top:16px;left:50%;transform:translateX(-50%);
+  background:rgba(0,0,0,.07);border-radius:100px;padding:5px 14px;
+  font-size:11px;font-weight:600;color:rgba(0,0,0,.4);letter-spacing:.06em;white-space:nowrap;
+}
+
+/* ── PHONE ── */
+.phone-wrap{display:flex;flex-direction:column;align-items:center;gap:14px;}
+.phone-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(0,0,0,.28);}
+.phone{
+  width:390px;height:844px;background:#fff;
+  border-radius:54px;border:10px solid #1C1C1E;overflow:hidden;
+  position:relative;
+  box-shadow:0 0 0 1px rgba(255,255,255,.12),0 32px 72px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.18);
+  display:flex;flex-direction:column;
+}
+.phone::before{
+  content:'';position:absolute;top:12px;left:50%;transform:translateX(-50%);
+  width:120px;height:34px;background:#1C1C1E;border-radius:20px;z-index:100;
+}
+
+/* ── STATUS BAR ── */
+.sbar{
+  height:56px;display:flex;align-items:flex-end;justify-content:space-between;
+  padding:0 28px 10px;z-index:10;flex-shrink:0;background:#fff;
+}
+.sbar-time{font-size:15px;font-weight:700;color:#1C1C1E;letter-spacing:-.02em;}
+.sbar-icons{display:flex;align-items:center;gap:5px;}
+
+/* ── CHAT HEADER ── */
+.chat-header{
+  padding:10px 20px 12px;background:#fff;
+  border-bottom:1px solid rgba(0,0,0,.07);
+  flex-shrink:0;
+}
+.header-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.back-btn{
+  width:32px;height:32px;border-radius:50%;
+  background:#E8E8ED;display:flex;align-items:center;justify-content:center;
+}
+.chat-title-block{text-align:center;}
+.chat-title{font-size:15px;font-weight:900;color:#1C1C1E;letter-spacing:-.03em;}
+.chat-sub{font-size:10px;color:rgba(0,0,0,.4);margin-top:1px;}
+.lang-pills{display:flex;gap:5px;}
+.lp{
+  padding:5px 10px;border-radius:100px;
+  font-size:10px;font-weight:700;
+  border:1.5px solid rgba(0,0,0,.1);color:rgba(0,0,0,.4);
+  cursor:pointer;
+}
+.lp.on{background:#FF6B00;border-color:#FF6B00;color:#fff;}
+
+/* Suggestion chips */
+.chip-row{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;}
+.chip-row::-webkit-scrollbar{display:none;}
+.chip{
+  background:#F5F4F0;border-radius:100px;padding:7px 13px;
+  font-size:11px;font-weight:700;color:rgba(0,0,0,.55);
+  white-space:nowrap;cursor:pointer;flex-shrink:0;
+  border:1.5px solid rgba(0,0,0,.07);
+}
+
+/* ── CHAT MESSAGES ── */
+.chat-msgs{
+  flex:1;overflow-y:auto;overflow-x:hidden;
+  padding:14px 18px;display:flex;flex-direction:column;gap:14px;
+  scrollbar-width:none;background:#fff;
+}
+.chat-msgs::-webkit-scrollbar{display:none;}
+
+/* AI message */
+.msg-ai{display:flex;align-items:flex-end;gap:8px;}
+.ai-avatar{
+  width:28px;height:28px;border-radius:50%;
+  background:#FF6B00;display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;box-shadow:0 2px 8px rgba(255,107,0,.3);
+}
+.bubble-ai{
+  background:#F5F4F0;border-radius:18px 18px 18px 4px;
+  padding:11px 14px;max-width:78%;
+}
+.bubble-ai p{font-size:13px;color:#1C1C1E;line-height:1.55;}
+.bubble-ai p strong{font-weight:800;color:#1C1C1E;}
+
+/* Law reference callout inside bubble */
+.law-ref{
+  background:#EEF2FF;border-radius:8px;padding:8px 10px;
+  margin-top:8px;display:flex;align-items:flex-start;gap:7px;
+}
+.law-ref-icon{
+  width:18px;height:18px;border-radius:5px;background:#1A56DB;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;
+}
+.law-ref-text{font-size:11px;font-weight:700;color:#1A56DB;line-height:1.4;}
+
+/* Action buttons inside bubble */
+.bubble-actions{display:flex;gap:7px;margin-top:10px;}
+.bact{
+  flex:1;padding:8px;border-radius:10px;
+  font-size:11px;font-weight:800;text-align:center;cursor:pointer;
+}
+.bact-fill{background:#FF6B00;color:#fff;box-shadow:0 2px 8px rgba(255,107,0,.3);}
+.bact-out{background:#fff;border:1.5px solid rgba(0,0,0,.1);color:#1C1C1E;}
+
+/* User message */
+.msg-user{display:flex;justify-content:flex-end;}
+.bubble-user{
+  background:linear-gradient(135deg,#FF6B00,#E91E8C);
+  border-radius:18px 18px 4px 18px;
+  padding:11px 14px;max-width:78%;
+  box-shadow:0 4px 14px rgba(255,107,0,.25);
+}
+.bubble-user p{font-size:13px;color:#fff;line-height:1.55;}
+
+/* Typing indicator */
+.typing{display:flex;align-items:flex-end;gap:8px;}
+.typing-dots{
+  background:#F5F4F0;border-radius:18px 18px 18px 4px;
+  padding:13px 16px;display:flex;gap:4px;align-items:center;
+}
+.dot{
+  width:6px;height:6px;border-radius:50%;background:rgba(0,0,0,.3);
+  animation:bounce .9s infinite;
+}
+.dot:nth-child(2){animation-delay:.15s;}
+.dot:nth-child(3){animation-delay:.3s;}
+@keyframes bounce{0%,80%,100%{transform:translateY(0);}40%{transform:translateY(-5px);}}
+
+/* ── INPUT BAR ── */
+.chat-input-wrap{
+  padding:10px 16px 12px;background:#fff;
+  border-top:1px solid rgba(0,0,0,.07);flex-shrink:0;
+}
+.chat-input-row{
+  background:#F5F4F0;border-radius:100px;
+  padding:10px 14px;display:flex;align-items:center;gap:10px;
+}
+.chat-input-row span{flex:1;font-size:13px;color:rgba(0,0,0,.28);}
+.attach-btn{
+  width:30px;height:30px;border-radius:50%;
+  background:rgba(0,0,0,.07);display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.send-btn{
+  width:32px;height:32px;border-radius:50%;
+  background:#FF6B00;display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;box-shadow:0 2px 8px rgba(255,107,0,.35);
+}
+
+/* ── BOTTOM TAB BAR ── */
+.tabbar{
+  height:82px;background:#fff;border-top:1px solid rgba(0,0,0,.08);
+  display:flex;align-items:flex-start;padding-top:8px;flex-shrink:0;
+}
+.tb-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:4px 0;}
+.tb-label{font-size:9px;font-weight:700;color:rgba(0,0,0,.3);}
+.tb-item.on .tb-label{color:#FF6B00;}
+
+/* ── ANNOTATION ── */
+.ann{max-width:260px;display:flex;flex-direction:column;gap:12px;}
+.ann-screen{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(0,0,0,.3);margin-bottom:2px;}
+.ann-title{font-size:20px;font-weight:900;color:#1C1C1E;letter-spacing:-.04em;margin-bottom:4px;}
+.ann-sub{font-size:13px;color:rgba(0,0,0,.45);line-height:1.6;margin-bottom:8px;}
+.ann-card{background:#fff;border-radius:12px;padding:13px 15px;box-shadow:0 1px 4px rgba(0,0,0,.06);border-left:3px solid #FF6B00;}
+.ann-card-title{font-size:11px;font-weight:800;color:#1C1C1E;margin-bottom:4px;}
+.ann-card-desc{font-size:11px;color:rgba(0,0,0,.45);line-height:1.55;}
+.spec-block{background:#1C1C1E;border-radius:12px;padding:14px 16px;}
+.spec-lbl{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:10px;}
+.spec-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;}
+.spec-row+.spec-row{border-top:1px solid rgba(255,255,255,.06);}
+.spec-k{font-size:11px;color:rgba(255,255,255,.38);}
+.spec-v{font-size:11px;font-weight:700;color:#fff;}
+.spec-v.o{color:#FF6B00;}
+</style>
+</head>
+<body>
+
+<div class="page-meta">Mizan · Screen 04 — AI Legal Chat</div>
+
+<div class="phone-wrap">
+<div class="phone">
+
+  <!-- Status bar -->
+  <div class="sbar">
+    <span class="sbar-time">9:41</span>
+    <div class="sbar-icons">
+      <svg width="17" height="12" viewBox="0 0 17 12" fill="none"><rect x="0" y="7" width="3" height="5" rx="1" fill="#1C1C1E"/><rect x="4.5" y="5" width="3" height="7" rx="1" fill="#1C1C1E"/><rect x="9" y="2.5" width="3" height="9.5" rx="1" fill="#1C1C1E"/><rect x="13.5" y="0" width="3" height="12" rx="1" fill="#1C1C1E"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><circle cx="8" cy="10.5" r="1.5" fill="#1C1C1E"/><path d="M3.5 7C4.8 5.7 6.3 5 8 5s3.2.7 4.5 2" stroke="#1C1C1E" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M1 4C2.9 2.1 5.3 1 8 1s5.1 1.1 7 3" stroke="#1C1C1E" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0" y="1" width="21" height="10" rx="3" stroke="#1C1C1E" stroke-width="1.2"/><rect x="1.5" y="2.5" width="16" height="7" rx="1.8" fill="#1C1C1E"/><path d="M22.5 4v4a2 2 0 000-4z" fill="#1C1C1E" opacity=".4"/></svg>
+    </div>
+  </div>
+
+  <!-- Chat header -->
+  <div class="chat-header">
+    <div class="header-row">
+      <div class="back-btn">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M8 2L4 6l4 4" stroke="rgba(0,0,0,.5)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="chat-title-block">
+        <div class="chat-title">Legal Assistant</div>
+        <div class="chat-sub">UAE law · 8 languages · Available 24/7</div>
+      </div>
+      <div class="lang-pills">
+        <div class="lp on">EN</div>
+        <div class="lp">AR</div>
+        <div class="lp">हि</div>
+      </div>
+    </div>
+    <!-- Suggestion chips -->
+    <div class="chip-row">
+      <div class="chip">Unpaid salary</div>
+      <div class="chip">Eviction notice</div>
+      <div class="chip">Visa problem</div>
+      <div class="chip">Labor dispute</div>
+      <div class="chip">Court help</div>
+    </div>
+  </div>
+
+  <!-- Messages -->
+  <div class="chat-msgs">
+
+    <!-- AI greeting -->
+    <div class="msg-ai">
+      <div class="ai-avatar">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1.5L5.5 5h3L7 1.5z" fill="#fff"/><path d="M4 6L2.5 9.5h3L4 6z" fill="#fff" opacity=".8"/><path d="M10 6L8.5 9.5h3L10 6z" fill="#fff" opacity=".8"/><line x1="2.5" y1="9.5" x2="11.5" y2="9.5" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/><line x1="7" y1="9.5" x2="7" y2="12.5" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg>
+      </div>
+      <div class="bubble-ai">
+        <p>Hello Sarah! What legal question can I help you with today? I can answer in <strong>Arabic, Hindi, Urdu, Farsi</strong> and more.</p>
+      </div>
+    </div>
+
+    <!-- User message -->
+    <div class="msg-user">
+      <div class="bubble-user">
+        <p>My landlord wants to evict me but I still have 6 months left on my lease. Can he do this?</p>
+      </div>
+    </div>
+
+    <!-- AI response with law ref -->
+    <div class="msg-ai">
+      <div class="ai-avatar">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1.5L5.5 5h3L7 1.5z" fill="#fff"/><path d="M4 6L2.5 9.5h3L4 6z" fill="#fff" opacity=".8"/><path d="M10 6L8.5 9.5h3L10 6z" fill="#fff" opacity=".8"/><line x1="2.5" y1="9.5" x2="11.5" y2="9.5" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/><line x1="7" y1="9.5" x2="7" y2="12.5" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg>
+      </div>
+      <div class="bubble-ai">
+        <p>You are <strong>protected under UAE law</strong>. Your landlord cannot evict you while your lease is valid. He must give <strong>12 months written notice</strong> through a notary, and only for specific legal reasons.</p>
+        <div class="law-ref">
+          <div class="law-ref-icon">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M5 1L4 3.5h2L5 1z" fill="#fff"/><path d="M2.5 4L1.5 6.5h2L2.5 4z" fill="#fff" opacity=".8"/><path d="M7.5 4L6.5 6.5h2L7.5 4z" fill="#fff" opacity=".8"/><line x1="1.5" y1="6.5" x2="8.5" y2="6.5" stroke="#fff" stroke-width="1" stroke-linecap="round"/><line x1="5" y1="6.5" x2="5" y2="9" stroke="#fff" stroke-width="1" stroke-linecap="round"/></svg>
+          </div>
+          <div class="law-ref-text">Article 25 — UAE Tenancy Law (Law No. 26 of 2007 as amended)</div>
+        </div>
+        <div class="bubble-actions">
+          <div class="bact bact-fill">Prepare my response</div>
+          <div class="bact bact-out">Learn more</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- User follow-up -->
+    <div class="msg-user">
+      <div class="bubble-user">
+        <p>What if he already sent me a notice?</p>
+      </div>
+    </div>
+
+    <!-- Typing indicator -->
+    <div class="typing">
+      <div class="ai-avatar">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1.5L5.5 5h3L7 1.5z" fill="#fff"/><path d="M4 6L2.5 9.5h3L4 6z" fill="#fff" opacity=".8"/><path d="M10 6L8.5 9.5h3L10 6z" fill="#fff" opacity=".8"/><line x1="2.5" y1="9.5" x2="11.5" y2="9.5" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/><line x1="7" y1="9.5" x2="7" y2="12.5" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg>
+      </div>
+      <div class="typing-dots">
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Input bar -->
+  <div class="chat-input-wrap">
+    <div class="chat-input-row">
+      <div class="attach-btn">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M12 6.5L6.5 12a3.5 3.5 0 01-5-5L7 1.5A2.3 2.3 0 0110.3 4.8L4.8 10.3a1.2 1.2 0 01-1.6-1.6L8.5 3.5" stroke="rgba(0,0,0,.4)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+      </div>
+      <span>Ask a legal question...</span>
+      <div class="send-btn">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M1.5 11L11.5 6.5 1.5 2v3.5L8 6.5l-6.5.5V11z" fill="#fff"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab bar -->
+  <div class="tabbar">
+    <div class="tb-item">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M2 20V9.5L11 2l9 7.5V20h-5.5v-7h-7v7H2z" stroke="rgba(0,0,0,.3)" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      <span class="tb-label">Home</span>
+    </div>
+    <div class="tb-item on">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 2.5h16a1.5 1.5 0 011.5 1.5v10a1.5 1.5 0 01-1.5 1.5H7l-5 5.5V4a1.5 1.5 0 011.5-1.5z" fill="#FF6B00"/></svg>
+      <span class="tb-label" style="color:#FF6B00;">Chat</span>
+    </div>
+    <div class="tb-item">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="1.5" y="4.5" width="19" height="13" rx="2.5" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><path d="M1.5 9.5h19" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/></svg>
+      <span class="tb-label">Services</span>
+    </div>
+    <div class="tb-item">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M2 20V9.5L11 2l9 7.5V20H2z" stroke="rgba(0,0,0,.3)" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      <span class="tb-label">Cases</span>
+    </div>
+    <div class="tb-item">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="8" r="3.5" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><path d="M3 20c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="rgba(0,0,0,.3)" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <span class="tb-label">Profile</span>
+    </div>
+  </div>
+
+</div>
+<div class="phone-label">Screen 04 · AI Legal Chat</div>
+</div>
+
+<!-- ANNOTATIONS -->
+<div class="ann">
+  <div>
+    <div class="ann-screen">Screen 04</div>
+    <div class="ann-title">AI Legal Chat</div>
+    <div class="ann-sub">The core product interaction. User types any legal question in any language — AI responds with rights, law references, and next steps.</div>
+  </div>
+
+  <div class="ann-card">
+    <div class="ann-card-title">Language selector</div>
+    <div class="ann-card-desc">Top right — EN, AR, हि toggle. Tapping switches the conversation language instantly. Full 8-language support. RTL layout flips for Arabic, Urdu, Farsi.</div>
+  </div>
+
+  <div class="ann-card">
+    <div class="ann-card-title">Suggestion chips</div>
+    <div class="ann-card-desc">Pre-built question starters — scrollable horizontal row. Tapping a chip pre-fills the input with a full question. Chips personalise over time based on user history.</div>
+  </div>
+
+  <div class="ann-card">
+    <div class="ann-card-title">AI avatar</div>
+    <div class="ann-card-desc">Orange circle with Mizan scales icon. Distinct from user bubble. User messages use the orange→pink gradient. AI messages use light gray background.</div>
+  </div>
+
+  <div class="ann-card">
+    <div class="ann-card-title">Law reference callout</div>
+    <div class="ann-card-desc">Blue callout box inside AI bubble whenever a specific UAE law applies. Shows law name, article number, and law number. Tapping opens the full law text.</div>
+  </div>
+
+  <div class="ann-card">
+    <div class="ann-card-title">Action buttons</div>
+    <div class="ann-card-desc">"Prepare my response" — takes user into document templates flow. "Learn more" — expands the AI explanation. Appear only when there is a clear next action.</div>
+  </div>
+
+  <div class="ann-card">
+    <div class="ann-card-title">Attach button</div>
+    <div class="ann-card-desc">Paperclip icon in the input bar — opens document picker. User can upload a contract or notice directly into the chat. AI reads and explains it inline.</div>
+  </div>
+
+  <div class="spec-block">
+    <div class="spec-lbl">Specs</div>
+    <div class="spec-row"><span class="spec-k">Screen bg</span><span class="spec-v">#FFFFFF</span></div>
+    <div class="spec-row"><span class="spec-k">AI bubble</span><span class="spec-v">#F5F4F0</span></div>
+    <div class="spec-row"><span class="spec-k">User bubble</span><span class="spec-v o">#FF6B00→#E91E8C</span></div>
+    <div class="spec-row"><span class="spec-k">Law ref bg</span><span class="spec-v">#EEF2FF</span></div>
+    <div class="spec-row"><span class="spec-k">Law ref text</span><span class="spec-v">#1A56DB</span></div>
+    <div class="spec-row"><span class="spec-k">Bubble radius</span><span class="spec-v">18px / 4px</span></div>
+    <div class="spec-row"><span class="spec-k">Tab active</span><span class="spec-v o">Chat</span></div>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Mizan — Screen 15 · Legal News Feed</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{
+  background:#D1D1D6;min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display',sans-serif;
+  padding:48px 32px;gap:52px;flex-wrap:wrap;
+}
+.page-meta{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.07);border-radius:100px;padding:5px 14px;font-size:11px;font-weight:600;color:rgba(0,0,0,.4);letter-spacing:.06em;white-space:nowrap;}
+.phone-wrap{display:flex;flex-direction:column;align-items:center;gap:14px;}
+.phone-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(0,0,0,.28);}
+.phone{width:390px;height:844px;background:#E8E8ED;border-radius:54px;border:10px solid #1C1C1E;overflow:hidden;position:relative;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 32px 72px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.18);display:flex;flex-direction:column;}
+.phone::before{content:'';position:absolute;top:12px;left:50%;transform:translateX(-50%);width:120px;height:34px;background:#1C1C1E;border-radius:20px;z-index:100;}
+.sbar{height:56px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 10px;z-index:10;flex-shrink:0;background:#E8E8ED;}
+.sbar-time{font-size:15px;font-weight:700;color:#1C1C1E;letter-spacing:-.02em;}
+.sbar-icons{display:flex;align-items:center;gap:5px;}
+.pg-header{padding:4px 20px 14px;background:#E8E8ED;flex-shrink:0;}
+.header-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.pg-title{font-size:26px;font-weight:900;color:#1C1C1E;letter-spacing:-.04em;text-transform:uppercase;line-height:1.05;}
+.pg-grad{font-size:26px;font-weight:900;text-transform:uppercase;letter-spacing:-.04em;background:linear-gradient(to right,#FF6B00,#E91E8C,#6B21A8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:block;margin-bottom:10px;}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;padding:14px 18px;display:flex;flex-direction:column;gap:10px;scrollbar-width:none;}
+.scroll::-webkit-scrollbar{display:none;}
+
+/* Personalization chip */
+.pers-chip{
+  background:#fff;border-radius:12px;padding:10px 13px;
+  display:flex;align-items:center;gap:9px;
+  box-shadow:0 1px 3px rgba(0,0,0,.06);
+}
+.pers-icon{width:28px;height:28px;border-radius:8px;background:#FFF0E6;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.pers-text{flex:1;}
+.pers-title{font-size:11px;font-weight:800;color:#1C1C1E;margin-bottom:1px;}
+.pers-sub{font-size:10px;color:rgba(0,0,0,.38);}
+.pers-edit{font-size:10px;font-weight:700;color:#FF6B00;flex-shrink:0;}
+
+/* Category tabs horizontal */
+.cat-row{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;}
+.cat-row::-webkit-scrollbar{display:none;}
+.cat-pill{background:#fff;border-radius:100px;padding:7px 14px;font-size:11px;font-weight:700;color:rgba(0,0,0,.45);white-space:nowrap;flex-shrink:0;cursor:pointer;border:1.5px solid rgba(0,0,0,.08);box-shadow:0 1px 3px rgba(0,0,0,.05);}
+.cat-pill.on{background:#FF6B00;color:#fff;border-color:#FF6B00;box-shadow:0 2px 8px rgba(255,107,0,.3);}
+
+/* News card */
+.news-card{
+  background:#fff;border-radius:16px;padding:14px 15px;
+  box-shadow:0 1px 3px rgba(0,0,0,.06),0 2px 8px rgba(0,0,0,.04);
+  cursor:pointer;
+}
+.news-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:9px;}
+.news-badge{border-radius:6px;padding:3px 9px;font-size:9px;font-weight:800;white-space:nowrap;flex-shrink:0;margin-top:1px;}
+.nb-new{background:#FF6B00;color:#fff;}
+.nb-update{background:#1A56DB;color:#fff;}
+.nb-alert{background:#DC2626;color:#fff;}
+.nb-info{background:#7C3AED;color:#fff;}
+.news-title{font-size:14px;font-weight:800;color:#1C1C1E;letter-spacing:-.02em;line-height:1.3;flex:1;}
+.news-meta{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;}
+.news-source{font-size:10px;color:rgba(0,0,0,.35);font-weight:600;}
+.news-time{font-size:10px;color:rgba(0,0,0,.3);}
+.news-desc{font-size:12px;color:rgba(0,0,0,.5);line-height:1.55;margin-bottom:10px;}
+.news-relevance{
+  background:#FFF0E6;border-radius:8px;padding:8px 10px;
+  display:flex;align-items:flex-start;gap:7px;
+}
+.nr-dot{width:6px;height:6px;border-radius:50%;background:#FF6B00;flex-shrink:0;margin-top:4px;}
+.nr-text{font-size:11px;font-weight:700;color:#92400E;line-height:1.4;}
+.news-arr{display:flex;align-items:center;justify-content:flex-end;margin-top:8px;}
+.news-arr-btn{font-size:11px;font-weight:800;color:#FF6B00;display:flex;align-items:center;gap:4px;}
+
+/* Compact news card */
+.news-compact{
+  background:#fff;border-radius:14px;padding:12px 14px;
+  display:flex;align-items:flex-start;gap:11px;
+  box-shadow:0 1px 3px rgba(0,0,0,.06);cursor:pointer;
+}
+.nc-badge{flex-shrink:0;margin-top:1px;}
+.nc-content{flex:1;min-width:0;}
+.nc-title{font-size:13px;font-weight:800;color:#1C1C1E;letter-spacing:-.02em;line-height:1.3;margin-bottom:3px;}
+.nc-meta{font-size:10px;color:rgba(0,0,0,.35);}
+.nc-action{font-size:10px;font-weight:700;color:#FF6B00;margin-top:4px;}
+
+/* ── ARTICLE DETAIL ── */
+.art-img{
+  background:linear-gradient(135deg,#1B3A6B,#2563EB);
+  border-radius:16px;padding:20px 18px;
+  position:relative;overflow:hidden;
+}
+.art-img::after{content:'📰';position:absolute;right:-10px;bottom:-10px;font-size:80px;opacity:.08;}
+.art-badge{display:inline-block;border-radius:6px;padding:4px 10px;font-size:10px;font-weight:800;margin-bottom:10px;}
+.art-title{font-size:18px;font-weight:900;color:#fff;letter-spacing:-.04em;line-height:1.2;margin-bottom:8px;}
+.art-meta{display:flex;align-items:center;gap:10px;}
+.art-source{font-size:10px;color:rgba(255,255,255,.55);font-weight:700;}
+.art-sep{width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,.35);}
+.art-time{font-size:10px;color:rgba(255,255,255,.45);}
+
+/* Plain language box */
+.plain-box{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06);}
+.plain-header{padding:12px 15px;border-bottom:1px solid rgba(0,0,0,.06);display:flex;align-items:center;gap:8px;background:#FFF0E6;}
+.plain-icon{width:26px;height:26px;border-radius:7px;background:#FF6B00;display:flex;align-items:center;justify-content:center;}
+.plain-title{font-size:12px;font-weight:900;color:#92400E;}
+.plain-body{padding:13px 15px;}
+.plain-text{font-size:13px;color:#1C1C1E;line-height:1.65;}
+
+/* What to do */
+.wtd-card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06);}
+.wtd-header{padding:12px 15px;border-bottom:1px solid rgba(0,0,0,.06);display:flex;align-items:center;gap:8px;}
+.wtd-icon{width:26px;height:26px;border-radius:7px;background:#ECFDF5;display:flex;align-items:center;justify-content:center;}
+.wtd-body{padding:10px 15px;display:flex;flex-direction:column;gap:8px;}
+.wtd-row{display:flex;align-items:center;gap:10px;padding:5px 0;}
+.wtd-row+.wtd-row{border-top:1px solid rgba(0,0,0,.05);}
+.wtd-check{width:20px;height:20px;border-radius:50%;background:#34C759;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.wtd-text{font-size:12px;color:rgba(0,0,0,.6);line-height:1.4;flex:1;}
+.wtd-text strong{color:#1C1C1E;font-weight:800;}
+.wtd-btn{font-size:11px;font-weight:800;color:#FF6B00;white-space:nowrap;flex-shrink:0;}
+
+/* Related articles */
+.related-title{font-size:11px;font-weight:800;color:#1C1C1E;margin-bottom:8px;}
+.related-card{background:#fff;border-radius:12px;padding:11px 13px;display:flex;align-items:center;gap:10px;box-shadow:0 1px 3px rgba(0,0,0,.06);margin-bottom:8px;cursor:pointer;}
+.rel-badge{font-size:9px;font-weight:800;flex-shrink:0;border-radius:5px;padding:2px 7px;}
+.rel-title{font-size:12px;font-weight:700;color:#1C1C1E;flex:1;line-height:1.3;}
+.rel-arr{font-size:14px;color:rgba(0,0,0,.2);flex-shrink:0;}
+
+.tabbar{height:82px;background:#fff;border-top:1px solid rgba(0,0,0,.08);display:flex;align-items:flex-start;padding-top:8px;flex-shrink:0;}
+.tb-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:4px 0;}
+.tb-label{font-size:9px;font-weight:700;color:rgba(0,0,0,.3);}
+.tb-item.on .tb-label{color:#FF6B00;}
+
+.ann{max-width:260px;display:flex;flex-direction:column;gap:12px;}
+.ann-screen{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(0,0,0,.3);margin-bottom:2px;}
+.ann-title{font-size:20px;font-weight:900;color:#1C1C1E;letter-spacing:-.04em;margin-bottom:4px;}
+.ann-sub{font-size:13px;color:rgba(0,0,0,.45);line-height:1.6;margin-bottom:8px;}
+.ann-card{background:#fff;border-radius:12px;padding:13px 15px;box-shadow:0 1px 4px rgba(0,0,0,.06);border-left:3px solid #FF6B00;}
+.ann-card-title{font-size:11px;font-weight:800;color:#1C1C1E;margin-bottom:4px;}
+.ann-card-desc{font-size:11px;color:rgba(0,0,0,.45);line-height:1.55;}
+.spec-block{background:#1C1C1E;border-radius:12px;padding:14px 16px;}
+.spec-lbl{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:10px;}
+.spec-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;}
+.spec-row+.spec-row{border-top:1px solid rgba(255,255,255,.06);}
+.spec-k{font-size:11px;color:rgba(255,255,255,.38);}
+.spec-v{font-size:11px;font-weight:700;color:#fff;}
+.spec-v.o{color:#FF6B00;}
+</style>
+</head>
+<body>
+
+<div class="page-meta">Mizan · Screen 15 — Legal News Feed</div>
+
+<!-- PHONE 1: News Feed -->
+<div class="phone-wrap">
+<div class="phone">
+  <div class="sbar">
+    <span class="sbar-time">9:41</span>
+    <div class="sbar-icons">
+      <svg width="17" height="12" viewBox="0 0 17 12" fill="none"><rect x="0" y="7" width="3" height="5" rx="1" fill="#1C1C1E"/><rect x="4.5" y="5" width="3" height="7" rx="1" fill="#1C1C1E"/><rect x="9" y="2.5" width="3" height="9.5" rx="1" fill="#1C1C1E"/><rect x="13.5" y="0" width="3" height="12" rx="1" fill="#1C1C1E"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><circle cx="8" cy="10.5" r="1.5" fill="#1C1C1E"/><path d="M3.5 7C4.8 5.7 6.3 5 8 5s3.2.7 4.5 2" stroke="#1C1C1E" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M1 4C2.9 2.1 5.3 1 8 1s5.1 1.1 7 3" stroke="#1C1C1E" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0" y="1" width="21" height="10" rx="3" stroke="#1C1C1E" stroke-width="1.2"/><rect x="1.5" y="2.5" width="16" height="7" rx="1.8" fill="#1C1C1E"/><path d="M22.5 4v4a2 2 0 000-4z" fill="#1C1C1E" opacity=".4"/></svg>
+    </div>
+  </div>
+
+  <div class="pg-header">
+    <div class="header-row">
+      <div>
+        <div class="pg-title">LEGAL</div>
+        <span class="pg-grad">NEWS ›</span>
+      </div>
+      <div style="width:34px;height:34px;border-radius:50%;background:#fff;border:1.5px solid rgba(0,0,0,.08);display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.06);">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5" stroke="rgba(0,0,0,.4)" stroke-width="1.4"/><path d="M11 11l3 3" stroke="rgba(0,0,0,.4)" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </div>
+    </div>
+
+    <!-- Personalization -->
+    <div class="pers-chip">
+      <div class="pers-icon">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="5" r="2.5" stroke="#FF6B00" stroke-width="1.3"/><path d="M2 12c0-2.8 2.2-5 5-5s5 2.2 5 5" stroke="#FF6B00" stroke-width="1.3" stroke-linecap="round"/></svg>
+      </div>
+      <div class="pers-text">
+        <div class="pers-title">Personalized for Sarah</div>
+        <div class="pers-sub">Employment visa · Engineer · Dubai</div>
+      </div>
+      <div class="pers-edit">Edit ›</div>
+    </div>
+
+    <!-- Category pills -->
+    <div class="cat-row" style="margin-top:10px;">
+      <div class="cat-pill on">For you</div>
+      <div class="cat-pill">Labor</div>
+      <div class="cat-pill">Tenancy</div>
+      <div class="cat-pill">Visa</div>
+      <div class="cat-pill">Courts</div>
+      <div class="cat-pill">Business</div>
+    </div>
+  </div>
+
+  <div class="scroll">
+
+    <!-- Featured news card -->
+    <div class="news-card">
+      <div class="news-card-top">
+        <div class="news-title">UAE increases minimum wage for skilled workers — effective April 2025</div>
+        <div class="news-badge nb-new">NEW</div>
+      </div>
+      <div class="news-meta">
+        <div class="news-source">MOHRE Official · mohre.gov.ae</div>
+        <div class="news-time">2 hours ago</div>
+      </div>
+      <div class="news-desc">The Ministry of Human Resources has announced new minimum salary thresholds for skilled employment visa holders, rising from AED 2,000 to AED 3,500 effective April 1, 2025.</div>
+      <div class="news-relevance">
+        <div class="nr-dot"></div>
+        <div class="nr-text">This affects your employment visa — your employer must update your contract by April 1.</div>
+      </div>
+      <div class="news-arr"><div class="news-arr-btn">Read full update → <span>›</span></div></div>
+    </div>
+
+    <!-- Compact card 2 -->
+    <div class="news-compact">
+      <div class="nc-badge"><div class="news-badge nb-alert">ALERT</div></div>
+      <div class="nc-content">
+        <div class="nc-title">Ejari late registration — new AED 1,000 fine from April 1</div>
+        <div class="nc-meta">DLD · Dubai Land Department · 1 day ago</div>
+        <div class="nc-action">→ Your Ejari expires Jul 24 — renew early</div>
+      </div>
+    </div>
+
+    <!-- Compact card 3 -->
+    <div class="news-compact">
+      <div class="nc-badge"><div class="news-badge nb-update">UPDATE</div></div>
+      <div class="nc-content">
+        <div class="nc-title">Golden Visa now available for nurses and teachers with 5+ years UAE experience</div>
+        <div class="nc-meta">ICA · Federal Authority · 3 days ago</div>
+        <div class="nc-action">→ Check your eligibility in 2 minutes</div>
+      </div>
+    </div>
+
+    <!-- Compact card 4 -->
+    <div class="news-compact">
+      <div class="nc-badge"><div class="news-badge nb-info">INFO</div></div>
+      <div class="nc-content">
+        <div class="nc-title">Dubai Courts launches new e-filing system — all civil cases from March 2025</div>
+        <div class="nc-meta">Dubai Courts · 5 days ago</div>
+        <div class="nc-action">→ Relevant to your active case #DXB-2024-1847</div>
+      </div>
+    </div>
+
+    <!-- Compact card 5 -->
+    <div class="news-compact">
+      <div class="nc-badge"><div class="news-badge nb-update">UPDATE</div></div>
+      <div class="nc-content">
+        <div class="nc-title">RERA announces 2025 rent increase cap for Dubai — maximum 10% for most properties</div>
+        <div class="nc-meta">RERA · Dubai Land Department · 1 week ago</div>
+        <div class="nc-action">→ Your tenancy contract is affected</div>
+      </div>
+    </div>
+
+    <!-- Compact card 6 -->
+    <div class="news-compact">
+      <div class="nc-badge"><div class="news-badge nb-new" style="background:#7C3AED;">LAW</div></div>
+      <div class="nc-content">
+        <div class="nc-title">UAE Labor Law amendment — remote workers now entitled to full EOSB</div>
+        <div class="nc-meta">MOHRE · 2 weeks ago</div>
+        <div class="nc-action">→ Check if your contract needs updating</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="tabbar">
+    <div class="tb-item on"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M2 20V9.5L11 2l9 7.5V20h-5.5v-7h-7v7H2z" fill="#FF6B00"/></svg><span class="tb-label" style="color:#FF6B00;">Home</span></div>
+    <div class="tb-item"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 2.5h16a1.5 1.5 0 011.5 1.5v10a1.5 1.5 0 01-1.5 1.5H7l-5 5.5V4a1.5 1.5 0 011.5-1.5z" stroke="rgba(0,0,0,.3)" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="tb-label">Chat</span></div>
+    <div class="tb-item"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="1.5" y="4.5" width="19" height="13" rx="2.5" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><path d="M1.5 9.5h19" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/></svg><span class="tb-label">Services</span></div>
+    <div class="tb-item"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M2 20V9.5L11 2l9 7.5V20H2z" stroke="rgba(0,0,0,.3)" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="tb-label">Cases</span></div>
+    <div class="tb-item"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="8" r="3.5" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><path d="M3 20c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="rgba(0,0,0,.3)" stroke-width="1.5" stroke-linecap="round"/></svg><span class="tb-label">Profile</span></div>
+  </div>
+</div>
+<div class="phone-label">Screen 15a · News Feed</div>
+</div>
+
+<!-- PHONE 2: Article detail -->
+<div class="phone-wrap">
+<div class="phone">
+  <div class="sbar">
+    <span class="sbar-time">9:41</span>
+    <div class="sbar-icons">
+      <svg width="17" height="12" viewBox="0 0 17 12" fill="none"><rect x="0" y="7" width="3" height="5" rx="1" fill="#1C1C1E"/><rect x="4.5" y="5" width="3" height="7" rx="1" fill="#1C1C1E"/><rect x="9" y="2.5" width="3" height="9.5" rx="1" fill="#1C1C1E"/><rect x="13.5" y="0" width="3" height="12" rx="1" fill="#1C1C1E"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><circle cx="8" cy="10.5" r="1.5" fill="#1C1C1E"/><path d="M3.5 7C4.8 5.7 6.3 5 8 5s3.2.7 4.5 2" stroke="#1C1C1E" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M1 4C2.9 2.1 5.3 1 8 1s5.1 1.1 7 3" stroke="#1C1C1E" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0" y="1" width="21" height="10" rx="3" stroke="#1C1C1E" stroke-width="1.2"/><rect x="1.5" y="2.5" width="16" height="7" rx="1.8" fill="#1C1C1E"/><path d="M22.5 4v4a2 2 0 000-4z" fill="#1C1C1E" opacity=".4"/></svg>
+    </div>
+  </div>
+
+  <div class="pg-header">
+    <div class="header-row" style="margin-bottom:0;">
+      <div class="back-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M8 2L4 6l4 4" stroke="rgba(0,0,0,.5)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div style="font-size:13px;font-weight:700;color:rgba(0,0,0,.4);">Legal News</div>
+      <div style="width:34px;height:34px;border-radius:50%;background:#fff;border:1.5px solid rgba(0,0,0,.08);display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.06);">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M7 2l5 5-5 5" stroke="rgba(0,0,0,.4)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll">
+
+    <!-- Article header -->
+    <div class="art-img">
+      <div class="art-badge nb-new" style="font-size:10px;font-weight:800;padding:4px 10px;background:rgba(255,255,255,.2);color:#fff;border-radius:6px;">NEW · MOHRE</div>
+      <div class="art-title">UAE increases minimum wage for skilled workers — effective April 2025</div>
+      <div class="art-meta">
+        <div class="art-source">mohre.gov.ae</div>
+        <div class="art-sep"></div>
+        <div class="art-time">March 5, 2025 · 2 hours ago</div>
+      </div>
+    </div>
+
+    <!-- Plain language box -->
+    <div class="plain-box">
+      <div class="plain-header">
+        <div class="plain-icon">
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 1.5L5 5h3L6.5 1.5z" fill="#fff"/><path d="M3.5 5.5L2 9h3L3.5 5.5z" fill="#fff" opacity=".8"/><path d="M9.5 5.5L8 9h3L9.5 5.5z" fill="#fff" opacity=".8"/><line x1="2" y1="9" x2="11" y2="9" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/><line x1="6.5" y1="9" x2="6.5" y2="11.5" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/></svg>
+        </div>
+        <div class="plain-title">What this means in plain language</div>
+      </div>
+      <div class="plain-body">
+        <div class="plain-text">The UAE government has raised the minimum salary required for skilled employment visas. If you hold a skilled employment visa (engineer, technician, specialist), your employer must pay you at least <strong>AED 3,500 per month</strong> from April 1, 2025. The previous minimum was AED 2,000.<br/><br/>If your current salary is below AED 3,500, your employer is legally required to increase it. This is not optional.</div>
+      </div>
+    </div>
+
+    <!-- What you should do -->
+    <div class="wtd-card">
+      <div class="wtd-header">
+        <div class="wtd-icon"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 7l3 3 6-6" stroke="#059669" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div style="font-size:13px;font-weight:900;color:#1C1C1E;">What you should do</div>
+      </div>
+      <div class="wtd-body">
+        <div class="wtd-row">
+          <div class="wtd-check"><svg width="9" height="9" viewBox="0 0 9 9" fill="none"><path d="M1.5 4.5l2 2 4-4" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="wtd-text">Check if your current salary is <strong>below AED 3,500</strong></div>
+          <div class="wtd-btn">Check →</div>
+        </div>
+        <div class="wtd-row">
+          <div class="wtd-check"><svg width="9" height="9" viewBox="0 0 9 9" fill="none"><path d="M1.5 4.5l2 2 4-4" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="wtd-text">If yes — speak to HR before <strong>April 1</strong> to request the mandatory increase</div>
+        </div>
+        <div class="wtd-row">
+          <div class="wtd-check"><svg width="9" height="9" viewBox="0 0 9 9" fill="none"><path d="M1.5 4.5l2 2 4-4" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="wtd-text">If employer refuses — file a MOHRE complaint after April 1</div>
+          <div class="wtd-btn">File →</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Related -->
+    <div class="related-title">Related articles</div>
+    <div class="related-card">
+      <div class="rel-badge" style="background:#EEF2FF;color:#1A56DB;">UPDATE</div>
+      <div class="rel-title">How to file a salary complaint with MOHRE in 2025</div>
+      <div class="rel-arr">›</div>
+    </div>
+    <div class="related-card">
+      <div class="rel-badge" style="background:#FFF0E6;color:#FF6B00;">NEW</div>
+      <div class="rel-title">Skilled vs unskilled visa — what category are you?</div>
+      <div class="rel-arr">›</div>
+    </div>
+
+  </div>
+
+  <div class="tabbar">
+    <div class="tb-item on"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M2 20V9.5L11 2l9 7.5V20h-5.5v-7h-7v7H2z" fill="#FF6B00"/></svg><span class="tb-label" style="color:#FF6B00;">Home</span></div>
+    <div class="tb-item"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 2.5h16a1.5 1.5 0 011.5 1.5v10a1.5 1.5 0 01-1.5 1.5H7l-5 5.5V4a1.5 1.5 0 011.5-1.5z" stroke="rgba(0,0,0,.3)" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="tb-label">Chat</span></div>
+    <div class="tb-item"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="1.5" y="4.5" width="19" height="13" rx="2.5" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><path d="M1.5 9.5h19" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/></svg><span class="tb-label">Services</span></div>
+    <div class="tb-item"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M2 20V9.5L11 2l9 7.5V20H2z" stroke="rgba(0,0,0,.3)" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="tb-label">Cases</span></div>
+    <div class="tb-item"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="8" r="3.5" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><path d="M3 20c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="rgba(0,0,0,.3)" stroke-width="1.5" stroke-linecap="round"/></svg><span class="tb-label">Profile</span></div>
+  </div>
+</div>
+<div class="phone-label">Screen 15b · Article Detail</div>
+</div>
+
+<!-- ANNOTATIONS -->
+<div class="ann">
+  <div>
+    <div class="ann-screen">Screen 15</div>
+    <div class="ann-title">Legal News Feed</div>
+    <div class="ann-sub">Personalized UAE law updates filtered by the user's visa type, job, location, and active cases. Every article includes a plain-language explanation and what to do.</div>
+  </div>
+  <div class="ann-card">
+    <div class="ann-card-title">Personalization chip</div>
+    <div class="ann-card-desc">Shows "Personalized for Sarah · Employment visa · Engineer · Dubai" — users see immediately that the feed is filtered for them, not generic. "Edit ›" opens profile settings to adjust filters.</div>
+  </div>
+  <div class="ann-card">
+    <div class="ann-card-title">Badge system</div>
+    <div class="ann-card-desc">NEW (orange) · UPDATE (blue) · ALERT (red) · INFO (purple) · LAW (purple). Gives instant signal of urgency and type before reading the headline. Compact cards show the badge prominently left-aligned.</div>
+  </div>
+  <div class="ann-card">
+    <div class="ann-card-title">Relevance callout</div>
+    <div class="ann-card-desc">Orange box inside featured cards: "This affects your employment visa — your employer must update your contract by April 1." Direct and personal — not a generic summary.</div>
+  </div>
+  <div class="ann-card">
+    <div class="ann-card-title">Article detail — plain language</div>
+    <div class="ann-card-desc">Every article has a "What this means in plain language" orange header box. Written at reading level 6. No legal jargon. The user understands the news without any prior legal knowledge.</div>
+  </div>
+  <div class="ann-card">
+    <div class="ann-card-title">What you should do</div>
+    <div class="ann-card-desc">Green checkmark rows with specific actions. Some rows have inline action buttons ("Check →", "File →") that trigger Mizan flows directly. Turns news into action — not just information.</div>
+  </div>
+  <div class="spec-block">
+    <div class="spec-lbl">Specs</div>
+    <div class="spec-row"><span class="spec-k">NEW badge</span><span class="spec-v o">#FF6B00</span></div>
+    <div class="spec-row"><span class="spec-k">UPDATE badge</span><span class="spec-v">#1A56DB</span></div>
+    <div class="spec-row"><span class="spec-k">ALERT badge</span><span class="spec-v">#DC2626</span></div>
+    <div class="spec-row"><span class="spec-k">Relevance box</span><span class="spec-v o">#FFF0E6</span></div>
+    <div class="spec-row"><span class="spec-k">Plain lang bg</span><span class="spec-v o">#FFF0E6</span></div>
+    <div class="spec-row"><span class="spec-k">Art. header</span><span class="spec-v">#1B3A6B→#2563EB</span></div>
+  </div>
+</div>
+
+</body>
+</html>

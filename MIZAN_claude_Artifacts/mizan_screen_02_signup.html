@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Mizan — Screen 02 · Sign Up</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+
+body{
+  background:#D1D1D6;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display',sans-serif;
+  padding:48px 32px;
+  gap:48px;
+  flex-wrap:wrap;
+}
+
+.page-meta{
+  position:fixed;top:16px;left:50%;transform:translateX(-50%);
+  background:rgba(0,0,0,.07);border-radius:100px;padding:5px 14px;
+  font-size:11px;font-weight:600;color:rgba(0,0,0,.4);
+  letter-spacing:.06em;white-space:nowrap;
+}
+
+/* ── PHONE SHELL ── */
+.phone-wrap{display:flex;flex-direction:column;align-items:center;gap:14px;}
+.phone-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(0,0,0,.28);}
+
+.phone{
+  width:390px;height:844px;
+  background:#E8E8ED;
+  border-radius:54px;
+  border:10px solid #1C1C1E;
+  overflow:hidden;
+  position:relative;
+  box-shadow:0 0 0 1px rgba(255,255,255,.12),0 32px 72px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.18);
+  display:flex;flex-direction:column;
+}
+.phone::before{
+  content:'';position:absolute;
+  top:12px;left:50%;transform:translateX(-50%);
+  width:120px;height:34px;
+  background:#1C1C1E;border-radius:20px;z-index:100;
+}
+
+/* ── STATUS BAR ── */
+.sbar{
+  height:56px;display:flex;align-items:flex-end;justify-content:space-between;
+  padding:0 28px 10px;
+  position:relative;z-index:10;flex-shrink:0;background:#E8E8ED;
+}
+.sbar-time{font-size:15px;font-weight:700;color:#1C1C1E;letter-spacing:-.02em;}
+.sbar-icons{display:flex;align-items:center;gap:5px;}
+
+/* ── SCREEN BODY ── */
+.screen{
+  flex:1;display:flex;flex-direction:column;
+  background:#E8E8ED;
+  padding:18px 20px 28px;
+  overflow:hidden;
+}
+
+/* ── TOP ── */
+.logo-row{display:flex;align-items:center;gap:8px;margin-bottom:18px;}
+.logo-ic{
+  width:34px;height:34px;background:#FF6B00;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 3px 10px rgba(255,107,0,.35);flex-shrink:0;
+}
+.logo-name{font-size:18px;font-weight:900;color:#1C1C1E;letter-spacing:-.04em;}
+.logo-ar{font-size:12px;color:rgba(0,0,0,.3);font-weight:400;margin-left:3px;}
+
+.headline{font-size:28px;font-weight:900;color:#1C1C1E;letter-spacing:-.04em;text-transform:uppercase;line-height:1.0;margin-bottom:2px;}
+.headline-grad{
+  font-size:28px;font-weight:900;text-transform:uppercase;
+  letter-spacing:-.04em;line-height:1.05;
+  background:linear-gradient(to right,#FF6B00,#E91E8C,#6B21A8);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;display:block;margin-bottom:12px;
+}
+
+/* ── SOCIAL SIGN UP BUTTONS ── */
+.social-group{display:flex;flex-direction:column;gap:9px;margin-bottom:14px;}
+
+.social-btn{
+  width:100%;background:#fff;
+  border:1.5px solid rgba(0,0,0,.1);
+  border-radius:14px;padding:13px 18px;
+  display:flex;align-items:center;gap:12px;
+  cursor:pointer;transition:all .15s;
+  box-shadow:0 1px 3px rgba(0,0,0,.06);
+  -webkit-tap-highlight-color:transparent;
+}
+.social-btn:active{transform:scale(.98);}
+.social-btn.uaepass{
+  background:#1C1C1E;border-color:#1C1C1E;
+  box-shadow:0 3px 12px rgba(0,0,0,.2);
+}
+.social-btn.google{background:#fff;}
+
+.social-icon{
+  width:32px;height:32px;border-radius:9px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.social-icon.up{background:rgba(255,255,255,.12);}
+.social-icon.gg{background:#F5F4F0;}
+
+.social-text{flex:1;}
+.social-title{font-size:14px;font-weight:800;color:#1C1C1E;letter-spacing:-.02em;line-height:1.2;}
+.social-sub{font-size:11px;color:rgba(0,0,0,.38);margin-top:1px;}
+.social-btn.uaepass .social-title{color:#fff;}
+.social-btn.uaepass .social-sub{color:rgba(255,255,255,.45);}
+
+.social-arr{
+  width:24px;height:24px;border-radius:50%;
+  background:rgba(0,0,0,.05);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.social-btn.uaepass .social-arr{background:rgba(255,255,255,.12);}
+
+/* ── DIVIDER ── */
+.divider{
+  display:flex;align-items:center;gap:10px;margin-bottom:14px;
+}
+.divider-line{flex:1;height:1px;background:rgba(0,0,0,.1);}
+.divider-text{font-size:11px;font-weight:600;color:rgba(0,0,0,.3);white-space:nowrap;}
+
+/* ── EMAIL / PHONE TABS ── */
+.input-tabs{
+  display:flex;background:#fff;border-radius:12px;padding:3px;gap:2px;
+  margin-bottom:12px;
+  box-shadow:0 1px 3px rgba(0,0,0,.06);
+}
+.itab{
+  flex:1;text-align:center;padding:7px;border-radius:9px;
+  font-size:12px;font-weight:700;color:rgba(0,0,0,.35);
+  cursor:pointer;transition:all .15s;
+}
+.itab.on{background:#FF6B00;color:#fff;box-shadow:0 2px 8px rgba(255,107,0,.35);}
+
+/* ── INPUT FIELDS ── */
+.input-group{display:flex;flex-direction:column;gap:8px;margin-bottom:12px;}
+
+.field-wrap{position:relative;}
+.field-label{
+  font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:rgba(0,0,0,.35);margin-bottom:5px;
+}
+.field-input{
+  width:100%;background:#fff;
+  border:1.5px solid rgba(0,0,0,.1);
+  border-radius:12px;padding:13px 16px;
+  font-size:15px;font-weight:500;color:#1C1C1E;
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display',sans-serif;
+  outline:none;
+  box-shadow:0 1px 3px rgba(0,0,0,.04);
+  transition:border-color .15s;
+}
+.field-input:focus{border-color:#FF6B00;}
+.field-input::placeholder{color:rgba(0,0,0,.25);}
+
+.field-input.with-prefix{padding-left:70px;}
+.field-prefix{
+  position:absolute;left:14px;bottom:13px;
+  font-size:15px;font-weight:600;color:rgba(0,0,0,.5);
+  display:flex;align-items:center;gap:5px;
+}
+.field-prefix-sep{width:1px;height:18px;background:rgba(0,0,0,.12);margin-left:2px;}
+
+/* Simulated filled state */
+.field-input.filled{border-color:rgba(0,0,0,.12);color:#1C1C1E;}
+
+/* ── CTA ── */
+.cta-btn{
+  width:100%;background:#FF6B00;color:#fff;border:none;
+  border-radius:14px;padding:16px 20px;
+  font-size:15px;font-weight:800;letter-spacing:-.02em;
+  cursor:pointer;display:flex;align-items:center;justify-content:space-between;
+  box-shadow:0 3px 12px rgba(255,107,0,.35);transition:all .15s;
+  -webkit-tap-highlight-color:transparent;
+  margin-bottom:10px;
+}
+.cta-btn:active{transform:scale(.98);}
+.cta-arr{
+  width:28px;height:28px;border-radius:50%;
+  background:rgba(255,255,255,.12);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+
+/* Terms */
+.terms{
+  font-size:10px;color:rgba(0,0,0,.3);
+  text-align:center;line-height:1.55;
+}
+.terms a{color:#FF6B00;text-decoration:none;font-weight:600;}
+
+/* Login link */
+.login-row{
+  display:flex;align-items:center;justify-content:center;gap:5px;
+  margin-top:10px;
+}
+.login-row span{font-size:13px;color:rgba(0,0,0,.4);}
+.login-row a{font-size:13px;font-weight:800;color:#FF6B00;text-decoration:none;}
+
+/* ── TABS: Email vs Phone content ── */
+.tab-content{display:none;}
+.tab-content.on{display:flex;flex-direction:column;}
+
+/* ── ANNOTATION ── */
+.ann{max-width:260px;display:flex;flex-direction:column;gap:12px;}
+.ann-screen{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(0,0,0,.3);margin-bottom:2px;}
+.ann-title{font-size:20px;font-weight:900;color:#1C1C1E;letter-spacing:-.04em;margin-bottom:4px;}
+.ann-sub{font-size:13px;color:rgba(0,0,0,.45);line-height:1.6;margin-bottom:8px;}
+.ann-card{background:#fff;border-radius:12px;padding:13px 15px;box-shadow:0 1px 4px rgba(0,0,0,.06);border-left:3px solid #FF6B00;}
+.ann-card-title{font-size:11px;font-weight:800;color:#1C1C1E;margin-bottom:4px;letter-spacing:-.01em;}
+.ann-card-desc{font-size:11px;color:rgba(0,0,0,.45);line-height:1.55;}
+.spec-block{background:#1C1C1E;border-radius:12px;padding:14px 16px;}
+.spec-lbl{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:10px;}
+.spec-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;}
+.spec-row+.spec-row{border-top:1px solid rgba(255,255,255,.06);}
+.spec-k{font-size:11px;color:rgba(255,255,255,.38);}
+.spec-v{font-size:11px;font-weight:700;color:#fff;}
+.spec-v.o{color:#FF6B00;}
+</style>
+</head>
+<body>
+
+<div class="page-meta">Mizan · Screen 02 — Sign Up</div>
+
+<!-- PHONE -->
+<div class="phone-wrap">
+  <div class="phone">
+    <div class="sbar">
+      <span class="sbar-time">9:41</span>
+      <div class="sbar-icons">
+        <svg width="17" height="12" viewBox="0 0 17 12" fill="none"><rect x="0" y="7" width="3" height="5" rx="1" fill="#1C1C1E"/><rect x="4.5" y="5" width="3" height="7" rx="1" fill="#1C1C1E"/><rect x="9" y="2.5" width="3" height="9.5" rx="1" fill="#1C1C1E"/><rect x="13.5" y="0" width="3" height="12" rx="1" fill="#1C1C1E"/></svg>
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><circle cx="8" cy="10.5" r="1.5" fill="#1C1C1E"/><path d="M3.5 7C4.8 5.7 6.3 5 8 5s3.2.7 4.5 2" stroke="#1C1C1E" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M1 4C2.9 2.1 5.3 1 8 1s5.1 1.1 7 3" stroke="#1C1C1E" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg>
+        <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0" y="1" width="21" height="10" rx="3" stroke="#1C1C1E" stroke-width="1.2"/><rect x="1.5" y="2.5" width="16" height="7" rx="1.8" fill="#1C1C1E"/><path d="M22.5 4v4a2 2 0 000-4z" fill="#1C1C1E" opacity=".4"/></svg>
+      </div>
+    </div>
+
+    <div class="screen">
+
+      <div class="logo-row">
+        <div class="logo-ic">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2L8 6.5h4L10 2z" fill="#fff"/><path d="M6 8L4 12.5h4L6 8z" fill="#fff" opacity=".85"/><path d="M14 8L12 12.5h4L14 8z" fill="#fff" opacity=".85"/><line x1="4" y1="12.5" x2="16" y2="12.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><line x1="10" y1="12.5" x2="10" y2="17" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </div>
+        <span class="logo-name">Mizan<span class="logo-ar"> ميزان</span></span>
+      </div>
+
+      <div class="headline">CREATE YOUR</div>
+      <span class="headline-grad">ACCOUNT ›</span>
+
+      <!-- UAE PASS — hero option -->
+      <div class="social-group">
+        <img src="data:image/png;base64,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" style="width:100%;border-radius:14px;display:block;cursor:pointer;" alt="Login with UAE PASS"/>
+
+        <div class="social-btn google">
+          <div class="social-icon gg">
+            <!-- Google G -->
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+              <path d="M17.1 9.2c0-.6-.1-1.2-.2-1.7H9v3.2h4.6c-.2 1-.8 1.9-1.7 2.4v2h2.7c1.6-1.5 2.5-3.6 2.5-5.9z" fill="#4285F4"/>
+              <path d="M9 18c2.3 0 4.2-.8 5.6-2.1l-2.7-2c-.8.5-1.8.8-2.9.8-2.2 0-4.1-1.5-4.8-3.5H1.4v2.1C2.8 16 5.7 18 9 18z" fill="#34A853"/>
+              <path d="M4.2 11.2c-.2-.5-.3-1-.3-1.5s.1-1 .3-1.5V6.1H1.4C.5 7.6 0 9.2 0 11s.5 3.4 1.4 4.9l2.8-2.2z" fill="#FBBC05"/>
+              <path d="M9 3.6c1.2 0 2.3.4 3.2 1.2l2.4-2.4C13.2.9 11.3 0 9 0 5.7 0 2.8 2 1.4 5l2.8 2.2C4.9 5.1 6.8 3.6 9 3.6z" fill="#EA4335"/>
+            </svg>
+          </div>
+          <div class="social-text">
+            <div class="social-title">Continue with Google</div>
+            <div class="social-sub">Use your Google account</div>
+          </div>
+          <div class="social-arr" style="background:rgba(0,0,0,.05);">
+            <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M2 5.5h7M6 3l2.5 2.5L6 8" stroke="rgba(0,0,0,.3)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Divider -->
+      <div class="divider">
+        <div class="divider-line"></div>
+        <div class="divider-text">or sign up with</div>
+        <div class="divider-line"></div>
+      </div>
+
+      <!-- Email / Phone tabs -->
+      <div class="input-tabs">
+        <div class="itab on" id="tab-email" onclick="switchTab('email')">Email</div>
+        <div class="itab" id="tab-phone" onclick="switchTab('phone')">Mobile number</div>
+      </div>
+
+      <!-- Email form -->
+      <div class="tab-content on" id="content-email">
+        <div class="input-group">
+          <div>
+            <div class="field-label">Email address</div>
+            <input class="field-input filled" type="email" value="sarah@email.com" readonly/>
+          </div>
+          <div>
+            <div class="field-label">Password</div>
+            <input class="field-input" type="password" placeholder="Create a password" readonly/>
+          </div>
+        </div>
+        <button class="cta-btn">
+          <div style="width:28px;"></div>
+          <span style="flex:1;text-align:center;">Create account</span>
+          <div class="cta-arr"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M7 3l3 3-3 3" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </button>
+      </div>
+
+      <!-- Phone form -->
+      <div class="tab-content" id="content-phone">
+        <div class="input-group">
+          <div>
+            <div class="field-label">Mobile number</div>
+            <div class="field-wrap">
+              <div class="field-prefix">
+                🇦🇪 +971
+                <div class="field-prefix-sep"></div>
+              </div>
+              <input class="field-input with-prefix" type="tel" placeholder="50 123 4567" readonly/>
+            </div>
+          </div>
+        </div>
+        <button class="cta-btn">
+          <div style="width:28px;"></div>
+          <span style="flex:1;text-align:center;">Send OTP</span>
+          <div class="cta-arr"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M7 3l3 3-3 3" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </button>
+      </div>
+
+      <!-- Terms -->
+      <div class="terms">
+        By creating an account you agree to our <a href="#">Terms</a> and <a href="#">Privacy Policy</a>
+      </div>
+
+      <!-- Login link -->
+      <div class="login-row">
+        <span>Already have an account?</span>
+        <a href="#">Log in</a>
+      </div>
+
+    </div>
+  </div>
+  <div class="phone-label">Screen 02 · Sign Up</div>
+</div>
+
+<!-- ANNOTATIONS -->
+<div class="ann">
+  <div>
+    <div class="ann-screen">Screen 02</div>
+    <div class="ann-title">Sign Up</div>
+    <div class="ann-sub">Account creation. No profile questions — user goes straight to home after signing up.</div>
+  </div>
+
+  <div class="ann-card">
+    <div class="ann-card-title">UAE PASS — top priority</div>
+    <div class="ann-card-desc">Dark button, hero position. UAE PASS is the preferred method — it auto-fills identity data and pre-verifies government submissions. Biggest time-saver for the user.</div>
+  </div>
+
+  <div class="ann-card">
+    <div class="ann-card-title">Google sign-in</div>
+    <div class="ann-card-desc">Second social option. One tap, no password needed. Most common fallback for users without UAE PASS.</div>
+  </div>
+
+  <div class="ann-card">
+    <div class="ann-card-title">Email / Mobile tabs</div>
+    <div class="ann-card-desc">Toggle between email+password and mobile+OTP. Mobile tab shows +971 UAE prefix by default with a country selector. OTP sent via SMS.</div>
+  </div>
+
+  <div class="ann-card">
+    <div class="ann-card-title">No profile questions</div>
+    <div class="ann-card-desc">After any sign-up method, user lands directly on the Home screen. Visa type, work status, and other details are collected contextually when first needed — not upfront.</div>
+  </div>
+
+  <div class="spec-block">
+    <div class="spec-lbl">Specs</div>
+    <div class="spec-row"><span class="spec-k">UAE PASS btn</span><span class="spec-v">#1C1C1E</span></div>
+    <div class="spec-row"><span class="spec-k">Google btn</span><span class="spec-v">#FFFFFF</span></div>
+    <div class="spec-row"><span class="spec-k">Active tab</span><span class="spec-v o">#FF6B00</span></div>
+    <div class="spec-row"><span class="spec-k">Input radius</span><span class="spec-v">12px</span></div>
+    <div class="spec-row"><span class="spec-k">Btn radius</span><span class="spec-v">14px</span></div>
+    <div class="spec-row"><span class="spec-k">OTP flow</span><span class="spec-v o">Next screen</span></div>
+  </div>
+</div>
+
+<script>
+function switchTab(t){
+  document.querySelectorAll('.itab').forEach(el=>el.classList.remove('on'));
+  document.querySelectorAll('.tab-content').forEach(el=>el.classList.remove('on'));
+  document.getElementById('tab-'+t).classList.add('on');
+  document.getElementById('content-'+t).classList.add('on');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Mizan — Screen 06 · Submit Application</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{
+  background:#D1D1D6;min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display',sans-serif;
+  padding:48px 32px;gap:52px;flex-wrap:wrap;
+}
+.page-meta{
+  position:fixed;top:16px;left:50%;transform:translateX(-50%);
+  background:rgba(0,0,0,.07);border-radius:100px;padding:5px 14px;
+  font-size:11px;font-weight:600;color:rgba(0,0,0,.4);letter-spacing:.06em;white-space:nowrap;
+}
+
+/* ── PHONE ── */
+.phone-wrap{display:flex;flex-direction:column;align-items:center;gap:14px;}
+.phone-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(0,0,0,.28);}
+.phone{
+  width:390px;height:844px;background:#E8E8ED;
+  border-radius:54px;border:10px solid #1C1C1E;overflow:hidden;position:relative;
+  box-shadow:0 0 0 1px rgba(255,255,255,.12),0 32px 72px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.18);
+  display:flex;flex-direction:column;
+}
+.phone::before{
+  content:'';position:absolute;top:12px;left:50%;transform:translateX(-50%);
+  width:120px;height:34px;background:#1C1C1E;border-radius:20px;z-index:100;
+}
+
+/* ── STATUS BAR ── */
+.sbar{
+  height:56px;display:flex;align-items:flex-end;justify-content:space-between;
+  padding:0 28px 10px;z-index:10;flex-shrink:0;background:#E8E8ED;
+}
+.sbar-time{font-size:15px;font-weight:700;color:#1C1C1E;letter-spacing:-.02em;}
+.sbar-icons{display:flex;align-items:center;gap:5px;}
+
+/* ── TOP BAR ── */
+.top-bar{
+  padding:6px 20px 14px;background:#E8E8ED;flex-shrink:0;
+  display:flex;flex-direction:column;gap:12px;
+}
+.top-row{display:flex;align-items:center;gap:12px;}
+.back-btn{
+  width:34px;height:34px;border-radius:50%;
+  background:#fff;border:1.5px solid rgba(0,0,0,.08);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  box-shadow:0 1px 4px rgba(0,0,0,.06);
+}
+.top-title{font-size:17px;font-weight:900;color:#1C1C1E;letter-spacing:-.03em;flex:1;}
+.authority-badge{
+  background:#EEF2FF;border-radius:100px;padding:5px 11px;
+  font-size:10px;font-weight:700;color:#1A56DB;flex-shrink:0;
+}
+
+/* ── PROGRESS STEPPER ── */
+.stepper{display:flex;align-items:center;gap:0;}
+.step-seg{flex:1;height:4px;border-radius:2px;background:rgba(0,0,0,.1);}
+.step-seg.done{background:#34C759;}
+.step-seg.active{background:#FF6B00;box-shadow:0 0 6px rgba(255,107,0,.5);}
+.step-seg+.step-seg{margin-left:4px;}
+.stepper-labels{display:flex;justify-content:space-between;margin-top:5px;}
+.step-lbl{font-size:9px;font-weight:600;color:rgba(0,0,0,.3);}
+.step-lbl.done{color:#34C759;}
+.step-lbl.active{color:#FF6B00;font-weight:800;}
+
+/* ── SCROLL BODY ── */
+.scroll{
+  flex:1;overflow-y:auto;overflow-x:hidden;
+  padding:14px 18px;display:flex;flex-direction:column;gap:12px;
+  scrollbar-width:none;
+}
+.scroll::-webkit-scrollbar{display:none;}
+
+/* ── READY CARD ── */
+.ready-card{
+  background:#fff;border-radius:18px;padding:20px;
+  display:flex;flex-direction:column;align-items:center;
+  box-shadow:0 1px 3px rgba(0,0,0,.06),0 2px 10px rgba(0,0,0,.05);
+  text-align:center;
+}
+.check-ring{
+  width:52px;height:52px;border-radius:50%;
+  background:#ECFDF5;border:2.5px solid #34C759;
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:12px;
+}
+.ready-title{font-size:18px;font-weight:900;color:#1C1C1E;letter-spacing:-.04em;margin-bottom:4px;}
+.ready-sub{font-size:12px;color:rgba(0,0,0,.4);line-height:1.5;}
+
+/* Checklist inside ready card */
+.check-list{width:100%;margin-top:14px;display:flex;flex-direction:column;gap:8px;}
+.check-item{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#F5F4F0;border-radius:10px;}
+.check-dot{width:18px;height:18px;border-radius:50%;background:#34C759;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.check-text{font-size:12px;font-weight:700;color:#1C1C1E;text-align:left;}
+
+/* ── SUMMARY CARD ── */
+.summary-card{
+  background:#fff;border-radius:16px;padding:16px 18px;
+  box-shadow:0 1px 3px rgba(0,0,0,.06);
+}
+.summary-title{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(0,0,0,.3);margin-bottom:10px;}
+.sum-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;}
+.sum-row+.sum-row{border-top:1px solid rgba(0,0,0,.06);}
+.sum-key{font-size:12px;color:rgba(0,0,0,.4);}
+.sum-val{font-size:12px;font-weight:800;color:#1C1C1E;}
+
+/* ── FREE GUIDE BTN ── */
+.btn-guide{
+  background:#fff;border:1.5px solid rgba(0,0,0,.1);border-radius:16px;
+  padding:15px 18px;
+  display:flex;align-items:center;justify-content:space-between;
+  box-shadow:0 1px 3px rgba(0,0,0,.06);cursor:pointer;
+}
+.btn-guide-left{}
+.btn-guide-title{font-size:14px;font-weight:900;color:#1C1C1E;letter-spacing:-.02em;margin-bottom:3px;}
+.btn-guide-sub{font-size:11px;color:rgba(0,0,0,.4);}
+.free-tag{
+  background:#ECFDF5;border:1.5px solid rgba(52,199,89,.3);
+  border-radius:100px;padding:5px 13px;
+  font-size:11px;font-weight:800;color:#059669;flex-shrink:0;
+}
+
+/* ── SUBMIT BTN ── */
+.btn-submit{
+  background:linear-gradient(135deg,#FF6B00,#E91E8C);
+  border-radius:16px;padding:15px 18px;
+  display:flex;align-items:center;justify-content:space-between;
+  box-shadow:0 6px 20px rgba(255,107,0,.3);cursor:pointer;
+}
+.btn-submit-left{}
+.btn-submit-title{font-size:14px;font-weight:900;color:#fff;letter-spacing:-.02em;margin-bottom:3px;}
+.btn-submit-sub{font-size:11px;color:rgba(255,255,255,.65);}
+.price-pill{
+  background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);
+  border-radius:12px;padding:8px 14px;text-align:center;flex-shrink:0;
+}
+.price-aed{font-size:9px;color:rgba(255,255,255,.7);font-weight:700;display:block;}
+.price-num{font-size:20px;font-weight:900;color:#fff;letter-spacing:-.04em;display:block;line-height:1.1;}
+
+/* Trust line */
+.trust-line{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  padding-bottom:8px;
+}
+.trust-line span{font-size:10px;color:rgba(0,0,0,.35);font-weight:600;}
+
+/* ── BOTTOM TAB BAR ── */
+.tabbar{
+  height:82px;background:#fff;border-top:1px solid rgba(0,0,0,.08);
+  display:flex;align-items:flex-start;padding-top:8px;flex-shrink:0;
+}
+.tb-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:4px 0;}
+.tb-label{font-size:9px;font-weight:700;color:rgba(0,0,0,.3);}
+.tb-item.on .tb-label{color:#FF6B00;}
+
+/* ── ANNOTATION ── */
+.ann{max-width:260px;display:flex;flex-direction:column;gap:12px;}
+.ann-screen{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(0,0,0,.3);margin-bottom:2px;}
+.ann-title{font-size:20px;font-weight:900;color:#1C1C1E;letter-spacing:-.04em;margin-bottom:4px;}
+.ann-sub{font-size:13px;color:rgba(0,0,0,.45);line-height:1.6;margin-bottom:8px;}
+.ann-card{background:#fff;border-radius:12px;padding:13px 15px;box-shadow:0 1px 4px rgba(0,0,0,.06);border-left:3px solid #FF6B00;}
+.ann-card-title{font-size:11px;font-weight:800;color:#1C1C1E;margin-bottom:4px;}
+.ann-card-desc{font-size:11px;color:rgba(0,0,0,.45);line-height:1.55;}
+.spec-block{background:#1C1C1E;border-radius:12px;padding:14px 16px;}
+.spec-lbl{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:10px;}
+.spec-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;}
+.spec-row+.spec-row{border-top:1px solid rgba(255,255,255,.06);}
+.spec-k{font-size:11px;color:rgba(255,255,255,.38);}
+.spec-v{font-size:11px;font-weight:700;color:#fff;}
+.spec-v.o{color:#FF6B00;}
+</style>
+</head>
+<body>
+
+<div class="page-meta">Mizan · Screen 06 — Submit Application</div>
+
+<div class="phone-wrap">
+<div class="phone">
+
+  <!-- Status bar -->
+  <div class="sbar">
+    <span class="sbar-time">9:41</span>
+    <div class="sbar-icons">
+      <svg width="17" height="12" viewBox="0 0 17 12" fill="none"><rect x="0" y="7" width="3" height="5" rx="1" fill="#1C1C1E"/><rect x="4.5" y="5" width="3" height="7" rx="1" fill="#1C1C1E"/><rect x="9" y="2.5" width="3" height="9.5" rx="1" fill="#1C1C1E"/><rect x="13.5" y="0" width="3" height="12" rx="1" fill="#1C1C1E"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><circle cx="8" cy="10.5" r="1.5" fill="#1C1C1E"/><path d="M3.5 7C4.8 5.7 6.3 5 8 5s3.2.7 4.5 2" stroke="#1C1C1E" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M1 4C2.9 2.1 5.3 1 8 1s5.1 1.1 7 3" stroke="#1C1C1E" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0" y="1" width="21" height="10" rx="3" stroke="#1C1C1E" stroke-width="1.2"/><rect x="1.5" y="2.5" width="16" height="7" rx="1.8" fill="#1C1C1E"/><path d="M22.5 4v4a2 2 0 000-4z" fill="#1C1C1E" opacity=".4"/></svg>
+    </div>
+  </div>
+
+  <!-- Top bar -->
+  <div class="top-bar">
+    <div class="top-row">
+      <div class="back-btn">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M8 2L4 6l4 4" stroke="rgba(0,0,0,.5)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="top-title">Visa Renewal</div>
+      <div class="authority-badge">GDRFA</div>
+    </div>
+
+    <!-- Progress stepper -->
+    <div>
+      <div class="stepper">
+        <div class="step-seg done"></div>
+        <div class="step-seg done"></div>
+        <div class="step-seg active"></div>
+      </div>
+      <div class="stepper-labels">
+        <span class="step-lbl done">Details</span>
+        <span class="step-lbl done">Documents</span>
+        <span class="step-lbl active">Submit</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll body -->
+  <div class="scroll">
+
+    <!-- Ready card -->
+    <div class="ready-card">
+      <div class="check-ring">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5 11-10" stroke="#34C759" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="ready-title">Your application is ready</div>
+      <div class="ready-sub">AI filled all required fields from your document vault. Review the summary below.</div>
+      <div class="check-list">
+        <div class="check-item">
+          <div class="check-dot"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5 4-4" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="check-text">All required fields completed</div>
+        </div>
+        <div class="check-item">
+          <div class="check-dot"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5 4-4" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="check-text">Passport copy attached</div>
+        </div>
+        <div class="check-item">
+          <div class="check-dot"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5 4-4" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="check-text">Emirates ID attached</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Summary -->
+    <div class="summary-card">
+      <div class="summary-title">Application Summary</div>
+      <div class="sum-row"><span class="sum-key">Full name</span><span class="sum-val">Sarah Al-Mansouri</span></div>
+      <div class="sum-row"><span class="sum-key">Passport no.</span><span class="sum-val">A12345678</span></div>
+      <div class="sum-row"><span class="sum-key">Visa type</span><span class="sum-val">Employment</span></div>
+      <div class="sum-row"><span class="sum-key">Nationality</span><span class="sum-val">Jordanian</span></div>
+      <div class="sum-row"><span class="sum-key">Authority</span><span class="sum-val">GDRFA Dubai</span></div>
+      <div class="sum-row"><span class="sum-key">Service fee</span><span class="sum-val" style="color:#FF6B00;">AED 70</span></div>
+    </div>
+
+    <!-- Free guide button -->
+    <div class="btn-guide">
+      <div class="btn-guide-left">
+        <div class="btn-guide-title">Get guide — submit yourself</div>
+        <div class="btn-guide-sub">Step-by-step on the GDRFA portal</div>
+      </div>
+      <div class="free-tag">FREE</div>
+    </div>
+
+    <!-- Direct submit button -->
+    <div class="btn-submit">
+      <div class="btn-submit-left">
+        <div class="btn-submit-title">Submit directly now</div>
+        <div class="btn-submit-sub">Sent to GDRFA instantly · 🔒 Secure</div>
+      </div>
+      <div class="price-pill">
+        <span class="price-aed">AED</span>
+        <span class="price-num">70</span>
+      </div>
+    </div>
+
+    <!-- Trust line -->
+    <div class="trust-line">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1L2 3v3c0 2.8 1.8 5.3 4 6.2C8.2 11.3 10 8.8 10 6V3L6 1z" stroke="rgba(0,0,0,.3)" stroke-width="1" stroke-linejoin="round"/></svg>
+      <span>256-bit encrypted · Official UAE government APIs · No data stored after submission</span>
+    </div>
+
+  </div>
+
+  <!-- Tab bar -->
+  <div class="tabbar">
+    <div class="tb-item">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M2 20V9.5L11 2l9 7.5V20h-5.5v-7h-7v7H2z" stroke="rgba(0,0,0,.3)" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      <span class="tb-label">Home</span>
+    </div>
+    <div class="tb-item">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 2.5h16a1.5 1.5 0 011.5 1.5v10a1.5 1.5 0 01-1.5 1.5H7l-5 5.5V4a1.5 1.5 0 011.5-1.5z" stroke="rgba(0,0,0,.3)" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      <span class="tb-label">Chat</span>
+    </div>
+    <div class="tb-item on">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="1.5" y="4.5" width="19" height="13" rx="2.5" fill="#FF6B00"/><path d="M1.5 9.5h19" stroke="#fff" stroke-width="1.5"/></svg>
+      <span class="tb-label" style="color:#FF6B00;">Services</span>
+    </div>
+    <div class="tb-item">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M2 20V9.5L11 2l9 7.5V20H2z" stroke="rgba(0,0,0,.3)" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      <span class="tb-label">Cases</span>
+    </div>
+    <div class="tb-item">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="8" r="3.5" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><path d="M3 20c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="rgba(0,0,0,.3)" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <span class="tb-label">Profile</span>
+    </div>
+  </div>
+
+</div>
+<div class="phone-label">Screen 06 · Submit Application</div>
+</div>
+
+<!-- ANNOTATIONS -->
+<div class="ann">
+  <div>
+    <div class="ann-screen">Screen 06</div>
+    <div class="ann-title">Submit Application</div>
+    <div class="ann-sub">Step 3 of 3 in the gov. services flow. User sees the filled application, reviews it, then chooses free guide or paid direct submit.</div>
+  </div>
+
+  <div class="ann-card">
+    <div class="ann-card-title">Progress stepper</div>
+    <div class="ann-card-desc">3 steps: Details → Documents → Submit. Green for completed steps, orange glow on the current step. Simple segmented bar — no circles or numbers needed.</div>
+  </div>
+
+  <div class="ann-card">
+    <div class="ann-card-title">Ready card</div>
+    <div class="ann-card-desc">Green checkmark ring. "Application is ready" headline. Checklist confirms: all fields filled, passport attached, Emirates ID attached. Gives user confidence before paying.</div>
+  </div>
+
+  <div class="ann-card">
+    <div class="ann-card-title">Summary card</div>
+    <div class="ann-card-desc">Shows every field AI filled from the document vault. User can go back to correct anything. Service fee shown in orange at the bottom row.</div>
+  </div>
+
+  <div class="ann-card">
+    <div class="ann-card-title">Two-button choice</div>
+    <div class="ann-card-desc">Free guide — white card, outlined, FREE green badge. Gives step-by-step instructions to submit manually on the GDRFA portal. No charge.<br/><br/>Submit directly — orange→pink gradient, AED price pill. Sends directly to government API. Confirmation arrives in seconds.</div>
+  </div>
+
+  <div class="ann-card">
+    <div class="ann-card-title">Trust line</div>
+    <div class="ann-card-desc">Shield icon + "256-bit encrypted · Official UAE government APIs · No data stored after submission" — addresses the key concern people have before paying for a government submission.</div>
+  </div>
+
+  <div class="spec-block">
+    <div class="spec-lbl">Specs</div>
+    <div class="spec-row"><span class="spec-k">Ready card bg</span><span class="spec-v">#FFFFFF</span></div>
+    <div class="spec-row"><span class="spec-k">Check ring</span><span class="spec-v">#34C759</span></div>
+    <div class="spec-row"><span class="spec-k">Step done</span><span class="spec-v">#34C759</span></div>
+    <div class="spec-row"><span class="spec-k">Step active</span><span class="spec-v o">#FF6B00</span></div>
+    <div class="spec-row"><span class="spec-k">Free tag</span><span class="spec-v">#059669</span></div>
+    <div class="spec-row"><span class="spec-k">Submit btn</span><span class="spec-v o">#FF6B00→#E91E8C</span></div>
+  </div>
+</div>
+
+</body>
+</html>

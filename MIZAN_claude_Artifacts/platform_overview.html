@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>UAE Legal Platform — Overview</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #f5f4f0; color: #1a1a18; padding: 2rem 1rem; }
+  .wrap { max-width: 900px; margin: 0 auto; }
+  .hero { border-left: 3px solid #378ADD; padding-left: 1rem; margin-bottom: 2rem; }
+  .hero h1 { font-size: 22px; font-weight: 500; color: #1a1a18; margin-bottom: 6px; }
+  .hero p { font-size: 14px; color: #5f5e5a; line-height: 1.6; }
+  .section-label { font-size: 11px; font-weight: 500; color: #888780; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 10px; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 1.5rem; }
+  .card { background: #fff; border: 0.5px solid rgba(0,0,0,0.12); border-radius: 12px; padding: 1rem 1.25rem; }
+  .card-title { font-size: 14px; font-weight: 500; color: #1a1a18; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .dot-blue { background: #378ADD; }
+  .dot-teal { background: #1D9E75; }
+  .feature-row { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 7px; }
+  .feature-row:last-child { margin-bottom: 0; }
+  .check { width: 14px; height: 14px; border-radius: 50%; background: #eaf3de; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+  .check svg { width: 8px; height: 8px; }
+  .feature-text { font-size: 13px; color: #5f5e5a; line-height: 1.5; }
+  .full-card { background: #fff; border: 0.5px solid rgba(0,0,0,0.12); border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 12px; }
+  .typing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .typing-cat { background: #f5f4f0; border-radius: 8px; padding: 10px 12px; }
+  .typing-cat-title { font-size: 12px; font-weight: 500; color: #1a1a18; margin-bottom: 6px; }
+  .typing-service { font-size: 12px; color: #5f5e5a; margin-bottom: 3px; padding-left: 8px; border-left: 2px solid rgba(0,0,0,0.12); }
+  .layer-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+  .layer { border-radius: 8px; padding: 10px 12px; }
+  .layer-free { background: #f5f4f0; border: 0.5px solid rgba(0,0,0,0.12); }
+  .layer-paid { background: #e6f1fb; border: 0.5px solid #b5d4f4; }
+  .layer-title { font-size: 12px; font-weight: 500; margin-bottom: 6px; }
+  .layer-free .layer-title { color: #1a1a18; }
+  .layer-paid .layer-title { color: #185fa5; }
+  .layer-desc { font-size: 12px; color: #5f5e5a; line-height: 1.5; }
+  .sub-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 10px; margin-bottom: 1.5rem; }
+  .sub-card { border-radius: 8px; padding: 12px; border: 0.5px solid rgba(0,0,0,0.12); background: #fff; position: relative; }
+  .sub-card.featured { border: 1.5px solid #378ADD; }
+  .sub-badge { font-size: 10px; background: #e6f1fb; color: #185fa5; padding: 2px 8px; border-radius: 8px; position: absolute; top: -10px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-weight: 500; }
+  .sub-name { font-size: 13px; font-weight: 500; color: #1a1a18; margin-bottom: 4px; }
+  .sub-price { font-size: 18px; font-weight: 500; color: #1a1a18; margin-bottom: 2px; }
+  .sub-period { font-size: 11px; color: #888780; margin-bottom: 10px; }
+  .sub-feature { font-size: 11px; color: #5f5e5a; margin-bottom: 4px; padding-left: 8px; border-left: 2px solid rgba(0,0,0,0.12); line-height: 1.4; }
+  .b2b-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; margin-bottom: 1.5rem; }
+  .b2b-card { border-radius: 8px; padding: 12px; border: 0.5px solid rgba(0,0,0,0.12); background: #fff; }
+  .b2b-name { font-size: 13px; font-weight: 500; color: #1a1a18; margin-bottom: 2px; }
+  .b2b-price { font-size: 16px; font-weight: 500; color: #1a1a18; margin-bottom: 8px; }
+  .b2b-feature { font-size: 11px; color: #5f5e5a; margin-bottom: 4px; padding-left: 8px; border-left: 2px solid rgba(0,0,0,0.12); line-height: 1.4; }
+  .revenue-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; margin-bottom: 12px; }
+  .rev-card { background: #f5f4f0; border-radius: 8px; padding: 12px; }
+  .rev-label { font-size: 11px; color: #888780; margin-bottom: 4px; }
+  .rev-amount { font-size: 16px; font-weight: 500; color: #1a1a18; margin-bottom: 4px; }
+  .rev-source { font-size: 11px; color: #5f5e5a; }
+  .total-bar { background: #f5f4f0; border-radius: 8px; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .divider { border: none; border-top: 0.5px solid rgba(0,0,0,0.1); margin: 1.5rem 0; }
+  .flywheel { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .fw-step { background: #f5f4f0; border-radius: 8px; padding: 6px 10px; font-size: 12px; color: #5f5e5a; }
+  .fw-arrow { font-size: 12px; color: #888780; }
+  @media (max-width: 640px) {
+    .two-col, .sub-grid, .b2b-grid, .revenue-grid, .typing-grid, .layer-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <h1>UAE Legal & Government Services Platform</h1>
+    <p>A two-sided platform backed by a major Dubai law firm — helping consumers navigate legal and government processes, and giving law firms an AI-powered workspace to serve clients better.</p>
+  </div>
+
+  <div class="section-label">The two sides</div>
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title"><div class="dot dot-blue"></div>B2C — Consumer App</div>
+      <div class="feature-row"><div class="check"><svg viewBox="0 0 8 8" fill="none"><path d="M1 4l2 2 4-4" stroke="#3B6D11" stroke-width="1.5" stroke-linecap="round"/></svg></div><div class="feature-text">AI legal chat — ask any question in any language</div></div>
+      <div class="feature-row"><div class="check"><svg viewBox="0 0 8 8" fill="none"><path d="M1 4l2 2 4-4" stroke="#3B6D11" stroke-width="1.5" stroke-linecap="round"/></svg></div><div class="feature-text">Issue diagnosis — AI identifies your legal problem</div></div>
+      <div class="feature-row"><div class="check"><svg viewBox="0 0 8 8" fill="none"><path d="M1 4l2 2 4-4" stroke="#3B6D11" stroke-width="1.5" stroke-linecap="round"/></svg></div><div class="feature-text">Document explainer — upload any document, get plain explanation</div></div>
+      <div class="feature-row"><div class="check"><svg viewBox="0 0 8 8" fill="none"><path d="M1 4l2 2 4-4" stroke="#3B6D11" stroke-width="1.5" stroke-linecap="round"/></svg></div><div class="feature-text">Court case dashboard — track your case, understand status</div></div>
+      <div class="feature-row"><div class="check"><svg viewBox="0 0 8 8" fill="none"><path d="M1 4l2 2 4-4" stroke="#3B6D11" stroke-width="1.5" stroke-linecap="round"/></svg></div><div class="feature-text">Digital typing center — prepare & submit government applications</div></div>
+      <div class="feature-row"><div class="check"><svg viewBox="0 0 8 8" fill="none"><path d="M1 4l2 2 4-4" stroke="#3B6D11" stroke-width="1.5" stroke-linecap="round"/></svg></div><div class="feature-text">Deadline tracker — never miss a visa or document renewal</div></div>
+      <div class="feature-row"><div class="check"><svg viewBox="0 0 8 8" fill="none"><path d="M1 4l2 2 4-4" stroke="#3B6D11" stroke-width="1.5" stroke-linecap="round"/></svg></div><div class="feature-text">Lawyer matching — connect to the right verified law firm</div></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><div class="dot dot-teal"></div>B2B — Law Firm Dashboard</div>
+      <div class="feature-row"><div class="check"><svg viewBox="0 0 8 8" fill="none"><path d="M1 4l2 2 4-4" stroke="#3B6D11" stroke-width="1.5" stroke-linecap="round"/></svg></div><div class="feature-text">AI intake page — qualified leads arrive organized</div></div>
+      <div class="feature-row"><div class="check"><svg viewBox="0 0 8 8" fill="none"><path d="M1 4l2 2 4-4" stroke="#3B6D11" stroke-width="1.5" stroke-linecap="round"/></svg></div><div class="feature-text">Document analyzer — AI reads contracts, notices, court papers</div></div>
+      <div class="feature-row"><div class="check"><svg viewBox="0 0 8 8" fill="none"><path d="M1 4l2 2 4-4" stroke="#3B6D11" stroke-width="1.5" stroke-linecap="round"/></svg></div><div class="feature-text">Consultation summary — upload recording, get full AI brief</div></div>
+      <div class="feature-row"><div class="check"><svg viewBox="0 0 8 8" fill="none"><path d="M1 4l2 2 4-4" stroke="#3B6D11" stroke-width="1.5" stroke-linecap="round"/></svg></div><div class="feature-text">Follow-up assistant — AI drafts client updates and reminders</div></div>
+      <div class="feature-row"><div class="check"><svg viewBox="0 0 8 8" fill="none"><path d="M1 4l2 2 4-4" stroke="#3B6D11" stroke-width="1.5" stroke-linecap="round"/></svg></div><div class="feature-text">Client status portal — clients see their case progress live</div></div>
+      <div class="feature-row"><div class="check"><svg viewBox="0 0 8 8" fill="none"><path d="M1 4l2 2 4-4" stroke="#3B6D11" stroke-width="1.5" stroke-linecap="round"/></svg></div><div class="feature-text">Digital typing center — submit government applications for clients</div></div>
+      <div class="feature-row"><div class="check"><svg viewBox="0 0 8 8" fill="none"><path d="M1 4l2 2 4-4" stroke="#3B6D11" stroke-width="1.5" stroke-linecap="round"/></svg></div><div class="feature-text">Trust & reputation dashboard — reviews, scores, badges</div></div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section-label">Digital Typing Center — how it works</div>
+  <div class="full-card">
+    <div class="layer-row">
+      <div class="layer layer-free">
+        <div class="layer-title">Free layer — guide & self-submit</div>
+        <div class="layer-desc">AI asks questions and prepares the full application. User gets a step-by-step guide and opens the government portal themselves to submit manually.</div>
+      </div>
+      <div class="layer layer-paid">
+        <div class="layer-title">Paid layer — one button submit</div>
+        <div class="layer-desc">Same AI preparation. App is connected directly to the government system. User presses one button. Application is submitted automatically. Confirmation arrives instantly. No human involved.</div>
+      </div>
+    </div>
+    <div style="margin-top: 14px;">
+      <div class="section-label" style="margin-bottom: 8px;">8 services launching in V1 — 14 more in V2</div>
+      <div class="typing-grid">
+        <div class="typing-cat">
+          <div class="typing-cat-title">Visa & Residency</div>
+          <div class="typing-service">Visa renewal</div>
+          <div class="typing-service">Emirates ID renewal</div>
+          <div class="typing-service">Police clearance certificate</div>
+        </div>
+        <div class="typing-cat">
+          <div class="typing-cat-title">Housing & Work</div>
+          <div class="typing-service">Ejari registration & renewal</div>
+          <div class="typing-service">Labor complaint filing</div>
+          <div class="typing-service">Labor contract review</div>
+        </div>
+        <div class="typing-cat">
+          <div class="typing-cat-title">Legal & Court</div>
+          <div class="typing-service">Court petition builder</div>
+          <div class="typing-service">Power of attorney</div>
+        </div>
+        <div class="typing-cat">
+          <div class="typing-cat-title">Also for Law Firms</div>
+          <div class="typing-service">Same 8 services in firm dashboard</div>
+          <div class="typing-service">Firm submits on behalf of client</div>
+          <div class="typing-service">Included in monthly B2B plan</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section-label">B2C Subscription Plans</div>
+  <div class="sub-grid">
+    <div class="sub-card">
+      <div class="sub-name">Free</div>
+      <div class="sub-price">AED 0</div>
+      <div class="sub-period">forever</div>
+      <div class="sub-feature">AI chat — 5 questions/month</div>
+      <div class="sub-feature">Guide only — self-submit</div>
+      <div class="sub-feature">No document vault</div>
+      <div class="sub-feature">No deadline reminders</div>
+      <div class="sub-feature">General news only</div>
+    </div>
+    <div class="sub-card">
+      <div class="sub-name">Basic</div>
+      <div class="sub-price">AED 29</div>
+      <div class="sub-period">per month</div>
+      <div class="sub-feature">Unlimited AI chat</div>
+      <div class="sub-feature">Document vault</div>
+      <div class="sub-feature">Deadline tracker & reminders</div>
+      <div class="sub-feature">Personalized legal news</div>
+      <div class="sub-feature">20% off paid submissions</div>
+      <div class="sub-feature">1 free submission/month</div>
+    </div>
+    <div class="sub-card featured">
+      <div class="sub-badge">Most popular</div>
+      <div class="sub-name">Premium</div>
+      <div class="sub-price">AED 79</div>
+      <div class="sub-period">per month</div>
+      <div class="sub-feature">Everything in Basic</div>
+      <div class="sub-feature">35% off paid submissions</div>
+      <div class="sub-feature">3 free submissions/month</div>
+      <div class="sub-feature">Priority submission queue</div>
+      <div class="sub-feature">1 lawyer message/month</div>
+      <div class="sub-feature">My legal profile</div>
+    </div>
+    <div class="sub-card">
+      <div class="sub-name">Family</div>
+      <div class="sub-price">AED 129</div>
+      <div class="sub-period">per month — up to 5 members</div>
+      <div class="sub-feature">Everything in Premium</div>
+      <div class="sub-feature">5 free submissions/month</div>
+      <div class="sub-feature">Shared family document vault</div>
+      <div class="sub-feature">Deadlines for all members</div>
+      <div class="sub-feature">2 lawyer messages/month</div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section-label">B2B Law Firm Plans</div>
+  <div class="b2b-grid">
+    <div class="b2b-card">
+      <div class="b2b-name">Starter</div>
+      <div class="b2b-price">AED 500 / month</div>
+      <div class="b2b-feature">AI intake page & lead dashboard</div>
+      <div class="b2b-feature">Guide layer only — no direct submission</div>
+      <div class="b2b-feature">Up to 10 active clients</div>
+      <div class="b2b-feature">Basic case files</div>
+    </div>
+    <div class="b2b-card" style="border: 1.5px solid #378ADD;">
+      <div class="b2b-name">Growth</div>
+      <div class="b2b-price">AED 1,500 / month</div>
+      <div class="b2b-feature">Everything in Starter</div>
+      <div class="b2b-feature">One-button government submission</div>
+      <div class="b2b-feature">Document analyzer & consultation summary</div>
+      <div class="b2b-feature">Client status portal & follow-up assistant</div>
+      <div class="b2b-feature">Up to 50 clients — 50 submissions/month</div>
+    </div>
+    <div class="b2b-card">
+      <div class="b2b-name">Pro</div>
+      <div class="b2b-price">AED 4,000 / month</div>
+      <div class="b2b-feature">Everything in Growth</div>
+      <div class="b2b-feature">Unlimited clients & submissions</div>
+      <div class="b2b-feature">Trust & reputation dashboard</div>
+      <div class="b2b-feature">Internal knowledge base</div>
+      <div class="b2b-feature">Referral routing & conflict checker</div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section-label">Revenue streams</div>
+  <div class="revenue-grid">
+    <div class="rev-card">
+      <div class="rev-label">B2C — subscriptions</div>
+      <div class="rev-amount">AED 13,700</div>
+      <div class="rev-source">300 users across Basic, Premium, Family plans</div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-label">B2C — paid submissions</div>
+      <div class="rev-amount">AED 35,000</div>
+      <div class="rev-source">500 submissions at avg AED 70 each</div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-label">B2B — law firm plans</div>
+      <div class="rev-amount">AED 29,000</div>
+      <div class="rev-source">10 Starter + 8 Growth + 3 Pro firms</div>
+    </div>
+  </div>
+  <div class="total-bar">
+    <span style="font-size: 13px; color: #5f5e5a;">Conservative V1 monthly revenue estimate</span>
+    <span style="font-size: 18px; font-weight: 500; color: #1a1a18;">AED 77,700 / month</span>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section-label">The flywheel</div>
+  <div class="flywheel">
+    <div class="fw-step">Consumer uses AI chat</div>
+    <div class="fw-arrow">→</div>
+    <div class="fw-step">Issue diagnosed</div>
+    <div class="fw-arrow">→</div>
+    <div class="fw-step">Documents prepared</div>
+    <div class="fw-arrow">→</div>
+    <div class="fw-step">Application submitted</div>
+    <div class="fw-arrow">→</div>
+    <div class="fw-step">Matched to law firm</div>
+    <div class="fw-arrow">→</div>
+    <div class="fw-step">Firm gets qualified lead</div>
+    <div class="fw-arrow">→</div>
+    <div class="fw-step">Firm serves client better</div>
+    <div class="fw-arrow">→</div>
+    <div class="fw-step">Client trusts platform</div>
+    <div class="fw-arrow">→</div>
+    <div class="fw-step">Platform grows</div>
+  </div>
+
+</div>
+</body>
+</html>

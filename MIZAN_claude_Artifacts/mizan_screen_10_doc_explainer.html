@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Mizan — Screen 10 · Document Explainer</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{
+  background:#D1D1D6;min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display',sans-serif;
+  padding:48px 32px;gap:52px;flex-wrap:wrap;
+}
+.page-meta{
+  position:fixed;top:16px;left:50%;transform:translateX(-50%);
+  background:rgba(0,0,0,.07);border-radius:100px;padding:5px 14px;
+  font-size:11px;font-weight:600;color:rgba(0,0,0,.4);letter-spacing:.06em;white-space:nowrap;
+}
+
+/* ── PHONE ── */
+.phone-wrap{display:flex;flex-direction:column;align-items:center;gap:14px;}
+.phone-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(0,0,0,.28);}
+.phone{
+  width:390px;height:844px;background:#E8E8ED;
+  border-radius:54px;border:10px solid #1C1C1E;overflow:hidden;position:relative;
+  box-shadow:0 0 0 1px rgba(255,255,255,.12),0 32px 72px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.18);
+  display:flex;flex-direction:column;
+}
+.phone::before{
+  content:'';position:absolute;top:12px;left:50%;transform:translateX(-50%);
+  width:120px;height:34px;background:#1C1C1E;border-radius:20px;z-index:100;
+}
+
+/* STATUS BAR */
+.sbar{
+  height:56px;display:flex;align-items:flex-end;justify-content:space-between;
+  padding:0 28px 10px;z-index:10;flex-shrink:0;background:#E8E8ED;
+}
+.sbar-time{font-size:15px;font-weight:700;color:#1C1C1E;letter-spacing:-.02em;}
+.sbar-icons{display:flex;align-items:center;gap:5px;}
+
+/* PAGE HEADER */
+.pg-header{padding:4px 20px 14px;background:#E8E8ED;flex-shrink:0;}
+.header-row{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+.back-btn{
+  width:34px;height:34px;border-radius:50%;background:#fff;
+  border:1.5px solid rgba(0,0,0,.08);display:flex;align-items:center;justify-content:center;
+  box-shadow:0 1px 4px rgba(0,0,0,.06);flex-shrink:0;
+}
+.pg-title{font-size:20px;font-weight:900;color:#1C1C1E;letter-spacing:-.04em;text-transform:uppercase;}
+.pg-grad{
+  font-size:22px;font-weight:900;text-transform:uppercase;letter-spacing:-.04em;
+  background:linear-gradient(to right,#FF6B00,#E91E8C,#6B21A8);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  display:block;
+}
+
+/* SCROLL */
+.scroll{
+  flex:1;overflow-y:auto;overflow-x:hidden;
+  padding:14px 18px;display:flex;flex-direction:column;gap:11px;
+  scrollbar-width:none;
+}
+.scroll::-webkit-scrollbar{display:none;}
+
+/* ── UPLOAD STATE ── */
+.upload-zone{
+  background:#fff;border-radius:18px;
+  border:2px dashed rgba(0,0,0,.15);
+  padding:32px 20px;
+  display:flex;flex-direction:column;align-items:center;gap:12px;
+  cursor:pointer;text-align:center;
+}
+.upload-icon{
+  width:56px;height:56px;border-radius:16px;background:#FFF0E6;
+  display:flex;align-items:center;justify-content:center;
+}
+.upload-title{font-size:16px;font-weight:900;color:#1C1C1E;letter-spacing:-.03em;}
+.upload-sub{font-size:12px;color:rgba(0,0,0,.4);line-height:1.55;}
+.upload-btn{
+  background:#FF6B00;color:#fff;border-radius:12px;
+  padding:12px 24px;font-size:13px;font-weight:800;
+  box-shadow:0 3px 10px rgba(255,107,0,.3);
+  margin-top:4px;cursor:pointer;
+}
+.upload-formats{
+  display:flex;gap:8px;margin-top:4px;
+}
+.fmt{
+  background:#F5F4F0;border-radius:8px;padding:5px 10px;
+  font-size:10px;font-weight:700;color:rgba(0,0,0,.4);
+}
+
+/* OR divider */
+.or-divider{display:flex;align-items:center;gap:10px;}
+.or-line{flex:1;height:1px;background:rgba(0,0,0,.1);}
+.or-text{font-size:11px;font-weight:600;color:rgba(0,0,0,.3);}
+
+/* Vault pick */
+.vault-pick{
+  background:#fff;border-radius:14px;padding:13px 15px;
+  display:flex;align-items:center;gap:12px;
+  box-shadow:0 1px 3px rgba(0,0,0,.06);cursor:pointer;
+}
+.vault-pick-icon{
+  width:36px;height:36px;border-radius:10px;background:#EEF2FF;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.vault-pick-text{flex:1;}
+.vault-pick-title{font-size:13px;font-weight:800;color:#1C1C1E;}
+.vault-pick-sub{font-size:11px;color:rgba(0,0,0,.38);margin-top:1px;}
+.vault-pick-arr{font-size:16px;color:rgba(0,0,0,.2);}
+
+/* Recent docs */
+.sec-lbl{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(0,0,0,.3);}
+.recent-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;}
+.recent-card{
+  background:#fff;border-radius:12px;padding:11px 10px;
+  display:flex;flex-direction:column;align-items:center;gap:7px;
+  box-shadow:0 1px 3px rgba(0,0,0,.06);cursor:pointer;text-align:center;
+}
+.recent-icon{
+  width:32px;height:32px;border-radius:9px;
+  display:flex;align-items:center;justify-content:center;
+}
+.recent-name{font-size:10px;font-weight:700;color:#1C1C1E;line-height:1.2;}
+
+/* ── RESULT STATE ── */
+
+/* Doc preview card */
+.doc-preview{
+  background:linear-gradient(135deg,#1B3A6B,#2563EB);
+  border-radius:16px;padding:14px 16px;
+  display:flex;align-items:center;gap:12px;
+}
+.doc-preview-icon{
+  width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.15);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.doc-preview-info{flex:1;}
+.doc-preview-name{font-size:13px;font-weight:900;color:#fff;letter-spacing:-.02em;}
+.doc-preview-meta{font-size:11px;color:rgba(255,255,255,.55);margin-top:2px;}
+.doc-preview-badge{
+  background:rgba(255,255,255,.2);border-radius:100px;
+  padding:4px 10px;font-size:10px;font-weight:800;color:#fff;flex-shrink:0;
+}
+
+/* Explanation cards */
+.exp-card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06),0 2px 8px rgba(0,0,0,.04);}
+.exp-header{
+  padding:13px 15px 10px;
+  display:flex;align-items:center;gap:9px;
+  border-bottom:1px solid rgba(0,0,0,.06);
+}
+.exp-header-icon{
+  width:28px;height:28px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.exp-header-title{font-size:13px;font-weight:900;color:#1C1C1E;letter-spacing:-.02em;}
+.exp-body{padding:11px 15px 13px;}
+.exp-row{display:flex;gap:10px;padding:6px 0;}
+.exp-row+.exp-row{border-top:1px solid rgba(0,0,0,.05);}
+.exp-key{font-size:11px;color:rgba(0,0,0,.38);min-width:80px;flex-shrink:0;padding-top:1px;}
+.exp-val{font-size:12px;font-weight:700;color:#1C1C1E;flex:1;line-height:1.4;}
+
+/* Red flag card */
+.flag-card{
+  background:#FEF2F2;border-radius:16px;overflow:hidden;
+  border:1.5px solid rgba(220,38,38,.15);
+}
+.flag-header{
+  padding:12px 15px 10px;
+  display:flex;align-items:center;gap:9px;
+  border-bottom:1px solid rgba(220,38,38,.1);
+  background:#FEF2F2;
+}
+.flag-body{padding:10px 15px 13px;display:flex;flex-direction:column;gap:8px;}
+.flag-item{display:flex;gap:10px;}
+.flag-num{
+  width:20px;height:20px;border-radius:50%;background:#DC2626;
+  display:flex;align-items:center;justify-content:center;
+  font-size:9px;font-weight:900;color:#fff;flex-shrink:0;margin-top:1px;
+}
+.flag-text-title{font-size:12px;font-weight:800;color:#DC2626;margin-bottom:2px;}
+.flag-text-desc{font-size:11px;color:#7F1D1D;line-height:1.45;}
+
+/* Action row */
+.action-row{display:flex;gap:8px;}
+.btn-primary{
+  flex:1;background:#FF6B00;color:#fff;border-radius:12px;
+  padding:13px;font-size:13px;font-weight:800;text-align:center;
+  cursor:pointer;box-shadow:0 3px 10px rgba(255,107,0,.3);
+}
+.btn-secondary{
+  flex:1;background:#fff;border:1.5px solid rgba(0,0,0,.1);border-radius:12px;
+  padding:13px;font-size:13px;font-weight:700;text-align:center;
+  color:#1C1C1E;cursor:pointer;
+}
+
+/* TAB BAR */
+.tabbar{
+  height:82px;background:#fff;border-top:1px solid rgba(0,0,0,.08);
+  display:flex;align-items:flex-start;padding-top:8px;flex-shrink:0;
+}
+.tb-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:4px 0;}
+.tb-label{font-size:9px;font-weight:700;color:rgba(0,0,0,.3);}
+.tb-item.on .tb-label{color:#FF6B00;}
+
+/* ANNOTATION */
+.ann{max-width:260px;display:flex;flex-direction:column;gap:12px;}
+.ann-screen{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(0,0,0,.3);margin-bottom:2px;}
+.ann-title{font-size:20px;font-weight:900;color:#1C1C1E;letter-spacing:-.04em;margin-bottom:4px;}
+.ann-sub{font-size:13px;color:rgba(0,0,0,.45);line-height:1.6;margin-bottom:8px;}
+.ann-card{background:#fff;border-radius:12px;padding:13px 15px;box-shadow:0 1px 4px rgba(0,0,0,.06);border-left:3px solid #FF6B00;}
+.ann-card-title{font-size:11px;font-weight:800;color:#1C1C1E;margin-bottom:4px;}
+.ann-card-desc{font-size:11px;color:rgba(0,0,0,.45);line-height:1.55;}
+.spec-block{background:#1C1C1E;border-radius:12px;padding:14px 16px;}
+.spec-lbl{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:10px;}
+.spec-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;}
+.spec-row+.spec-row{border-top:1px solid rgba(255,255,255,.06);}
+.spec-k{font-size:11px;color:rgba(255,255,255,.38);}
+.spec-v{font-size:11px;font-weight:700;color:#fff;}
+.spec-v.o{color:#FF6B00;}
+</style>
+</head>
+<body>
+
+<div class="page-meta">Mizan · Screen 10 — Document Explainer</div>
+
+<!-- PHONE 1 — Upload state -->
+<div class="phone-wrap">
+<div class="phone">
+
+  <div class="sbar">
+    <span class="sbar-time">9:41</span>
+    <div class="sbar-icons">
+      <svg width="17" height="12" viewBox="0 0 17 12" fill="none"><rect x="0" y="7" width="3" height="5" rx="1" fill="#1C1C1E"/><rect x="4.5" y="5" width="3" height="7" rx="1" fill="#1C1C1E"/><rect x="9" y="2.5" width="3" height="9.5" rx="1" fill="#1C1C1E"/><rect x="13.5" y="0" width="3" height="12" rx="1" fill="#1C1C1E"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><circle cx="8" cy="10.5" r="1.5" fill="#1C1C1E"/><path d="M3.5 7C4.8 5.7 6.3 5 8 5s3.2.7 4.5 2" stroke="#1C1C1E" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M1 4C2.9 2.1 5.3 1 8 1s5.1 1.1 7 3" stroke="#1C1C1E" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0" y="1" width="21" height="10" rx="3" stroke="#1C1C1E" stroke-width="1.2"/><rect x="1.5" y="2.5" width="16" height="7" rx="1.8" fill="#1C1C1E"/><path d="M22.5 4v4a2 2 0 000-4z" fill="#1C1C1E" opacity=".4"/></svg>
+    </div>
+  </div>
+
+  <div class="pg-header">
+    <div class="header-row">
+      <div class="back-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M8 2L4 6l4 4" stroke="rgba(0,0,0,.5)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div>
+        <div class="pg-title">Document</div>
+        <span class="pg-grad">Explainer ›</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll">
+
+    <!-- Upload zone -->
+    <div class="upload-zone">
+      <div class="upload-icon">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M14 4v14M9 9l5-5 5 5" stroke="#FF6B00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 20v2a2 2 0 002 2h16a2 2 0 002-2v-2" stroke="#FF6B00" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div class="upload-title">Upload any document</div>
+      <div class="upload-sub">Take a photo or upload a file. AI reads and explains everything in plain language in seconds.</div>
+      <div class="upload-btn">Take photo or upload file</div>
+      <div class="upload-formats">
+        <span class="fmt">PDF</span>
+        <span class="fmt">JPG</span>
+        <span class="fmt">PNG</span>
+        <span class="fmt">DOCX</span>
+      </div>
+    </div>
+
+    <!-- Or from vault -->
+    <div class="or-divider">
+      <div class="or-line"></div>
+      <div class="or-text">or choose from vault</div>
+      <div class="or-line"></div>
+    </div>
+
+    <div class="vault-pick">
+      <div class="vault-pick-icon">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="1.5" y="2" width="15" height="14" rx="2" stroke="#1A56DB" stroke-width="1.4"/><path d="M5 7h8M5 10h5" stroke="#1A56DB" stroke-width="1.3" stroke-linecap="round"/></svg>
+      </div>
+      <div class="vault-pick-text">
+        <div class="vault-pick-title">Choose from Document Vault</div>
+        <div class="vault-pick-sub">7 documents saved</div>
+      </div>
+      <div class="vault-pick-arr">›</div>
+    </div>
+
+    <!-- Recent -->
+    <div class="sec-lbl">Recently explained</div>
+    <div class="recent-grid">
+      <div class="recent-card">
+        <div class="recent-icon" style="background:#EEF2FF;">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="1" y="4" width="14" height="9" rx="1.5" stroke="#1A56DB" stroke-width="1.3"/><path d="M1 7h14" stroke="#1A56DB" stroke-width="1.3"/></svg>
+        </div>
+        <div class="recent-name">Visa copy</div>
+      </div>
+      <div class="recent-card">
+        <div class="recent-icon" style="background:#ECFDF5;">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 14V6L8 1l6 5v8H2z" stroke="#059669" stroke-width="1.3" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="recent-name">Tenancy contract</div>
+      </div>
+      <div class="recent-card">
+        <div class="recent-icon" style="background:#FFF0E6;">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 2h7l4 4v8H3V2z" stroke="#FF6B00" stroke-width="1.3" stroke-linejoin="round"/><path d="M10 2v4h4" stroke="#FF6B00" stroke-width="1.3" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="recent-name">Offer letter</div>
+      </div>
+    </div>
+
+    <!-- What can I upload? -->
+    <div style="background:#fff;border-radius:14px;padding:14px 15px;box-shadow:0 1px 3px rgba(0,0,0,.06);">
+      <div style="font-size:11px;font-weight:800;color:#1C1C1E;margin-bottom:10px;">What can I explain?</div>
+      <div style="display:flex;flex-direction:column;gap:7px;">
+        <div style="display:flex;align-items:center;gap:9px;"><div style="width:6px;height:6px;border-radius:50%;background:#FF6B00;flex-shrink:0;"></div><span style="font-size:12px;color:rgba(0,0,0,.55);">Tenancy & lease contracts</span></div>
+        <div style="display:flex;align-items:center;gap:9px;"><div style="width:6px;height:6px;border-radius:50%;background:#FF6B00;flex-shrink:0;"></div><span style="font-size:12px;color:rgba(0,0,0,.55);">Court notices & letters</span></div>
+        <div style="display:flex;align-items:center;gap:9px;"><div style="width:6px;height:6px;border-radius:50%;background:#FF6B00;flex-shrink:0;"></div><span style="font-size:12px;color:rgba(0,0,0,.55);">Employment & labor contracts</span></div>
+        <div style="display:flex;align-items:center;gap:9px;"><div style="width:6px;height:6px;border-radius:50%;background:#FF6B00;flex-shrink:0;"></div><span style="font-size:12px;color:rgba(0,0,0,.55);">Bank & debt demand letters</span></div>
+        <div style="display:flex;align-items:center;gap:9px;"><div style="width:6px;height:6px;border-radius:50%;background:#FF6B00;flex-shrink:0;"></div><span style="font-size:12px;color:rgba(0,0,0,.55);">Government notices (any language)</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="tabbar">
+    <div class="tb-item on">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M2 20V9.5L11 2l9 7.5V20h-5.5v-7h-7v7H2z" fill="#FF6B00"/></svg>
+      <span class="tb-label" style="color:#FF6B00;">Home</span>
+    </div>
+    <div class="tb-item">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 2.5h16a1.5 1.5 0 011.5 1.5v10a1.5 1.5 0 01-1.5 1.5H7l-5 5.5V4a1.5 1.5 0 011.5-1.5z" stroke="rgba(0,0,0,.3)" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      <span class="tb-label">Chat</span>
+    </div>
+    <div class="tb-item">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="1.5" y="4.5" width="19" height="13" rx="2.5" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><path d="M1.5 9.5h19" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/></svg>
+      <span class="tb-label">Services</span>
+    </div>
+    <div class="tb-item">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M2 20V9.5L11 2l9 7.5V20H2z" stroke="rgba(0,0,0,.3)" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      <span class="tb-label">Cases</span>
+    </div>
+    <div class="tb-item">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="8" r="3.5" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><path d="M3 20c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="rgba(0,0,0,.3)" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <span class="tb-label">Profile</span>
+    </div>
+  </div>
+
+</div>
+<div class="phone-label">Screen 10a · Upload State</div>
+</div>
+
+<!-- PHONE 2 — Result state -->
+<div class="phone-wrap">
+<div class="phone">
+
+  <div class="sbar">
+    <span class="sbar-time">9:41</span>
+    <div class="sbar-icons">
+      <svg width="17" height="12" viewBox="0 0 17 12" fill="none"><rect x="0" y="7" width="3" height="5" rx="1" fill="#1C1C1E"/><rect x="4.5" y="5" width="3" height="7" rx="1" fill="#1C1C1E"/><rect x="9" y="2.5" width="3" height="9.5" rx="1" fill="#1C1C1E"/><rect x="13.5" y="0" width="3" height="12" rx="1" fill="#1C1C1E"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><circle cx="8" cy="10.5" r="1.5" fill="#1C1C1E"/><path d="M3.5 7C4.8 5.7 6.3 5 8 5s3.2.7 4.5 2" stroke="#1C1C1E" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M1 4C2.9 2.1 5.3 1 8 1s5.1 1.1 7 3" stroke="#1C1C1E" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0" y="1" width="21" height="10" rx="3" stroke="#1C1C1E" stroke-width="1.2"/><rect x="1.5" y="2.5" width="16" height="7" rx="1.8" fill="#1C1C1E"/><path d="M22.5 4v4a2 2 0 000-4z" fill="#1C1C1E" opacity=".4"/></svg>
+    </div>
+  </div>
+
+  <div class="pg-header">
+    <div class="header-row">
+      <div class="back-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M8 2L4 6l4 4" stroke="rgba(0,0,0,.5)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div>
+        <div class="pg-title">Document</div>
+        <span class="pg-grad">Explained ›</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll">
+
+    <!-- Doc preview -->
+    <div class="doc-preview">
+      <div class="doc-preview-icon">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 2.5h10l5 5V19.5H3V2.5z" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/><path d="M13 2.5V7.5h5" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/><path d="M7 12h8M7 15h5" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/></svg>
+      </div>
+      <div class="doc-preview-info">
+        <div class="doc-preview-name">Tenancy Contract.pdf</div>
+        <div class="doc-preview-meta">Uploaded just now · 4 pages · Arabic</div>
+      </div>
+      <div class="doc-preview-badge">✓ Analyzed</div>
+    </div>
+
+    <!-- What is this -->
+    <div class="exp-card">
+      <div class="exp-header">
+        <div class="exp-header-icon" style="background:#EEF2FF;">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1" y="1.5" width="12" height="11" rx="2" stroke="#1A56DB" stroke-width="1.3"/><path d="M3.5 5h7M3.5 7.5h7M3.5 10h4" stroke="#1A56DB" stroke-width="1.2" stroke-linecap="round"/></svg>
+        </div>
+        <div class="exp-header-title">What is this document?</div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-row">
+          <div class="exp-key">Type</div>
+          <div class="exp-val">Residential Tenancy Contract</div>
+        </div>
+        <div class="exp-row">
+          <div class="exp-key">Tenant</div>
+          <div class="exp-val">Sarah Al-Mansouri</div>
+        </div>
+        <div class="exp-row">
+          <div class="exp-key">Landlord</div>
+          <div class="exp-val">Marina Properties LLC</div>
+        </div>
+        <div class="exp-row">
+          <div class="exp-key">Rent</div>
+          <div class="exp-val">AED 85,000 per year · 4 cheques</div>
+        </div>
+        <div class="exp-row">
+          <div class="exp-key">Period</div>
+          <div class="exp-val">Jul 24, 2024 — Jul 23, 2025</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Your rights -->
+    <div class="exp-card">
+      <div class="exp-header">
+        <div class="exp-header-icon" style="background:#ECFDF5;">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1L2.5 3.5v4c0 3 2 5.5 4.5 6.3C9.5 13 11.5 10.5 11.5 7.5v-4L7 1z" stroke="#059669" stroke-width="1.3" stroke-linejoin="round"/><path d="M5 7l1.5 1.5 3-3" stroke="#059669" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="exp-header-title">Your rights under this contract</div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-row">
+          <div class="exp-key" style="color:#059669;">✓</div>
+          <div class="exp-val">Landlord must give 12 months written notice before eviction</div>
+        </div>
+        <div class="exp-row">
+          <div class="exp-key" style="color:#059669;">✓</div>
+          <div class="exp-val">Rent increase is limited by RERA index — cannot exceed allowed %</div>
+        </div>
+        <div class="exp-row">
+          <div class="exp-key" style="color:#059669;">✓</div>
+          <div class="exp-val">Landlord is responsible for major maintenance and structural repairs</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Red flags -->
+    <div class="flag-card">
+      <div class="flag-header">
+        <div class="exp-header-icon" style="background:rgba(220,38,38,.12);">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2v5M7 9.5v1" stroke="#DC2626" stroke-width="1.5" stroke-linecap="round"/><path d="M1.5 12L7 2l5.5 10H1.5z" stroke="#DC2626" stroke-width="1.3" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="exp-header-title" style="color:#DC2626;">2 red flags found</div>
+      </div>
+      <div class="flag-body">
+        <div class="flag-item">
+          <div class="flag-num">1</div>
+          <div>
+            <div class="flag-text-title">Clause 8 — Repairs above AED 500</div>
+            <div class="flag-text-desc">Tenant pays all repairs over AED 500. This may conflict with RERA rules — landlord should cover structural and major maintenance.</div>
+          </div>
+        </div>
+        <div class="flag-item">
+          <div class="flag-num">2</div>
+          <div>
+            <div class="flag-text-title">Clause 14 — Early exit penalty</div>
+            <div class="flag-text-desc">2-month rent penalty for leaving early with no legal exceptions. UAE law limits penalties to 1 month. This clause may not be enforceable.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action row -->
+    <div class="action-row">
+      <div class="btn-primary">Ask AI about this →</div>
+      <div class="btn-secondary">Find a lawyer</div>
+    </div>
+
+  </div>
+
+  <div class="tabbar">
+    <div class="tb-item on">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M2 20V9.5L11 2l9 7.5V20h-5.5v-7h-7v7H2z" fill="#FF6B00"/></svg>
+      <span class="tb-label" style="color:#FF6B00;">Home</span>
+    </div>
+    <div class="tb-item">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 2.5h16a1.5 1.5 0 011.5 1.5v10a1.5 1.5 0 01-1.5 1.5H7l-5 5.5V4a1.5 1.5 0 011.5-1.5z" stroke="rgba(0,0,0,.3)" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      <span class="tb-label">Chat</span>
+    </div>
+    <div class="tb-item">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="1.5" y="4.5" width="19" height="13" rx="2.5" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><path d="M1.5 9.5h19" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/></svg>
+      <span class="tb-label">Services</span>
+    </div>
+    <div class="tb-item">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M2 20V9.5L11 2l9 7.5V20H2z" stroke="rgba(0,0,0,.3)" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      <span class="tb-label">Cases</span>
+    </div>
+    <div class="tb-item">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="8" r="3.5" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><path d="M3 20c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="rgba(0,0,0,.3)" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <span class="tb-label">Profile</span>
+    </div>
+  </div>
+
+</div>
+<div class="phone-label">Screen 10b · Result State</div>
+</div>
+
+<!-- ANNOTATIONS -->
+<div class="ann">
+  <div>
+    <div class="ann-screen">Screen 10</div>
+    <div class="ann-title">Document Explainer</div>
+    <div class="ann-sub">Two states shown. Left: upload screen. Right: result after AI analyzes a tenancy contract.</div>
+  </div>
+
+  <div class="ann-card">
+    <div class="ann-card-title">Upload zone</div>
+    <div class="ann-card-desc">Large dashed card — tap to take a photo or upload PDF/image. Accepts PDF, JPG, PNG, DOCX. Camera option first since most users photograph a physical document.</div>
+  </div>
+
+  <div class="ann-card">
+    <div class="ann-card-title">Choose from vault</div>
+    <div class="ann-card-desc">Second option — picks directly from the Document Vault. Avoids re-uploading documents already stored. Shows count of saved documents.</div>
+  </div>
+
+  <div class="ann-card">
+    <div class="ann-card-title">Result — 3 sections</div>
+    <div class="ann-card-desc"><strong>What is this document?</strong> — key facts extracted (parties, dates, amounts).<br/><br/><strong>Your rights</strong> — green, what the law protects you with.<br/><br/><strong>Red flags</strong> — red, specific clauses that are unusual or potentially illegal with clause numbers.</div>
+  </div>
+
+  <div class="ann-card">
+    <div class="ann-card-title">Document preview card</div>
+    <div class="ann-card-desc">Navy gradient card at the top of the result view. Shows filename, language detected, page count, and "✓ Analyzed" badge. Gives user confidence AI read the full document.</div>
+  </div>
+
+  <div class="ann-card">
+    <div class="ann-card-title">Action buttons</div>
+    <div class="ann-card-desc">"Ask AI about this →" — opens the chat with the document pre-loaded as context. "Find a lawyer" — goes to lawyer matching with the document type as the issue context.</div>
+  </div>
+
+  <div class="spec-block">
+    <div class="spec-lbl">Specs</div>
+    <div class="spec-row"><span class="spec-k">Doc preview</span><span class="spec-v">#1B3A6B→#2563EB</span></div>
+    <div class="spec-row"><span class="spec-k">Summary bg</span><span class="spec-v">#EEF2FF</span></div>
+    <div class="spec-row"><span class="spec-k">Rights bg</span><span class="spec-v">#ECFDF5</span></div>
+    <div class="spec-row"><span class="spec-k">Flags bg</span><span class="spec-v">#FEF2F2</span></div>
+    <div class="spec-row"><span class="spec-k">Flag num</span><span class="spec-v">#DC2626</span></div>
+    <div class="spec-row"><span class="spec-k">Primary btn</span><span class="spec-v o">#FF6B00</span></div>
+  </div>
+</div>
+
+</body>
+</html>

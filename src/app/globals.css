@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-orange: #FF6B00;
+  --color-brand-pink: #E91E8C;
+  --color-brand-purple: #6B21A8;
+  --color-brand-dark: #1A1A1A;
+  --color-brand-bg: #E8E8ED;
+  --color-brand-danger: #FF3B30;
+  --color-brand-success: #10B981;
+  --color-brand-info: #3B82F6;
+  
+  --font-sans: var(--font-outfit), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  
+  --radius-ios-card: 14px;
+  --radius-ios-button: 16px;
+  --radius-ios-bubble: 20px;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #1a1a1a;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.mizan-gradient {
+  background: linear-gradient(to right, #FF6B00, #E91E8C, #6B21A8);
+}
+
+.mizan-text-gradient {
+  background: linear-gradient(to right, #FF6B00, #E91E8C, #6B21A8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.ios-shadow {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04);
+}
+
+.ios-shadow-heavy {
+  box-shadow: 0 16px 48px rgba(0,0,0,0.2), 0 3px 10px rgba(0,0,0,0.07);
+}
+
+/* Custom Swiper Styles */
+.swiper-pagination-bullet-active {
+  background: #FF6B00 !important;
+}

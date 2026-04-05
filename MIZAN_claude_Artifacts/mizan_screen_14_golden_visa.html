@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Mizan — Screen 14 · Golden Visa Checker</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{
+  background:#D1D1D6;min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display',sans-serif;
+  padding:48px 32px;gap:52px;flex-wrap:wrap;
+}
+.page-meta{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.07);border-radius:100px;padding:5px 14px;font-size:11px;font-weight:600;color:rgba(0,0,0,.4);letter-spacing:.06em;white-space:nowrap;}
+.phone-wrap{display:flex;flex-direction:column;align-items:center;gap:14px;}
+.phone-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(0,0,0,.28);}
+.phone{width:390px;height:844px;background:#E8E8ED;border-radius:54px;border:10px solid #1C1C1E;overflow:hidden;position:relative;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 32px 72px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.18);display:flex;flex-direction:column;}
+.phone::before{content:'';position:absolute;top:12px;left:50%;transform:translateX(-50%);width:120px;height:34px;background:#1C1C1E;border-radius:20px;z-index:100;}
+.sbar{height:56px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 10px;z-index:10;flex-shrink:0;background:#E8E8ED;}
+.sbar-time{font-size:15px;font-weight:700;color:#1C1C1E;letter-spacing:-.02em;}
+.sbar-icons{display:flex;align-items:center;gap:5px;}
+.pg-header{padding:4px 20px 14px;background:#E8E8ED;flex-shrink:0;}
+.header-row{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+.back-btn{width:34px;height:34px;border-radius:50%;background:#fff;border:1.5px solid rgba(0,0,0,.08);display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.06);flex-shrink:0;}
+.pg-title{font-size:20px;font-weight:900;color:#1C1C1E;letter-spacing:-.04em;text-transform:uppercase;}
+.pg-grad{font-size:22px;font-weight:900;text-transform:uppercase;letter-spacing:-.04em;background:linear-gradient(to right,#D97706,#F59E0B,#FBBF24);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:block;}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;padding:14px 18px;display:flex;flex-direction:column;gap:11px;scrollbar-width:none;}
+.scroll::-webkit-scrollbar{display:none;}
+.sec-lbl{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(0,0,0,.3);}
+
+/* ── WHAT IS GOLDEN VISA BANNER ── */
+.gv-banner{
+  background:linear-gradient(135deg,#1B3A6B,#2563EB);
+  border-radius:16px;padding:16px 18px;
+  display:flex;align-items:center;gap:14px;
+}
+.gv-banner-icon{width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.gv-banner-title{font-size:16px;font-weight:900;color:#fff;letter-spacing:-.03em;margin-bottom:3px;}
+.gv-banner-sub{font-size:11px;color:rgba(255,255,255,.6);line-height:1.45;}
+
+/* ── PROGRESS ── */
+.progress-row{display:flex;align-items:center;gap:8px;}
+.prog-label{font-size:11px;font-weight:700;color:rgba(0,0,0,.4);}
+.prog-bar{flex:1;height:5px;background:rgba(0,0,0,.1);border-radius:3px;overflow:hidden;}
+.prog-fill{height:100%;background:linear-gradient(to right,#D97706,#FBBF24);border-radius:3px;}
+.prog-pct{font-size:11px;font-weight:800;color:#D97706;}
+
+/* ── QUESTION CARD ── */
+.q-card{background:#fff;border-radius:18px;padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.06),0 4px 16px rgba(0,0,0,.06);}
+.q-step{font-size:10px;font-weight:700;color:rgba(0,0,0,.35);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px;}
+.q-text{font-size:17px;font-weight:900;color:#1C1C1E;letter-spacing:-.04em;line-height:1.2;margin-bottom:16px;}
+
+/* Option pills */
+.opt-grid{display:flex;flex-direction:column;gap:8px;}
+.opt{
+  background:#F5F4F0;border-radius:12px;padding:12px 14px;
+  display:flex;align-items:center;gap:11px;
+  cursor:pointer;border:2px solid transparent;transition:all .15s;
+}
+.opt.on{background:#FFF7E0;border-color:#D97706;}
+.opt-icon{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px;}
+.opt-label{flex:1;font-size:13px;font-weight:700;color:#1C1C1E;}
+.opt-check{width:20px;height:20px;border-radius:50%;border:2px solid rgba(0,0,0,.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .15s;}
+.opt.on .opt-check{background:#D97706;border-color:#D97706;}
+
+/* Nav buttons */
+.nav-btns{display:flex;gap:8px;}
+.btn-back-q{flex:1;background:#fff;border:1.5px solid rgba(0,0,0,.1);border-radius:12px;padding:13px;font-size:13px;font-weight:700;text-align:center;color:#1C1C1E;cursor:pointer;}
+.btn-next{flex:2;background:linear-gradient(135deg,#D97706,#F59E0B);color:#fff;border-radius:12px;padding:13px;font-size:14px;font-weight:800;text-align:center;cursor:pointer;box-shadow:0 3px 12px rgba(217,119,6,.35);}
+
+/* ── RESULT STATE ── */
+
+/* Qualify card */
+.qualify-card{
+  background:linear-gradient(135deg,#1B3A6B,#1E40AF);
+  border-radius:18px;padding:22px 20px;text-align:center;
+  box-shadow:0 6px 24px rgba(27,58,107,.3);
+}
+.qualify-trophy{font-size:44px;margin-bottom:10px;}
+.qualify-title{font-size:22px;font-weight:900;color:#fff;letter-spacing:-.04em;margin-bottom:5px;}
+.qualify-sub{font-size:13px;color:rgba(255,255,255,.6);line-height:1.5;}
+.qualify-badge{display:inline-block;background:linear-gradient(135deg,#D97706,#FBBF24);border-radius:100px;padding:6px 18px;font-size:12px;font-weight:800;color:#fff;margin-top:12px;box-shadow:0 3px 12px rgba(217,119,6,.4);}
+
+/* Category match */
+.cat-card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06);}
+.cat-header{padding:12px 15px;border-bottom:1px solid rgba(0,0,0,.06);display:flex;align-items:center;gap:8px;}
+.cat-header-icon{width:26px;height:26px;border-radius:7px;background:#FFF7E0;display:flex;align-items:center;justify-content:center;}
+.cat-header-title{font-size:13px;font-weight:900;color:#1C1C1E;}
+.cat-body{padding:14px 15px;}
+.cat-name{font-size:16px;font-weight:900;color:#D97706;letter-spacing:-.03em;margin-bottom:4px;}
+.cat-desc{font-size:12px;color:rgba(0,0,0,.5);line-height:1.5;margin-bottom:14px;}
+
+/* Criteria check */
+.criteria-list{display:flex;flex-direction:column;gap:8px;}
+.crit-row{display:flex;align-items:center;gap:10px;}
+.crit-check{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.crit-pass{background:#34C759;}
+.crit-warn{background:#FF9500;}
+.crit-text{font-size:12px;color:rgba(0,0,0,.6);flex:1;line-height:1.35;}
+.crit-text strong{color:#1C1C1E;font-weight:800;}
+
+/* Other categories */
+.other-cats{background:#fff;border-radius:14px;padding:13px 15px;box-shadow:0 1px 3px rgba(0,0,0,.06);}
+.oc-title{font-size:11px;font-weight:800;color:#1C1C1E;margin-bottom:10px;}
+.oc-row{display:flex;align-items:center;gap:9px;padding:5px 0;}
+.oc-row+.oc-row{border-top:1px solid rgba(0,0,0,.05);}
+.oc-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.oc-name{font-size:12px;font-weight:700;color:rgba(0,0,0,.6);flex:1;}
+.oc-status{font-size:10px;font-weight:700;border-radius:100px;padding:3px 9px;}
+
+/* Apply card */
+.apply-card{
+  background:linear-gradient(135deg,#D97706,#F59E0B);
+  border-radius:16px;padding:16px 18px;
+  display:flex;align-items:center;gap:14px;
+  box-shadow:0 6px 20px rgba(217,119,6,.3);cursor:pointer;
+}
+.apply-left{flex:1;}
+.apply-title{font-size:15px;font-weight:900;color:#fff;letter-spacing:-.03em;margin-bottom:3px;}
+.apply-sub{font-size:11px;color:rgba(255,255,255,.7);}
+.apply-price{background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.3);border-radius:12px;padding:8px 14px;text-align:center;flex-shrink:0;}
+.apply-aed{font-size:9px;color:rgba(255,255,255,.7);font-weight:700;display:block;}
+.apply-num{font-size:20px;font-weight:900;color:#fff;letter-spacing:-.04em;display:block;line-height:1.1;}
+
+.tabbar{height:82px;background:#fff;border-top:1px solid rgba(0,0,0,.08);display:flex;align-items:flex-start;padding-top:8px;flex-shrink:0;}
+.tb-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:4px 0;}
+.tb-label{font-size:9px;font-weight:700;color:rgba(0,0,0,.3);}
+.tb-item.on .tb-label{color:#FF6B00;}
+
+.ann{max-width:260px;display:flex;flex-direction:column;gap:12px;}
+.ann-screen{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(0,0,0,.3);margin-bottom:2px;}
+.ann-title{font-size:20px;font-weight:900;color:#1C1C1E;letter-spacing:-.04em;margin-bottom:4px;}
+.ann-sub{font-size:13px;color:rgba(0,0,0,.45);line-height:1.6;margin-bottom:8px;}
+.ann-card{background:#fff;border-radius:12px;padding:13px 15px;box-shadow:0 1px 4px rgba(0,0,0,.06);border-left:3px solid #D97706;}
+.ann-card-title{font-size:11px;font-weight:800;color:#1C1C1E;margin-bottom:4px;}
+.ann-card-desc{font-size:11px;color:rgba(0,0,0,.45);line-height:1.55;}
+.spec-block{background:#1C1C1E;border-radius:12px;padding:14px 16px;}
+.spec-lbl{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:10px;}
+.spec-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;}
+.spec-row+.spec-row{border-top:1px solid rgba(255,255,255,.06);}
+.spec-k{font-size:11px;color:rgba(255,255,255,.38);}
+.spec-v{font-size:11px;font-weight:700;color:#fff;}
+.spec-v.o{color:#F59E0B;}
+</style>
+</head>
+<body>
+
+<div class="page-meta">Mizan · Screen 14 — Golden Visa Checker</div>
+
+<!-- PHONE 1: Assessment -->
+<div class="phone-wrap">
+<div class="phone">
+  <div class="sbar">
+    <span class="sbar-time">9:41</span>
+    <div class="sbar-icons">
+      <svg width="17" height="12" viewBox="0 0 17 12" fill="none"><rect x="0" y="7" width="3" height="5" rx="1" fill="#1C1C1E"/><rect x="4.5" y="5" width="3" height="7" rx="1" fill="#1C1C1E"/><rect x="9" y="2.5" width="3" height="9.5" rx="1" fill="#1C1C1E"/><rect x="13.5" y="0" width="3" height="12" rx="1" fill="#1C1C1E"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><circle cx="8" cy="10.5" r="1.5" fill="#1C1C1E"/><path d="M3.5 7C4.8 5.7 6.3 5 8 5s3.2.7 4.5 2" stroke="#1C1C1E" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M1 4C2.9 2.1 5.3 1 8 1s5.1 1.1 7 3" stroke="#1C1C1E" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0" y="1" width="21" height="10" rx="3" stroke="#1C1C1E" stroke-width="1.2"/><rect x="1.5" y="2.5" width="16" height="7" rx="1.8" fill="#1C1C1E"/><path d="M22.5 4v4a2 2 0 000-4z" fill="#1C1C1E" opacity=".4"/></svg>
+    </div>
+  </div>
+
+  <div class="pg-header">
+    <div class="header-row">
+      <div class="back-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M8 2L4 6l4 4" stroke="rgba(0,0,0,.5)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div>
+        <div class="pg-title">Golden</div>
+        <span class="pg-grad">VISA CHECK ›</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll">
+
+    <!-- What is it -->
+    <div class="gv-banner">
+      <div class="gv-banner-icon">
+        <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M13 2L10 9h6L13 2z" fill="#FBBF24"/><path d="M6.5 10.5L4 18h5L6.5 10.5z" fill="#FBBF24" opacity=".7"/><path d="M19.5 10.5L17 18h5L19.5 10.5z" fill="#FBBF24" opacity=".7"/><line x1="4" y1="18" x2="22" y2="18" stroke="#FBBF24" stroke-width="2" stroke-linecap="round"/><line x1="13" y1="18" x2="13" y2="23" stroke="#FBBF24" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div>
+        <div class="gv-banner-title">10-year UAE Golden Visa</div>
+        <div class="gv-banner-sub">Hundreds of thousands of UAE residents qualify without knowing. This takes 2 minutes.</div>
+      </div>
+    </div>
+
+    <!-- Progress -->
+    <div class="progress-row">
+      <div class="prog-label">Question 2 of 5</div>
+      <div class="prog-bar"><div class="prog-fill" style="width:40%;"></div></div>
+      <div class="prog-pct">40%</div>
+    </div>
+
+    <!-- Question card -->
+    <div class="q-card">
+      <div class="q-step">Step 2 — Your profession</div>
+      <div class="q-text">What best describes your work?</div>
+
+      <div class="opt-grid">
+        <div class="opt">
+          <div class="opt-icon" style="background:#EEF2FF;">👨‍💼</div>
+          <div class="opt-label">Business owner / Entrepreneur</div>
+          <div class="opt-check"></div>
+        </div>
+        <div class="opt on">
+          <div class="opt-icon" style="background:#FFF7E0;">👷</div>
+          <div class="opt-label">Engineer / Technical specialist</div>
+          <div class="opt-check"><svg width="9" height="9" viewBox="0 0 9 9" fill="none"><path d="M1.5 4.5l2 2 4-4" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="opt">
+          <div class="opt-icon" style="background:#ECFDF5;">👨‍⚕️</div>
+          <div class="opt-label">Doctor / Healthcare professional</div>
+          <div class="opt-check"></div>
+        </div>
+        <div class="opt">
+          <div class="opt-icon" style="background:#EDE9FE;">🎨</div>
+          <div class="opt-label">Creative / Artist / Athlete</div>
+          <div class="opt-check"></div>
+        </div>
+        <div class="opt">
+          <div class="opt-icon" style="background:#F5F4F0;">💼</div>
+          <div class="opt-label">Other / Employee</div>
+          <div class="opt-check"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Nav -->
+    <div class="nav-btns">
+      <div class="btn-back-q">← Back</div>
+      <div class="btn-next">Next question →</div>
+    </div>
+
+    <!-- Categories hint -->
+    <div class="sec-lbl">Golden Visa categories</div>
+    <div style="display:flex;flex-wrap:wrap;gap:7px;">
+      <span style="background:#fff;border-radius:100px;padding:6px 13px;font-size:11px;font-weight:700;color:rgba(0,0,0,.5);border:1.5px solid rgba(0,0,0,.08);">Investors</span>
+      <span style="background:#fff;border-radius:100px;padding:6px 13px;font-size:11px;font-weight:700;color:rgba(0,0,0,.5);border:1.5px solid rgba(0,0,0,.08);">Entrepreneurs</span>
+      <span style="background:#fff;border-radius:100px;padding:6px 13px;font-size:11px;font-weight:700;color:rgba(0,0,0,.5);border:1.5px solid rgba(0,0,0,.08);">Doctors</span>
+      <span style="background:#fff;border-radius:100px;padding:6px 13px;font-size:11px;font-weight:700;color:rgba(0,0,0,.5);border:1.5px solid rgba(0,0,0,.08);">Engineers</span>
+      <span style="background:#fff;border-radius:100px;padding:6px 13px;font-size:11px;font-weight:700;color:rgba(0,0,0,.5);border:1.5px solid rgba(0,0,0,.08);">Scientists</span>
+      <span style="background:#fff;border-radius:100px;padding:6px 13px;font-size:11px;font-weight:700;color:rgba(0,0,0,.5);border:1.5px solid rgba(0,0,0,.08);">Artists</span>
+      <span style="background:#fff;border-radius:100px;padding:6px 13px;font-size:11px;font-weight:700;color:rgba(0,0,0,.5);border:1.5px solid rgba(0,0,0,.08);">Athletes</span>
+      <span style="background:#fff;border-radius:100px;padding:6px 13px;font-size:11px;font-weight:700;color:rgba(0,0,0,.5);border:1.5px solid rgba(0,0,0,.08);">Graduates</span>
+      <span style="background:#fff;border-radius:100px;padding:6px 13px;font-size:11px;font-weight:700;color:rgba(0,0,0,.5);border:1.5px solid rgba(0,0,0,.08);">Property owners</span>
+    </div>
+
+  </div>
+
+  <div class="tabbar">
+    <div class="tb-item on"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M2 20V9.5L11 2l9 7.5V20h-5.5v-7h-7v7H2z" fill="#FF6B00"/></svg><span class="tb-label" style="color:#FF6B00;">Home</span></div>
+    <div class="tb-item"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 2.5h16a1.5 1.5 0 011.5 1.5v10a1.5 1.5 0 01-1.5 1.5H7l-5 5.5V4a1.5 1.5 0 011.5-1.5z" stroke="rgba(0,0,0,.3)" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="tb-label">Chat</span></div>
+    <div class="tb-item"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="1.5" y="4.5" width="19" height="13" rx="2.5" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><path d="M1.5 9.5h19" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/></svg><span class="tb-label">Services</span></div>
+    <div class="tb-item"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M2 20V9.5L11 2l9 7.5V20H2z" stroke="rgba(0,0,0,.3)" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="tb-label">Cases</span></div>
+    <div class="tb-item"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="8" r="3.5" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><path d="M3 20c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="rgba(0,0,0,.3)" stroke-width="1.5" stroke-linecap="round"/></svg><span class="tb-label">Profile</span></div>
+  </div>
+</div>
+<div class="phone-label">Screen 14a · Assessment</div>
+</div>
+
+<!-- PHONE 2: Result -->
+<div class="phone-wrap">
+<div class="phone">
+  <div class="sbar">
+    <span class="sbar-time">9:41</span>
+    <div class="sbar-icons">
+      <svg width="17" height="12" viewBox="0 0 17 12" fill="none"><rect x="0" y="7" width="3" height="5" rx="1" fill="#1C1C1E"/><rect x="4.5" y="5" width="3" height="7" rx="1" fill="#1C1C1E"/><rect x="9" y="2.5" width="3" height="9.5" rx="1" fill="#1C1C1E"/><rect x="13.5" y="0" width="3" height="12" rx="1" fill="#1C1C1E"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><circle cx="8" cy="10.5" r="1.5" fill="#1C1C1E"/><path d="M3.5 7C4.8 5.7 6.3 5 8 5s3.2.7 4.5 2" stroke="#1C1C1E" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M1 4C2.9 2.1 5.3 1 8 1s5.1 1.1 7 3" stroke="#1C1C1E" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0" y="1" width="21" height="10" rx="3" stroke="#1C1C1E" stroke-width="1.2"/><rect x="1.5" y="2.5" width="16" height="7" rx="1.8" fill="#1C1C1E"/><path d="M22.5 4v4a2 2 0 000-4z" fill="#1C1C1E" opacity=".4"/></svg>
+    </div>
+  </div>
+
+  <div class="pg-header">
+    <div class="header-row">
+      <div class="back-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M8 2L4 6l4 4" stroke="rgba(0,0,0,.5)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div>
+        <div class="pg-title">Your</div>
+        <span class="pg-grad">RESULT ›</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll">
+
+    <!-- Qualify card -->
+    <div class="qualify-card">
+      <div class="qualify-trophy">🏆</div>
+      <div class="qualify-title">You likely qualify!</div>
+      <div class="qualify-sub">Based on your answers — Senior Engineer with 8 years UAE experience</div>
+      <div class="qualify-badge">⭐ Golden Visa eligible</div>
+    </div>
+
+    <!-- Best category match -->
+    <div class="cat-card">
+      <div class="cat-header">
+        <div class="cat-header-icon">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1L5.5 4.5h3L7 1z" fill="#D97706"/><path d="M3.5 5.5L2 9h3L3.5 5.5z" fill="#D97706" opacity=".7"/><path d="M10.5 5.5L9 9h3L10.5 5.5z" fill="#D97706" opacity=".7"/><line x1="2" y1="9" x2="12" y2="9" stroke="#D97706" stroke-width="1.3" stroke-linecap="round"/><line x1="7" y1="9" x2="7" y2="12" stroke="#D97706" stroke-width="1.3" stroke-linecap="round"/></svg>
+        </div>
+        <div class="cat-header-title">Best qualifying category</div>
+      </div>
+      <div class="cat-body">
+        <div class="cat-name">Specialized Talent — Engineering</div>
+        <div class="cat-desc">For engineers and technical specialists with a UAE-recognized degree and 5+ years active UAE experience.</div>
+        <div class="criteria-list">
+          <div class="crit-row">
+            <div class="crit-check crit-pass"><svg width="9" height="9" viewBox="0 0 9 9" fill="none"><path d="M1.5 4.5l2 2 4-4" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="crit-text"><strong>Engineering degree</strong> — confirmed ✓</div>
+          </div>
+          <div class="crit-row">
+            <div class="crit-check crit-pass"><svg width="9" height="9" viewBox="0 0 9 9" fill="none"><path d="M1.5 4.5l2 2 4-4" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="crit-text"><strong>8 years UAE experience</strong> — exceeds 5-year minimum ✓</div>
+          </div>
+          <div class="crit-row">
+            <div class="crit-check crit-pass"><svg width="9" height="9" viewBox="0 0 9 9" fill="none"><path d="M1.5 4.5l2 2 4-4" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="crit-text"><strong>Active employment contract</strong> — confirmed ✓</div>
+          </div>
+          <div class="crit-row">
+            <div class="crit-check crit-warn"><svg width="9" height="9" viewBox="0 0 9 9" fill="none"><path d="M4.5 2v3M4.5 6.5v.5" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+            <div class="crit-text"><strong>UAE Engineers Association membership</strong> — strengthens application, not mandatory</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Other categories -->
+    <div class="other-cats">
+      <div class="oc-title">Other categories you may qualify for</div>
+      <div class="oc-row">
+        <div class="oc-dot" style="background:#34C759;"></div>
+        <div class="oc-name">Property Owner (AED 2M+ property)</div>
+        <div class="oc-status" style="background:#ECFDF5;color:#059669;">Check →</div>
+      </div>
+      <div class="oc-row">
+        <div class="oc-dot" style="background:#FF9500;"></div>
+        <div class="oc-name">Outstanding Graduate (top UAE university)</div>
+        <div class="oc-status" style="background:#FFF5E6;color:#FF9500;">Possible</div>
+      </div>
+      <div class="oc-row">
+        <div class="oc-dot" style="background:rgba(0,0,0,.2);"></div>
+        <div class="oc-name">Investor (AED 2M+ UAE investment)</div>
+        <div class="oc-status" style="background:#F5F4F0;color:rgba(0,0,0,.35);">Unlikely</div>
+      </div>
+    </div>
+
+    <!-- Apply button -->
+    <div class="apply-card">
+      <div class="apply-left">
+        <div class="apply-title">Apply for Golden Visa</div>
+        <div class="apply-sub">Mizan prepares and submits your full application to ICA</div>
+      </div>
+      <div class="apply-price">
+        <span class="apply-aed">AED</span>
+        <span class="apply-num">300</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="tabbar">
+    <div class="tb-item on"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M2 20V9.5L11 2l9 7.5V20h-5.5v-7h-7v7H2z" fill="#FF6B00"/></svg><span class="tb-label" style="color:#FF6B00;">Home</span></div>
+    <div class="tb-item"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 2.5h16a1.5 1.5 0 011.5 1.5v10a1.5 1.5 0 01-1.5 1.5H7l-5 5.5V4a1.5 1.5 0 011.5-1.5z" stroke="rgba(0,0,0,.3)" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="tb-label">Chat</span></div>
+    <div class="tb-item"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="1.5" y="4.5" width="19" height="13" rx="2.5" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><path d="M1.5 9.5h19" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/></svg><span class="tb-label">Services</span></div>
+    <div class="tb-item"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M2 20V9.5L11 2l9 7.5V20H2z" stroke="rgba(0,0,0,.3)" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="tb-label">Cases</span></div>
+    <div class="tb-item"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="8" r="3.5" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><path d="M3 20c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="rgba(0,0,0,.3)" stroke-width="1.5" stroke-linecap="round"/></svg><span class="tb-label">Profile</span></div>
+  </div>
+</div>
+<div class="phone-label">Screen 14b · Result — Qualified</div>
+</div>
+
+<!-- ANNOTATIONS -->
+<div class="ann">
+  <div>
+    <div class="ann-screen">Screen 14</div>
+    <div class="ann-title">Golden Visa Checker</div>
+    <div class="ann-sub">5-question assessment that checks eligibility across all UAE Golden Visa categories. Result in under 2 minutes.</div>
+  </div>
+  <div class="ann-card">
+    <div class="ann-card-title">Gold colour theme</div>
+    <div class="ann-card-desc">This screen intentionally breaks from the orange primary — amber/gold (#D97706 → #FBBF24) is used for the gradient and accents. Reinforces the premium nature of the Golden Visa without changing the overall design system.</div>
+  </div>
+  <div class="ann-card">
+    <div class="ann-card-title">5-step questionnaire</div>
+    <div class="ann-card-desc">Questions: 1) Years in UAE · 2) Profession · 3) Salary range · 4) Education level · 5) Property ownership. Progress bar fills as user answers. One question visible at a time — focused, not overwhelming.</div>
+  </div>
+  <div class="ann-card">
+    <div class="ann-card-title">Qualify card</div>
+    <div class="ann-card-desc">Navy gradient with trophy emoji and gold "⭐ Golden Visa eligible" badge. Designed to feel like a reward — because for many users this is genuinely exciting news they didn't know about.</div>
+  </div>
+  <div class="ann-card">
+    <div class="ann-card-title">Criteria checklist</div>
+    <div class="ann-card-desc">Each requirement shown with green check (met) or orange warning (optional/borderline). Plain language — not legal jargon. Users understand exactly why they qualify before paying.</div>
+  </div>
+  <div class="ann-card">
+    <div class="ann-card-title">Other categories row</div>
+    <div class="ann-card-desc">Shows 2–3 other categories with status: green "Check →" (possible), orange "Possible", gray "Unlikely". Helps users who don't qualify via the main route find an alternative path.</div>
+  </div>
+  <div class="spec-block">
+    <div class="spec-lbl">Specs</div>
+    <div class="spec-row"><span class="spec-k">Gold accent</span><span class="spec-v o">#D97706</span></div>
+    <div class="spec-row"><span class="spec-k">Gold light</span><span class="spec-v o">#FBBF24</span></div>
+    <div class="spec-row"><span class="spec-k">Result card</span><span class="spec-v">#1B3A6B→#1E40AF</span></div>
+    <div class="spec-row"><span class="spec-k">Apply btn</span><span class="spec-v o">#D97706→#F59E0B</span></div>
+    <div class="spec-row"><span class="spec-k">Progress bar</span><span class="spec-v o">#D97706→#FBBF24</span></div>
+    <div class="spec-row"><span class="spec-k">Selected opt</span><span class="spec-v o">#FFF7E0 + border</span></div>
+  </div>
+</div>
+
+</body>
+</html>
